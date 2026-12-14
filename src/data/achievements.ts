@@ -7,6 +7,7 @@ import type { ImageMetadata } from 'astro';
 import type { Localized } from './portfolio';
 import bestPresenterPhoto from '../assets/images/evidence/best-presenter-2025.jpg';
 import goldenVoiceCertificate from '../assets/images/evidence/golden-voice-certificate-2026.jpg';
+import sawtWatnakCertificate from '../assets/images/evidence/sawt-watnak-certificate.jpg';
 import alSakrMembershipCard from '../assets/images/evidence/al-sakr-membership.jpg';
 
 /** A supporting photo (certificate, trophy, card), shown as a thumbnail that opens larger. */
@@ -76,6 +77,13 @@ export const awards: readonly Award[] = [
     category: { ar: 'فئة الفصيح', en: 'Classical Arabic category' },
     edition: { ar: 'الموسم الخامس', en: 'Season five' },
     organiser: { ar: 'منصة «بيت العيلة» على تيك توك', en: 'Beit Al-Aila, on TikTok' },
+    photo: {
+      src: sawtWatnakCertificate,
+      alt: {
+        ar: 'شهادة شكر وتقدير من منصة بيت العيلة لأحمد بكر من مصر، بالمركز الثاني فصيح في مسابقة صوت وطنك، الموسم الخامس',
+        en: 'Beit Al-Aila certificate of appreciation to Ahmed Bakr of Egypt, second place in Classical Arabic, Sawt Watnak competition, season five',
+      },
+    },
   },
 ];
 

@@ -123,12 +123,13 @@ const logoAlt =
         loading="lazy"
         class="about__band-img"
       />
+      <figcaption class="about__band-caption">
+        <blockquote class="about__quote" data-reveal>
+          <p>{dict.about.quote}</p>
+          <footer><bdi class="latin" lang="en">{dict.about.quoteSource}</bdi></footer>
+        </blockquote>
+      </figcaption>
     </figure>
-
-    <blockquote class="about__quote" data-reveal>
-      <p>{dict.about.quote}</p>
-      <footer><bdi class="latin" lang="en">{dict.about.quoteSource}</bdi></footer>
-    </blockquote>
   </div>
 </section>
 
@@ -143,8 +144,7 @@ const logoAlt =
     grid-template-areas:
       'text mark'
       'achievements achievements'
-      'band band'
-      'quote quote';
+      'band band';
     gap: var(--space-xl) clamp(2rem, 6vw, 7rem);
     align-items: center;
   }
@@ -402,13 +402,37 @@ const logoAlt =
     }
   }
 
+  /* Quote laid over the photo. The photo is black and white, so the text
+     sits on a dark gradient and is fixed ivory/gold in both themes. */
+  .about__band::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    background: linear-gradient(
+      to top,
+      rgb(0 0 0 / 0.92) 0%,
+      rgb(0 0 0 / 0.8) 32%,
+      rgb(0 0 0 / 0.35) 58%,
+      transparent 80%
+    );
+  }
+
+  .about__band-caption {
+    position: absolute;
+    inset-inline: 0;
+    inset-block-end: 0;
+    z-index: 2;
+    padding: var(--space-l) var(--gutter, 1.25rem) clamp(1.75rem, 5vw, 3.5rem);
+  }
+
   .about__quote {
-    grid-area: quote;
     display: grid;
     gap: var(--space-s);
     justify-items: center;
-    padding-block-start: var(--space-xl);
-    border-block-start: 1px solid var(--line);
+    margin: 0 auto;
+    max-inline-size: 40rem;
     text-align: center;
   }
 
@@ -417,7 +441,10 @@ const logoAlt =
     font-size: var(--step-4);
     font-weight: 500;
     line-height: var(--leading-display);
-    color: var(--ink);
+    color: #f6efe0;
+    text-shadow:
+      0 1px 2px rgb(0 0 0 / 0.9),
+      0 0 1.5rem rgb(0 0 0 / 0.75);
   }
 
   :global([lang='en']) .about__quote p {
@@ -425,16 +452,18 @@ const logoAlt =
   }
 
   .about__quote footer {
-    color: var(--gold);
+    color: #e2b95c;
     font-size: var(--step--1);
+    font-weight: 600;
     letter-spacing: 0.2em;
     text-transform: uppercase;
+    text-shadow: 0 1px 2px rgb(0 0 0 / 0.9);
   }
 
   @media (max-width: 52rem) {
     .about__grid {
       grid-template-columns: minmax(0, 1fr);
-      grid-template-areas: 'text' 'mark' 'achievements' 'band' 'quote';
+      grid-template-areas: 'text' 'mark' 'achievements' 'band';
     }
 
     .about__mark {
