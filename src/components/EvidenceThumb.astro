@@ -12,16 +12,31 @@ import type { EvidencePhoto } from '../data/achievements';
 interface Props {
   locale: Locale;
   photo: EvidencePhoto;
+  /** wide: spans its block at a fixed 4:3 window, whole photo shown (never cropped or stretched). */
+  variant?: 'thumb' | 'wide';
 }
-const { locale, photo } = Astro.props;
+const { locale, photo, variant = 'thumb' } = Astro.props;
 const dict = t(locale);
 const alt = photo.alt[locale];
-const thumb = await getImage({ src: photo.src, width: 176, height: 176, fit: 'cover', position: 'top', format: 'webp' });
+const thumb =
+  variant === 'wide'
+    ? await getImage({ src: photo.src, width: Math.min(900, photo.src.width), format: 'webp' })
+    : await getImage({ src: photo.src, width: 176, height: 176, fit: 'cover', position: 'top', format: 'webp' });
 const large = await getImage({ src: photo.src, width: Math.min(1400, photo.src.width), format: 'webp' });
 ---
 
-<a class="evidence" href={large.src} data-lightbox data-alt={alt} aria-label={`${dict.about.viewPhoto}: ${alt}`}>
-  <img src={thumb.src} alt="" width="88" height="88" loading="lazy" decoding="async" />
+<a
+  class:list={['evidence', `evidence--${variant}`]}
+  style={variant === 'wide' ? `--evidence-bg: url('${thumb.src}')` : undefined}
+  href={large.src} data-lightbox data-alt={alt} aria-label={`${dict.about.viewPhoto}: ${alt}`}>
+  <img
+    src={thumb.src}
+    alt=""
+    width={variant === 'wide' ? thumb.attributes['width'] ?? photo.src.width : 88}
+    height={variant === 'wide' ? thumb.attributes['height'] ?? photo.src.height : 88}
+    loading="lazy"
+    decoding="async"
+  />
 </a>
 
 <style>
@@ -47,5 +62,35 @@ const large = await getImage({ src: photo.src, width: Math.min(1400, photo.src.w
     inline-size: 100%;
     block-size: 100%;
     object-fit: cover;
+  }
+
+  /* Full width of its card, same 4:3 window for every photo; the photo keeps
+     its own proportions inside it (contain), on the logo's black. */
+  .evidence--wide {
+    inline-size: 100%;
+    block-size: auto;
+    aspect-ratio: 4 / 3;
+    background: #000;
+  }
+
+  .evidence--wide {
+    position: relative;
+    isolation: isolate;
+  }
+
+  /* A softened, darkened copy of the same photo fills the space around it,
+     instead of flat bars, so tall and wide photos feel equally full. */
+  .evidence--wide::before {
+    content: '';
+    position: absolute;
+    inset: -10%;
+    z-index: -1;
+    background: var(--evidence-bg) center / cover no-repeat;
+    filter: blur(18px) brightness(0.45);
+  }
+
+  .evidence--wide img {
+    position: relative;
+    object-fit: contain;
   }
 </style>
