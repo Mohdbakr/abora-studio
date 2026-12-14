@@ -50,8 +50,18 @@ for (const file of masters) {
   const input = join(SRC, file);
   const output = join(OUT, `${id}.mp3`);
 
-  // 1. Web delivery file (strip metadata such as embedded artwork/location).
-  execFileSync('ffmpeg', ['-loglevel', 'error', '-y', '-i', input, '-map', '0:a:0', '-map_metadata', '-1', '-c:a', 'libmp3lame', '-b:a', BITRATE, output]);
+  // 1. Web delivery file (always strip metadata such as embedded artwork or file paths).
+  //    MP3s already at or below the target bitrate are copied, not re-encoded,
+  //    to avoid a second generation of compression loss.
+  const probe = execFileSync('ffprobe', ['-v', 'error', '-select_streams', 'a:0', '-show_entries', 'stream=codec_name,bit_rate', '-of', 'csv=p=0', input]).toString().trim();
+  const [codec, rate] = probe.split(',');
+  const target = Number.parseInt(BITRATE, 10) * 1000;
+  const copy = codec === 'mp3' && Number(rate) > 0 && Number(rate) <= target * 1.05;
+  execFileSync('ffmpeg', [
+    '-loglevel', 'error', '-y', '-i', input, '-map', '0:a:0', '-map_metadata', '-1', '-id3v2_version', '0', '-write_xing', '1',
+    ...(copy ? ['-c:a', 'copy'] : ['-c:a', 'libmp3lame', '-b:a', BITRATE]),
+    output,
+  ]);
 
   // 2. Real duration of the delivered file.
   const duration = Number(
@@ -73,7 +83,7 @@ for (const file of masters) {
   const peaks = raw.map((v) => Number((v / top).toFixed(3)));
 
   manifest[id] = { sources: [{ src: `/audio/${id}.mp3`, type: 'audio/mpeg' }], duration: Number(duration.toFixed(2)), peaks };
-  console.log(`✓ ${id}: ${duration.toFixed(1)} s → public/audio/${id}.mp3`);
+  console.log(`✓ ${id}: ${duration.toFixed(1)} s → public/audio/${id}.mp3 (${copy ? 'copied' : 're-encoded'})`);
 }
 
 writeFileSync(MANIFEST, JSON.stringify(manifest, null, 2) + '\n');

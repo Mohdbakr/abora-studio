@@ -114,10 +114,10 @@ test.describe('honest content states', () => {
   test('hero sample plays the real recording, and the list copy takes over', async ({ page }) => {
     await page.goto('/ar/');
     const hero = page.locator('.hero [data-player]');
-    await expect(hero.locator('[data-duration]')).toHaveText('1:24');
+    await expect(hero.locator('[data-duration]')).toHaveText('0:49');
     await hero.locator('[data-toggle]').click();
     await expect(hero).toHaveAttribute('data-state', 'playing');
-    const listed = page.locator('#listen [data-player]');
+    const listed = page.locator('#listen [data-player]').first();
     await listed.locator('[data-toggle]').click();
     await expect(listed).toHaveAttribute('data-state', 'playing');
     await expect(hero).toHaveAttribute('data-state', 'paused');

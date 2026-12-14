@@ -232,8 +232,9 @@ The bio, achievements (`src/data/achievements.ts`), services, sample titles, des
 | 6ETVELAN.mp3 | `news-bulletin.mp3` |
 | MZ5AAPWM.mp3 | `dua-al-sahar.mp3` |
 
+All nine files were added on 2026-12-14 (already 128 kbps MP3, so they were copied without re-encoding, with metadata stripped).
+
 Still needed:
 
-- [ ] The nine audio files above
-- [ ] A title and category for `voice-sample-01` (the recording shared separately)
+- [ A title and category for `voice-sample-01` (the recording shared separately)
 - [ ] **Formspree endpoint** (`PUBLIC_FORM_ENDPOINT` or `site.contact.formEndpoint`). Until then, the form points visitors to email and WhatsApp.
