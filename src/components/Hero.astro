@@ -218,15 +218,26 @@ const featuredAudio = featured ? audioFor(featured.id) : undefined;
       0 2.5rem 5rem -1.5rem rgb(0 0 0 / 0.55),
       0 0 0 1px rgb(214 170 76 / 0.12);
     overflow: hidden;
+    /* Safari: keep children (animated/zoomed) clipped to the rounded shape. */
+    isolation: isolate;
+    -webkit-mask-image: -webkit-radial-gradient(white, black);
     transition:
       transform 700ms var(--ease-out),
       box-shadow 700ms var(--ease-out);
   }
 
-  .hero__frame :global(picture) {
+  .hero__frame :global(picture),
+  .hero__frame :global(img) {
+    --inner: calc(1.5rem - 2px);
     display: block;
-    block-size: 100%;
-    border-radius: calc(999px) calc(999px) calc(1.5rem - 2px) calc(1.5rem - 2px);
+    border-radius: 999px 999px var(--inner) var(--inner);
+  }
+
+  /* Absolutely filled, so the photo always covers the frame (Safari doesn't
+     resolve percentage heights inside an aspect-ratio box reliably). */
+  .hero__frame :global(picture) {
+    position: absolute;
+    inset: 2px;
     overflow: hidden;
     background: #120d07;
   }
@@ -361,23 +372,22 @@ const featuredAudio = featured ? audioFor(featured.id) : undefined;
 
     .hero__frame {
       --arch: 1.5rem;
-      aspect-ratio: 5 / 4;
-      max-block-size: 38svh;
-      margin-inline: 0 1.25rem;
+      aspect-ratio: 4 / 3.4;
+      max-block-size: 46svh;
+      inline-size: 100%;
+      margin-inline: 0;
     }
 
-    .hero__frame :global(picture) {
+    .hero__frame :global(picture),
+    .hero__frame :global(img) {
       border-radius: calc(1.5rem - 2px);
     }
 
+    /* On phones the frame spans the width; no offset outline beside it. */
     .hero__portrait::before {
-      inset: 0.9rem 0 -0.9rem 1.25rem;
-      border-radius: 1.5rem;
+      display: none;
     }
 
-    :global([dir='rtl']) .hero__portrait::before {
-      inset: 0.9rem 1.25rem -0.9rem 0;
-    }
 
     .hero__caption {
       display: none;
