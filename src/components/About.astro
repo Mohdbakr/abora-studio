@@ -95,7 +95,7 @@ const logoAlt =
                   <li class="achievement achievement--credential" data-reveal>
                     <span class="achievement__meta">{credentialTypeLabel[c.type][locale]}</span>
                     <span class="credential__text">{c.text[locale]}</span>
-                    {c.photo && <EvidenceThumb locale={locale} photo={c.photo} />}
+                    {c.photo && <EvidenceThumb locale={locale} photo={c.photo} variant="wide" />}
                   </li>
                 ))}
               </ul>
@@ -264,7 +264,7 @@ const logoAlt =
 
   .achievement--credential {
     display: grid;
-    grid-template-columns: minmax(9rem, 13rem) minmax(0, 1fr) auto;
+    grid-template-columns: minmax(9rem, 13rem) minmax(0, 1fr);
     align-items: center;
     gap: 0.25rem var(--space-m);
     padding-block: 0.85rem;
@@ -279,12 +279,24 @@ const logoAlt =
 
   @media (max-width: 36rem) {
     .achievement--credential {
-      grid-template-columns: minmax(0, 1fr) auto;
+      grid-template-columns: minmax(0, 1fr);
     }
 
-    .achievement--credential .achievement__meta {
-      grid-column: 1 / -1;
+    .achievement--credential :global(.evidence--wide) {
+      grid-column: 1;
     }
+  }
+
+  /* Membership card: under its text, at its own proportions. */
+  .achievement--credential :global(.evidence--wide) {
+    grid-column: 2;
+    max-inline-size: 34rem;
+    aspect-ratio: auto;
+    margin-block-start: 0.5rem;
+  }
+
+  .achievement--credential :global(.evidence--wide img) {
+    block-size: auto;
   }
 
   /* Photos sit at the foot of each award card, so they line up across the row. */
