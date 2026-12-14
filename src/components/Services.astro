@@ -22,6 +22,10 @@ const list = publishedServices();
             {dict.services.title}
           </h2>
           <p class="lede" data-reveal>{dict.services.intro}</p>
+          <h3 class="services__offer-title" data-reveal>{dict.services.offerTitle}</h3>
+          <ul class="services__offer" role="list" data-reveal>
+            {dict.services.offer.map((item) => <li>{item}</li>)}
+          </ul>
         </header>
         <ol class="services__list" role="list">
           {list.map((s) => (
@@ -46,6 +50,30 @@ const list = publishedServices();
     display: grid;
     grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
     gap: var(--space-xl);
+  }
+
+  .services__offer-title {
+    margin-block: var(--space-l) var(--space-s);
+    color: var(--gold);
+    font-size: var(--step--1);
+    font-weight: 500;
+    letter-spacing: 0.04em;
+  }
+
+  .services__offer {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+    padding: 0;
+    list-style: none;
+  }
+
+  .services__offer li {
+    padding: 0.35rem 0.85rem;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    color: var(--ink);
+    font-size: var(--step--1);
   }
 
   .services__list {

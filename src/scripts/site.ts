@@ -1,5 +1,6 @@
 import { initAudioPlayers } from './audio-player';
 import { initContactForm } from './contact-form';
+import { initShowreel } from './showreel';
 
 const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -198,4 +199,5 @@ if (lightbox && lightboxImg && typeof lightbox.showModal === 'function') {
 
 /* ---------- Audio + contact ---------- */
 initAudioPlayers();
+initShowreel();
 document.querySelectorAll<HTMLFormElement>('[data-contact-form]').forEach(initContactForm);

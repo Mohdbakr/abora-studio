@@ -45,18 +45,24 @@ export interface Credential {
 export const awards: readonly Award[] = [
   {
     result: { ar: 'المركز الثاني', en: 'Second place' },
-    event: { ar: 'مسابقة جولدين فويس', en: 'Golden Voice competition' },
+    event: { ar: 'مسابقة جولدن فويس', en: 'Golden Voice competition' },
     category: { ar: 'فئة اللون الوثائقي', en: 'Documentary category' },
-    date: { ar: '٢٠٢٦', en: '2026' },
-    // Bakr chose (2026-12-14) to publish the certificate as issued, with this note.
+    // Organiser and month as printed on the certificate.
+    organiser: { ar: 'أكاديمية جولدن فويس', en: 'Golden Voice Academy' },
+    date: { ar: 'أغسطس ٢٠٢٦', en: 'August 2026' },
+    // Ahmed Saleh is his legal name; Ahmed Bakr (his middle name) is his professional name.
+    // Confirmed by Bakr 2026-12-14. Published as issued, with this note.
     photo: {
       src: goldenVoiceCertificate,
       alt: {
-        ar: 'شهادة أكاديمية جولدن فويس بالمركز الثاني في مسابقة التعليق الصوتي، أغسطس ٢٠٢٦، صادرة باسم Ahmed Saleh',
-        en: 'Golden Voice Academy certificate for second place in the voice-over competition, August 2026, issued under the name Ahmed Saleh',
+        ar: 'شهادة أكاديمية جولدن فويس بالمركز الثاني في مسابقة التعليق الصوتي، أغسطس ٢٠٢٦، صادرة باسمه الرسمي Ahmed Saleh',
+        en: 'Golden Voice Academy certificate for second place in the voice-over competition, August 2026, issued under his legal name, Ahmed Saleh',
       },
     },
-    note: { ar: 'صدرت الشهادة باسم Ahmed Saleh.', en: 'The certificate was issued under the name Ahmed Saleh.' },
+    note: {
+      ar: 'صدرت الشهادة باسمه الرسمي Ahmed Saleh، و«أحمد بكر» هو اسمه الفني.',
+      en: 'The certificate carries his legal name, Ahmed Saleh. Ahmed Bakr is his professional name.',
+    },
   },
   {
     result: { ar: 'المركز الأول', en: 'First place' },

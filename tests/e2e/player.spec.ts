@@ -90,7 +90,7 @@ test.describe('audio player (fixture page)', () => {
   });
 
   test('category filters show only matching samples', async ({ page }) => {
-    await page.getByRole('button', { name: 'Radio work' }).click();
+    await page.getByRole('button', { name: 'Radio & broadcasting' }).click();
     await expect(page.locator(state('fixture-tone-b'))).toBeVisible();
     await expect(page.locator(state('fixture-tone-a'))).toBeHidden();
     await page.getByRole('button', { name: 'All', exact: true }).click();
@@ -101,7 +101,7 @@ test.describe('audio player (fixture page)', () => {
     await page.getByRole('button', { name: 'Egyptian colloquial Arabic' }).click();
     await expect(page.locator(state('fixture-tone-b'))).toBeVisible();
     await expect(page.locator(state('fixture-tone-a'))).toBeHidden();
-    await page.getByRole('button', { name: 'Narration & storytelling' }).click();
+    await page.getByRole('button', { name: 'Literary narration' }).click();
     await expect(page.locator(state('fixture-tone-b'))).toBeHidden();
     await expect(page.locator('[data-filter-empty]')).toContainText('No sample matches');
     await page.getByRole('button', { name: 'All Arabic' }).click();

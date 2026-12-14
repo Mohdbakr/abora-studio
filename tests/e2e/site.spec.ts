@@ -131,16 +131,28 @@ test.describe('honest content states', () => {
     await expect(novel.locator('.track__facts')).not.toContainText('Production');
   });
 
-  test('hero sample plays the real recording, and the list copy takes over', async ({ page }) => {
+  test('hero showreel plays the real reel, and the list copy takes over', async ({ page }) => {
     await page.goto('/ar/');
     const hero = page.locator('.hero [data-player]');
-    await expect(hero.locator('[data-duration]')).toHaveText('1:24');
+    await expect(hero.locator('[data-duration]')).toHaveText('0:58');
     await hero.locator('[data-toggle]').click();
     await expect(hero).toHaveAttribute('data-state', 'playing');
     const listed = page.locator('#listen [data-player]').first();
     await listed.locator('[data-toggle]').click();
     await expect(listed).toHaveAttribute('data-state', 'playing');
     await expect(hero).toHaveAttribute('data-state', 'paused');
+  });
+
+  test('showreel chapters jump to their excerpt and play it', async ({ page }) => {
+    await page.goto('/en/');
+    const reel = page.locator('[data-showreel]');
+    await expect(reel.locator('[data-chapter]')).toHaveCount(5);
+    const poetry = reel.getByRole('button', { name: /Poetry/ });
+    await poetry.click();
+    await expect(reel.locator('[data-player]')).toHaveAttribute('data-state', 'playing');
+    await expect(poetry).toHaveAttribute('aria-current', 'true');
+    const t = await reel.locator('audio').evaluate((a: HTMLAudioElement) => a.currentTime);
+    expect(t).toBeGreaterThanOrEqual(36);
   });
 
   test('no audio ever autoplays', async ({ page }) => {
@@ -165,7 +177,7 @@ test.describe('honest content states', () => {
       ['/ar/', 'مشروع تعليق صوتي'],
     ] as const) {
       await page.goto(path);
-      await expect(page.locator('#contact .process__step')).toHaveCount(3);
+      await expect(page.locator('#contact .process__step')).toHaveCount(5);
       const wa = page.locator('#contact [data-whatsapp]');
       await expect(wa).toBeVisible();
       const href = (await wa.getAttribute('href')) ?? '';
@@ -191,7 +203,7 @@ test.describe('honest content states', () => {
 
   test('verified services, achievements and direct contact details are shown', async ({ page }) => {
     await page.goto('/en/');
-    await expect(page.locator('#services h3')).toHaveCount(4);
+    await expect(page.locator('#services .services__list h3')).toHaveCount(3);
     await expect(page.locator('.achievement')).toHaveCount(7);
     const footer = page.locator('.site-footer');
     await expect(footer.locator('a[href="mailto:bakrora@gmail.com"]').first()).toBeVisible();

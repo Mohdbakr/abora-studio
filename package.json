@@ -16,6 +16,7 @@
     "test:e2e": "playwright test",
     "verify:dist": "node scripts/verify-dist.mjs",
     "audio": "node scripts/prepare-audio.mjs",
+    "showreel": "node scripts/build-showreel.mjs",
     "validate": "npm run check && npm run test && npm run build && npm run verify:dist"
   },
   "dependencies": {

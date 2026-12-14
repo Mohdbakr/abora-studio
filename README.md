@@ -137,6 +137,10 @@ All words on the site live in **`src/i18n/ar.ts`** and **`src/i18n/en.ts`**. Bot
 
 The player never autoplays, uses `preload="none"` (nothing downloads until Play), stops any other sample when one starts, works from the keyboard, and falls back to the browser's native controls without JavaScript.
 
+## Showreel
+
+The hero plays a one-minute showreel built only from Ahmed's own published samples. The excerpts (sample, start and end in seconds) live in `src/data/showreel.json`. After changing them, run `npm run showreel` (needs ffmpeg): it rebuilds `public/audio/showreel.mp3`, level-matches the excerpts and joins them with short crossfades, and updates the `showreel` entry in `src/data/audio-manifest.json`. The chapter buttons under the player follow automatically.
+
 ## Contact form (Formspree)
 
 GitHub Pages is static hosting, so form messages go to an external provider. Until one is configured, the form says plainly that it **isn't connected yet**, and its submit button is disabled. It never shows a fake success.
@@ -225,9 +229,10 @@ ABORA = **A**hmed **B**akr **O**riginal **R**ecording & **A**rts (`site.brandExp
 
 ### Still to confirm with Ahmed
 
-- Whether he offers editing / post-production of the voice track as a service, and remote (directed) sessions.
-- Delivery formats and revision terms (nothing is promised on the site until confirmed).
-- Award details: organisers of Golden Voice and Best Presenter; the year of Sawt Watnak season five; links to official announcements or certificates (`evidence` in `src/data/achievements.ts`).
+- Remote and client-directed sessions (live direction over Zoom, Source-Connect, etc.).
+- Delivery formats (WAV/MP3, sample rate), turnaround times, revision terms and commercial usage/licensing (nothing is promised on the site until confirmed).
+- Award details: the organiser of Best Presenter; the year of Sawt Watnak season five; whether Golden Voice was the documentary category (the certificate says "voice-over competition"); links to official announcements (`evidence` in `src/data/achievements.ts`).
+- The showreel excerpts: Ahmed should listen to `public/audio/showreel.mp3` and confirm the choice of moments.
 - Portfolio: whether each sample is a demo, personal performance or commissioned work (`recordingType`); whether the productions credited (Al-Sakr Creativity Group, Meeza Al-Sakr Radio, Radio Al-Izaa'a, On Air) were clients; the Arabic variety of "Al-Samt Qatal" and "Hyenas".
 
 The bio, achievements (`src/data/achievements.ts`), services, sample titles, descriptions and credits, and the contact details all come verbatim from Ahmed's own profile page, captured on 2026-12-14. Nothing is invented.

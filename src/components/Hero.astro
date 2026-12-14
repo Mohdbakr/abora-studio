@@ -5,7 +5,8 @@ import type { Locale } from '../config/site';
 import { t } from '../i18n';
 import SoundMark from './SoundMark.astro';
 import AudioPlayer from './AudioPlayer.astro';
-import { audioFor, featuredSample } from '../data/portfolio';
+import { showreelAudio, showreelChapters } from '../data/showreel';
+import { formatTime } from '../utils/time';
 import portrait from '../assets/images/ahmed-bakr-portrait.jpg';
 
 interface Props {
@@ -13,8 +14,8 @@ interface Props {
 }
 const { locale } = Astro.props;
 const dict = t(locale);
-const featured = featuredSample();
-const featuredAudio = featured ? audioFor(featured.id) : undefined;
+const reel = showreelAudio();
+const chapters = showreelChapters();
 ---
 
 <section class="hero" aria-labelledby="hero-title" data-section="top" id="top">
@@ -30,6 +31,10 @@ const featuredAudio = featured ? audioFor(featured.id) : undefined;
 
       <h1 class="hero__title" id="hero-title">{dict.hero.headline}</h1>
 
+      <ul class="hero__services" aria-label={dict.hero.servicesLabel} role="list">
+        {dict.hero.services.map((item) => <li>{item}</li>)}
+      </ul>
+
       <p class="hero__intro">{dict.hero.intro}</p>
 
       <div class="hero__actions">
@@ -41,19 +46,29 @@ const featuredAudio = featured ? audioFor(featured.id) : undefined;
       </div>
 
       {
-        featured && featuredAudio ? (
-          <div class="hero__listen">
+        reel ? (
+          <div class="hero__listen" id="showreel" data-showreel>
             <p class="hero__listen-label" id="hero-listen-label">
               {dict.hero.featuredLabel}
             </p>
             <AudioPlayer
               locale={locale}
-              id={`hero-${featured.id}`}
-              title={featured.title[locale]}
-              sources={featuredAudio.sources}
-              duration={featuredAudio.duration}
-              peaks={featuredAudio.peaks}
+              id="hero-showreel"
+              title={dict.hero.showreelTitle}
+              sources={reel.sources}
+              duration={reel.duration}
+              peaks={reel.peaks}
             />
+            <ol class="hero__chapters" aria-label={dict.hero.chaptersLabel} role="list">
+              {chapters.map((c) => (
+                <li>
+                  <button type="button" class="hero__chapter" data-chapter={c.start} title={c.sampleTitle[locale]}>
+                    <bdi dir="ltr" class="hero__chapter-time">{formatTime(c.start)}</bdi>
+                    <span>{c.label[locale]}</span>
+                  </button>
+                </li>
+              ))}
+            </ol>
           </div>
         ) : (
           <SoundMark class="hero__wave" bars={57} />
@@ -194,6 +209,79 @@ const featuredAudio = featured ? audioFor(featured.id) : undefined;
     color: var(--gold);
     font-size: var(--step--1);
     font-weight: 500;
+  }
+
+  .hero__services {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 0;
+    margin-block: var(--space-s) 0;
+    padding: 0;
+    list-style: none;
+    color: var(--ink);
+    font-size: var(--step-0);
+    font-weight: 500;
+  }
+
+  @media (max-width: 30rem) {
+    .hero__services {
+      font-size: var(--step--1);
+    }
+
+    .hero__services li:not(:last-child)::after {
+      margin-inline: 0.5rem;
+    }
+  }
+
+  .hero__services li:not(:last-child)::after {
+    content: '';
+    display: inline-block;
+    inline-size: 1px;
+    block-size: 0.9em;
+    margin-inline: 0.75rem;
+    vertical-align: -0.1em;
+    background: var(--gold);
+  }
+
+  /* Showreel chapters: jump straight to a style. */
+  .hero__chapters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    margin-block-start: var(--space-s);
+    padding: 0;
+    list-style: none;
+  }
+
+  .hero__chapter {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 0.45rem;
+    min-block-size: 2.25rem;
+    padding: 0.35rem 0.8rem;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    background: transparent;
+    color: var(--ink-muted, var(--ink));
+    font: inherit;
+    font-size: var(--step--1);
+    cursor: pointer;
+    transition: border-color 0.2s ease, color 0.2s ease, background-color 0.2s ease;
+  }
+
+  .hero__chapter:hover,
+  .hero__chapter[aria-current='true'] {
+    border-color: var(--gold);
+    color: var(--ink);
+  }
+
+  .hero__chapter[aria-current='true'] {
+    background: color-mix(in srgb, var(--gold) 14%, transparent);
+  }
+
+  .hero__chapter-time {
+    color: var(--gold);
+    font-variant-numeric: tabular-nums;
   }
 
   /* ---- Portrait: dark studio backdrop with a warm gold glow ---- */

@@ -3,7 +3,7 @@
  * Footer, directly after the contact form: logo, name, contact details and
  * social icons, centred like a voice studio's sign-off. Only existing content.
  */
-import { Image } from 'astro:assets';
+import { Image, getImage } from 'astro:assets';
 import { ArrowUp } from '@lucide/astro';
 import type { Locale } from '../config/site';
 import { site } from '../config/site';
@@ -12,6 +12,7 @@ import LanguageSwitcher from './LanguageSwitcher.astro';
 import SocialIcons from './SocialIcons.astro';
 import ThemeSwitcher from './ThemeSwitcher.astro';
 import logo from '../assets/images/abora-logo.jpg';
+import micPhoto from '../assets/images/footer-microphone.jpg';
 
 interface Props {
   locale: Locale;
@@ -34,9 +35,12 @@ const expansion = [
   ['A', 'rts'],
 ] as const;
 const arabicGloss = 'أحمد بكر · تسجيلات أصيلة وفنون';
+// Studio microphone with a gold sound wave (supplied by Bakr, 2026-12-14): decorative backdrop.
+const micWide = await getImage({ src: micPhoto, width: 1536, format: 'webp', quality: 72 });
+const micNarrow = await getImage({ src: micPhoto, width: 900, format: 'webp', quality: 70 });
 ---
 
-<footer class="site-footer theme-dark">
+<footer class="site-footer theme-dark" style={`--mic-wide:url('${micWide.src}');--mic-narrow:url('${micNarrow.src}')`}>
   <div class="container site-footer__inner">
     <a class="site-footer__logo" href="#top" aria-label={dict.a11y.homeLink}>
       <Image src={logo} alt={logoAlt} width={240} height={240} densities={[1, 2]} loading="lazy" />
@@ -108,10 +112,23 @@ const arabicGloss = 'أحمد بكر · تسجيلات أصيلة وفنون';
   .site-footer {
     padding-block: var(--space-xl) var(--space-l);
     border-block-start: 1px solid var(--line);
-    /* Pure black, the same as the logo's own background, so the logo sits seamlessly. */
-    background: #000;
+    /* Pure black at the top, where the logo sits, then the studio microphone and
+       its gold sound wave appear, dimmed so every line of text stays readable. */
+    background:
+      linear-gradient(to bottom, #000 0%, rgb(0 0 0 / 0.9) 22%, rgb(0 0 0 / 0.62) 55%, rgb(0 0 0 / 0.8) 100%),
+      var(--mic-wide) 50% 45% / cover no-repeat,
+      #000;
     color: var(--ink);
     text-align: center;
+  }
+
+  @media (max-width: 44rem) {
+    .site-footer {
+      background:
+        linear-gradient(to bottom, #000 0%, rgb(0 0 0 / 0.88) 25%, rgb(0 0 0 / 0.6) 60%, rgb(0 0 0 / 0.85) 100%),
+        var(--mic-narrow) 22% 50% / cover no-repeat,
+        #000;
+    }
   }
 
   .site-footer__inner {
@@ -129,6 +146,10 @@ const arabicGloss = 'أحمد بكر · تسجيلات أصيلة وفنون';
     inline-size: 100%;
     block-size: auto;
     aspect-ratio: 1;
+    /* The logo's black ground melts into the backdrop; only the gold shows. */
+    mix-blend-mode: lighten;
+    -webkit-mask-image: radial-gradient(closest-side, #000 88%, transparent 100%);
+    mask-image: radial-gradient(closest-side, #000 88%, transparent 100%);
   }
 
   .site-footer__name {

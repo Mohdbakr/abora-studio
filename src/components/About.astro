@@ -31,6 +31,7 @@ const logoAlt =
     <div class="about__text">
       <p class="kicker" data-reveal>{dict.about.kicker}</p>
       <h2 class="section-title" id="about-title" data-reveal>{dict.about.title}</h2>
+      <p class="about__lead" data-reveal>{dict.about.lead}</p>
       <div class="about__body">
         {
           dict.about.paragraphs.map((p, i) => (
@@ -163,6 +164,21 @@ const logoAlt =
 
   .about__body p:first-child {
     color: var(--ink);
+  }
+
+  .about__lead {
+    max-inline-size: 30ch;
+    margin-block: calc(var(--space-s) * -0.5) var(--space-m);
+    padding-inline-start: var(--space-s);
+    border-inline-start: 2px solid var(--gold);
+    color: var(--gold-bright);
+    font-family: var(--font-display);
+    font-size: var(--step-2);
+    line-height: 1.35;
+  }
+
+  :global([lang='en']) .about__lead {
+    font-style: italic;
   }
 
   .about__mark {

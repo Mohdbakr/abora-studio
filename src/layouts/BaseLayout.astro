@@ -55,7 +55,7 @@ const jsonLd = {
       '@id': `${site.url}/#ahmed`,
       name: site.person.nameEn,
       alternateName: site.person.nameAr,
-      jobTitle: locale === 'ar' ? 'معلّق صوتي وفنان أداء صوتي' : 'Arabic Voice Artist',
+      jobTitle: locale === 'ar' ? 'معلّق صوتي عربي' : 'Arabic Voice Over Artist',
       knowsLanguage: { '@type': 'Language', name: 'Arabic', alternateName: 'ar' },
       ...(site.contact.email ? { email: `mailto:${site.contact.email}` } : {}),
       ...(site.contact.phone ? { telephone: site.contact.phone } : {}),

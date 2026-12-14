@@ -11,9 +11,9 @@ export const en: Dictionary = {
   otherLanguageLabel: 'اقرأ هذه الصفحة بالعربية',
 
   meta: {
-    title: 'Ahmed Bakr | Arabic Voice Artist | ABORA Studio',
+    title: 'Ahmed Bakr | Arabic Voice Over Artist | ABORA Studio',
     description:
-      'Arabic voice-over by Ahmed Bakr in Modern Standard Arabic and Egyptian colloquial: documentary, promo, radio, narration and poetry. Listen to samples and send your brief.',
+      'Professional Arabic voice over artist in Modern Standard and Egyptian Arabic: commercials, documentary narration, literary narration and radio. Hear the showreel and send your brief.',
     ogImageAlt: 'The Ahmed Bakr Voice Over logo beside a portrait of Ahmed',
   },
 
@@ -37,21 +37,27 @@ export const en: Dictionary = {
   hero: {
     eyebrow: 'ABORA Studio',
     name: 'Ahmed Bakr',
-    role: 'Arabic Voice Artist',
-    headline: 'Every story deserves a voice worth hearing.',
+    role: 'Professional Arabic Voice-Over Artist',
+    services: ['Commercials', 'Documentary', 'Narration', 'Radio'],
+    headline: 'A voice worthy of every story.',
     intro:
       'Arabic voice-over in Modern Standard Arabic and Egyptian colloquial, for documentaries, promos, radio, narration and poetry. For productions that need to sound native to Arabic-speaking audiences.',
-    ctaListen: 'Listen to samples',
-    ctaContact: 'Start a project',
+    ctaListen: 'Listen to my voice',
+    ctaContact: 'Hire Ahmed',
     portraitAlt: 'Ahmed Bakr in a black suit, photographed against a dark backdrop with a warm gold glow',
-    featuredLabel: 'Hear Ahmed’s voice',
+    featuredLabel: 'Showreel: five styles in one minute',
+    showreelTitle: 'Ahmed Bakr showreel',
+    chaptersLabel: 'Jump to a part of the showreel',
+    servicesLabel: 'Areas of work',
   },
 
   about: {
     kicker: 'About Ahmed',
     title: 'A voice is more than words',
+    lead: 'Every script has a message. Every message deserves the right voice.',
     paragraphs: [
       'I’m Ahmed Bakr. I perform poetry recitation and voice work in Modern Standard Arabic and Egyptian colloquial. When I perform, what matters to me is that the meaning and the feeling come through, not just that the words are said correctly.',
+      'To me, voice-over is an art of interpretation, not reading aloud: I start by understanding the message, then bring clarity, emotion, rhythm and authenticity together so the words come to life.',
       'My recordings span documentary and promo voice-over, radio ads, programmes and news, novel and children’s narration, poetry and Islamic supplication. I’ve gathered samples of them here.',
       'ABORA Studio is my own label: the place where my Arabic voice meets your story.',
       'I perform in Arabic only. This English edition is here so that producers anywhere in the world can find me, hear my work and reach me directly.',
@@ -104,6 +110,17 @@ export const en: Dictionary = {
     kicker: 'Beyond the voice',
     title: 'What you can count on',
     intro: 'The questions every producer asks before booking a voice, answered plainly.',
+    offerTitle: 'What I voice',
+    offer: [
+      'Commercials',
+      'Documentary narration',
+      'Literary narration',
+      'Poetry & recitation',
+      'Radio presenting',
+      'News & information',
+      'Children’s stories',
+      'Religious & inspirational',
+    ],
   },
 
   clients: {
@@ -125,7 +142,7 @@ export const en: Dictionary = {
 
   contact: {
     kicker: 'Contact',
-    title: 'Let’s give your story its voice.',
+    title: 'Let’s give your story a voice.',
     intro: 'Tell Ahmed about your project: what it is, who it’s for, and how it should sound.',
     emailLabel: 'Email',
     directLabel: 'Or reach Ahmed directly',
@@ -135,16 +152,24 @@ export const en: Dictionary = {
     processTitle: 'How it works',
     process: [
       {
-        title: 'Share your brief',
+        title: 'Share your script',
         body: 'Send the script, or a short description: what it’s for, roughly how long it runs, and where it will be heard.',
       },
       {
-        title: 'Specify the voice',
-        body: 'Say whether you need Modern Standard Arabic or Egyptian colloquial, and the tone and delivery you have in mind.',
+        title: 'Discuss the voice direction',
+        body: 'Modern Standard Arabic or Egyptian colloquial, the tone and the delivery you have in mind. Ahmed gets back to you personally to agree the details and timing.',
       },
       {
-        title: 'Agree the details',
-        body: 'Ahmed gets back to you personally to discuss availability and the next steps.',
+        title: 'Recording',
+        body: 'Ahmed records the performance on his own setup, as agreed with you.',
+      },
+      {
+        title: 'Review and approve',
+        body: 'You listen to the recording and share your feedback before approving it.',
+      },
+      {
+        title: 'Receive your final audio',
+        body: 'The final audio file is delivered in the format you agreed.',
       },
     ],
     whatsappCta: 'Message Ahmed on WhatsApp',

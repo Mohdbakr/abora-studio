@@ -15,10 +15,10 @@ import manifest from './audio-manifest.json';
 export type Localized = { ar: string; en: string };
 
 /**
- * Category groups exactly as Ahmed organises his own portfolio
- * (source: his profile page, captured 2026-12-14).
+ * Category groups for clients browsing by the kind of work they need.
+ * Every published recording must sit in one of these (Bakr's brief, 2026-12-14).
  */
-export type CategoryId = 'poetry' | 'narration' | 'documentary-promo' | 'radio' | 'supplication';
+export type CategoryId = 'commercial' | 'documentary' | 'narration' | 'poetry' | 'radio' | 'news' | 'children' | 'religious';
 
 export interface Category {
   id: CategoryId;
@@ -26,11 +26,14 @@ export interface Category {
 }
 
 export const categories: readonly Category[] = [
-  { id: 'poetry', label: { ar: 'الإلقاء الشعري', en: 'Poetry recitation' } },
-  { id: 'narration', label: { ar: 'السرد والحكايات', en: 'Narration & storytelling' } },
-  { id: 'documentary-promo', label: { ar: 'التعليق الوثائقي والترويجي', en: 'Documentary & promo voice-over' } },
-  { id: 'radio', label: { ar: 'العمل الإذاعي', en: 'Radio work' } },
-  { id: 'supplication', label: { ar: 'الدعاء', en: 'Islamic supplication (du’a)' } },
+  { id: 'commercial', label: { ar: 'إعلانات وترويج', en: 'Commercial & advertising' } },
+  { id: 'documentary', label: { ar: 'تعليق وثائقي', en: 'Documentary' } },
+  { id: 'narration', label: { ar: 'سرد أدبي', en: 'Literary narration' } },
+  { id: 'poetry', label: { ar: 'شعر وإلقاء', en: 'Poetry & recitation' } },
+  { id: 'radio', label: { ar: 'إذاعة وتقديم', en: 'Radio & broadcasting' } },
+  { id: 'news', label: { ar: 'أخبار ومحتوى معلوماتي', en: 'News & information' } },
+  { id: 'children', label: { ar: 'حكايات الأطفال', en: 'Children’s stories' } },
+  { id: 'religious', label: { ar: 'ديني وروحاني', en: 'Religious & inspirational' } },
 ];
 
 /** Variety of Arabic, only where stated on Ahmed's profile or confirmed by him. */
@@ -124,7 +127,7 @@ export const samples: readonly Sample[] = [
     // profile asset 2BEFCMZR.mp3 (0:32)
     id: 'promo-al-sakr',
     status: 'published',
-    category: 'documentary-promo',
+    category: 'commercial',
     kind: { ar: 'تعليق صوتي ترويجي', en: 'Promotional voice-over' },
     title: { ar: 'برومو الصقر', en: 'Al-Sakr Promo' },
     description: {
@@ -140,7 +143,7 @@ export const samples: readonly Sample[] = [
     id: 'documentary-stellar-death',
     status: 'published',
     featured: 2,
-    category: 'documentary-promo',
+    category: 'documentary',
     kind: { ar: 'تعليق صوتي وثائقي', en: 'Documentary voice-over' },
     title: { ar: 'الموت النجمي', en: 'The Death of a Star' },
     description: {
@@ -154,7 +157,7 @@ export const samples: readonly Sample[] = [
     // profile asset H6BYDWSH.mp3 (0:29)
     id: 'radio-ad-meeza-al-sakr',
     status: 'published',
-    category: 'radio',
+    category: 'commercial',
     kind: { ar: 'إعلان إذاعي', en: 'Radio ad' },
     title: { ar: 'إعلان إذاعي لراديو ميزة الصقر', en: 'Meeza Al-Sakr radio ad' },
     description: {
@@ -169,7 +172,7 @@ export const samples: readonly Sample[] = [
     // profile asset QX7SEP4R.mp3 (0:27)
     id: 'kids-donkey-and-tiger',
     status: 'published',
-    category: 'narration',
+    category: 'children',
     kind: { ar: 'حكاية للأطفال', en: 'Children’s story' },
     title: { ar: 'حكاية الحمار والنمر', en: 'The Donkey and the Tiger' },
     description: {
@@ -198,7 +201,7 @@ export const samples: readonly Sample[] = [
     // profile asset 6ETVELAN.mp3 (1:32)
     id: 'news-bulletin',
     status: 'published',
-    category: 'radio',
+    category: 'news',
     kind: { ar: 'موجز إخباري', en: 'News bulletin' },
     title: { ar: 'موجز لأهم الأنباء', en: 'Top News Bulletin' },
     description: {
@@ -213,7 +216,7 @@ export const samples: readonly Sample[] = [
     // profile asset MZ5AAPWM.mp3 (1:40)
     id: 'dua-al-sahar',
     status: 'published',
-    category: 'supplication',
+    category: 'religious',
     kind: { ar: 'دعاء', en: 'Islamic supplication (du’a)' },
     title: { ar: 'دعاء السَّحَر', en: 'Dua Al-Sahar' },
     description: {
@@ -232,7 +235,7 @@ export const samples: readonly Sample[] = [
     id: 'documentary-hyenas',
     status: 'published',
     featured: 1,
-    category: 'documentary-promo',
+    category: 'documentary',
     kind: { ar: 'تعليق صوتي وثائقي', en: 'Documentary voice-over' },
     title: { ar: 'الضباع', en: 'Hyenas' },
     language: 'ar',

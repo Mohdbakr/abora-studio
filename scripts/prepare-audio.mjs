@@ -13,7 +13,7 @@
  * normalisation, EQ or trimming. Only the delivery format changes.
  */
 import { execFileSync, spawnSync } from 'node:child_process';
-import { existsSync, mkdirSync, readdirSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { basename, extname, join } from 'node:path';
 
 const ROOT = new URL('..', import.meta.url).pathname;
@@ -38,7 +38,9 @@ if (!existsSync(SRC)) {
 mkdirSync(OUT, { recursive: true });
 
 const masters = readdirSync(SRC).filter((f) => MASTER_EXT.has(extname(f).toLowerCase()));
-const manifest = {};
+// Keep the showreel entry: it is built from these MP3s by scripts/build-showreel.mjs.
+const previous = existsSync(MANIFEST) ? JSON.parse(readFileSync(MANIFEST, 'utf8')) : {};
+const manifest = previous.showreel ? { showreel: previous.showreel } : {};
 
 for (const file of masters) {
   const id = basename(file, extname(file));

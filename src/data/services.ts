@@ -22,28 +22,21 @@ export const services: readonly Service[] = [
     status: 'published',
     title: { ar: 'أداء صوتي بالعربية', en: 'Arabic voice performance' },
     description: {
-      ar: 'أؤدّي بالفصحى والعامية المصرية، في التعليق الوثائقي والترويجي، والعمل الإذاعي، والسرد والحكي، والإلقاء الشعري، والدعاء. وكل العيّنات التي تسمعها هنا بصوتي أنا.',
-      en: 'I perform in Modern Standard Arabic and Egyptian colloquial: documentary and promo voice-over, radio, narration and storytelling, poetry and supplication. Every sample on this page is my own voice.',
+      ar: 'أؤدّي بالفصحى والعامية المصرية: الإعلانات، والتعليق الوثائقي، والسرد الأدبي وحكايات الأطفال، والإلقاء الشعري، والتقديم الإذاعي والأخبار، والمحتوى الديني. وكل العيّنات التي تسمعها هنا بصوتي أنا.',
+      en: 'I perform in Modern Standard Arabic and Egyptian colloquial: commercials, documentary, literary narration and children’s stories, poetry, radio presenting and news, and religious content. Every sample on this page is my own voice.',
     },
   },
   {
+    // Bakr's brief (2026-12-14) lists "audio recording and production" among Ahmed's capabilities.
+    // Delivery formats, turnaround, revisions and remote/directed sessions are still unconfirmed: don't add them.
     id: 'recording',
     status: 'published',
-    title: { ar: 'أسجّل بأدواتي الخاصة', en: 'Recorded on my own setup' },
+    title: { ar: 'تسجيل وإنتاج صوتي', en: 'Recording and production' },
     description: {
-      ar: 'أسجّل بأدواتي الخاصة. اكتب لي في رسالتك كيف تريد جلسة التسجيل، وبأي صيغة تحتاج الملفات، ونتّفق عليها معًا.',
-      en: 'I record on my own equipment. Tell me in your brief how you need the session run and the files delivered, and we’ll agree it together.',
+      ar: 'أسجّل بأدواتي الخاصة، وبحكم عملي في هندسة الصوت أتولّى إنتاج التسجيل الصوتي حتى يخرج جاهزًا لمشروعك. اكتب لي في رسالتك كيف تريد جلسة التسجيل، وبأي صيغة تحتاج الملفات، ونتّفق عليها معًا.',
+      en: 'I record on my own setup and, with my background in audio engineering, handle the production of the voice track so it’s ready for your project. Tell me in your brief how you’d like the session run and which file formats you need, and we’ll agree it together.',
     },
     detail: { ar: 'ميكروفون وكارت صوت من Maono', en: 'Maono microphone and audio interface' },
-  },
-  {
-    id: 'audio-engineering',
-    status: 'published',
-    title: { ar: 'خلفية في هندسة الصوت', en: 'Audio engineering background' },
-    description: {
-      ar: 'إلى جانب الأداء، أعمل في هندسة الصوت. فإن احتاج مشروعك إلى تجهيز الملف الصوتي بعد التسجيل، اذكر لي ذلك في رسالتك.',
-      en: 'Alongside performance, I work in audio engineering. If your project needs the voice track prepared after the session, mention it in your brief.',
-    },
   },
   {
     id: 'direct',

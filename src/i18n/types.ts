@@ -39,17 +39,24 @@ export interface Dictionary {
     eyebrow: string;
     name: string;
     role: string;
+    /** Short service list shown under the headline. */
+    services: string[];
     headline: string;
     intro: string;
     ctaListen: string;
     ctaContact: string;
     portraitAlt: string;
     featuredLabel: string;
+    showreelTitle: string;
+    chaptersLabel: string;
+    servicesLabel: string;
   };
 
   about: {
     kicker: string;
     title: string;
+    /** Short statement of approach, shown large above the paragraphs. */
+    lead: string;
     paragraphs: string[];
     quote: string;
     quoteSource: string;
@@ -98,6 +105,8 @@ export interface Dictionary {
     kicker: string;
     title: string;
     intro: string;
+    offerTitle: string;
+    offer: string[];
   };
 
   clients: {
