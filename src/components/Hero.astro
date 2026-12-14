@@ -66,7 +66,7 @@ const featuredAudio = featured ? audioFor(featured.id) : undefined;
         <Picture
           src={portrait}
           alt={dict.hero.portraitAlt}
-          widths={[360, 540, 723]}
+          widths={[360, 540, 760, 941]}
           sizes="(max-width: 44rem) 90vw, 34vw"
           formats={['avif', 'webp']}
           fallbackFormat="jpg"
@@ -196,7 +196,7 @@ const featuredAudio = featured ? audioFor(featured.id) : undefined;
     font-weight: 500;
   }
 
-  /* ---- Portrait: the light studio backdrop becomes ivory paper ---- */
+  /* ---- Portrait: dark studio backdrop with a warm gold glow ---- */
   .hero__portrait {
     position: relative;
     justify-self: end;
@@ -205,10 +205,10 @@ const featuredAudio = featured ? audioFor(featured.id) : undefined;
 
   .hero__frame {
     position: relative;
-    aspect-ratio: 723 / 1280;
+    aspect-ratio: 941 / 1672;
     max-block-size: 78svh;
     margin-inline-start: auto;
-    background: var(--ivory);
+    background: #120d07;
     overflow: hidden;
   }
 
@@ -230,9 +230,6 @@ const featuredAudio = featured ? audioFor(featured.id) : undefined;
     block-size: 100%;
     object-fit: cover;
     object-position: 50% 0%;
-    /* Multiply turns the photo's white backdrop into the panel's ivory tone
-       without editing the photograph itself. */
-    mix-blend-mode: multiply;
   }
 
   .hero__caption {

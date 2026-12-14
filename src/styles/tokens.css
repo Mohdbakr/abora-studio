@@ -7,8 +7,6 @@
  */
 :root {
   /* Colour: see the theme blocks below. */
-  --ivory: #efe7d6; /* the portrait's backdrop, the same in every theme */
-
   /* Type */
   --font-display-latin: 'Cormorant Garamond', 'Noto Naskh Arabic', Georgia, serif;
   --font-body-latin: 'IBM Plex Sans', 'IBM Plex Sans Arabic', system-ui, sans-serif;

@@ -38,7 +38,7 @@ Ahmed performs in **Arabic**. The English site exists so international teams can
 | Images | `astro:assets` → AVIF/WebP/JPEG at several widths |
 | Tests | Vitest (units), Playwright (end-to-end, desktop + mobile), axe-core (WCAG 2.2 AA), custom dist verifier |
 
-Design: the palette is sampled from the logo (pure black, gold leaf), plus an ivory "paper" tone. The portrait's white studio backdrop is blended into the ivory panel with CSS `mix-blend-mode: multiply`, so the photograph file itself is unaltered. The sound-wave ornament is decorative only (hidden from screen readers) and never pretends to be a recording.
+Design: the palette is sampled from the logo (pure black, gold leaf), plus an ivory "paper" tone. The portrait is shot on a dark backdrop with a warm gold glow, so it sits on the black in either theme. The sound-wave ornament is decorative only (hidden from screen readers) and never pretends to be a recording.
 
 ## Local development
 
@@ -105,7 +105,7 @@ All words on the site live in **`src/i18n/ar.ts`** and **`src/i18n/en.ts`**. Bot
 | Social profiles | `site.social` in `src/config/site.ts` (also added to structured data as `sameAs`) |
 | Services | `src/data/services.ts`: only `status: 'published'` entries render. The section and its nav link disappear when none are published. |
 
-**Replace the photograph:** overwrite `src/assets/images/ahmed-bakr-portrait.jpg` (portrait orientation, light background, at least 1000 px tall). Update `hero.portraitAlt` in both dictionaries. Regenerate the social image if wanted (`public/images/og-abora-studio.jpg`, 1200×630).
+**Replace the photograph:** overwrite `src/assets/images/ahmed-bakr-portrait.jpg` (portrait orientation, about 9:16, at least 1000 px tall). Update `hero.portraitAlt` in both dictionaries. Regenerate the social image if wanted (`public/images/og-abora-studio.jpg`, 1200×630).
 
 **Replace the logo:** overwrite `src/assets/images/abora-logo.jpg` (full logo, square) and `src/assets/images/abora-monogram.png` (square crop of the circular monogram, used in the header and footer). Regenerate `public/favicon/*` and `public/favicon.ico` from the monogram.
 

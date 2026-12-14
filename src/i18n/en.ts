@@ -43,7 +43,7 @@ export const en: Dictionary = {
       'Arabic voice-over in Modern Standard Arabic and Egyptian colloquial, for documentaries, promos, radio, narration and poetry. For productions that need to sound native to Arabic-speaking audiences.',
     ctaListen: 'Listen to samples',
     ctaContact: 'Start a project',
-    portraitAlt: 'Ahmed Bakr in a black suit, photographed against a light backdrop',
+    portraitAlt: 'Ahmed Bakr in a black suit, photographed against a dark backdrop with a warm gold glow',
     featuredLabel: 'Hear Ahmed’s voice',
   },
 
