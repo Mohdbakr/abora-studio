@@ -13,6 +13,26 @@ test.describe('audio player (fixture page)', () => {
     await expect(page.locator(`${state('fixture-tone-a')} [data-toggle]`)).toHaveAccessibleName('Play: Test tone A');
   });
 
+  test('recovers by itself when the first audio request stalls', async ({ browser }) => {
+    // Fresh context so the route is in place before the page loads anything.
+    const context = await browser.newContext();
+    const page = await context.newPage();
+    let requests = 0;
+    await page.route('**/audio/fixture-tone-a.mp3', async (route) => {
+      requests++;
+      if (requests === 1) return; // never answer: a stuck stream, like the one visitors saw
+      await route.continue();
+    });
+    await page.goto('/test-fixtures/player-en/');
+    const a = page.locator(state('fixture-tone-a'));
+    await a.locator('[data-toggle]').click();
+    await expect(a).toHaveAttribute('data-state', 'loading');
+    // No second click: the player restarts the request on its own.
+    await expect(a).toHaveAttribute('data-state', 'playing', { timeout: 12_000 });
+    expect(requests).toBeGreaterThan(1);
+    await context.close();
+  });
+
   test('placeholder samples are never rendered', async ({ page }) => {
     await expect(page.getByText('Draft')).toHaveCount(0);
   });

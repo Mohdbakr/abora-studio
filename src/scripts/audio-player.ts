@@ -70,8 +70,58 @@ function setupPlayer(root: HTMLElement) {
   };
 
   const fail = () => {
+    clearWatchdog();
     audio.pause();
     setState('error');
+  };
+
+  /*
+   * Stall recovery. Some browsers occasionally leave a preload="none" stream
+   * stuck after the first request (the visitor sees "Loading…" until they press
+   * pause and play again). If playback has not started or has stopped advancing
+   * for a few seconds, restart the request from the same position, automatically.
+   */
+  const STALL_MS = 4000;
+  const MAX_RETRIES = 2;
+  let watchdog: number | undefined;
+  let retries = 0;
+  let lastTime = -1;
+  /** True while a stalled stream is being restarted: the 'pause' that load() causes is ours, not the visitor's. */
+  let restarting = false;
+  const clearWatchdog = () => {
+    if (watchdog !== undefined) window.clearTimeout(watchdog);
+    watchdog = undefined;
+  };
+  const armWatchdog = () => {
+    clearWatchdog();
+    lastTime = audio.currentTime;
+    watchdog = window.setTimeout(() => {
+      watchdog = undefined;
+      if (audio.paused || state === 'error') return;
+      const stuck = audio.currentTime === lastTime && audio.readyState < HTMLMediaElement.HAVE_FUTURE_DATA;
+      if (!stuck) return;
+      if (retries >= MAX_RETRIES) return armWatchdog(); // keep waiting; the network may just be slow
+      retries++;
+      const resumeAt = audio.currentTime;
+      restarting = true;
+      audio.load(); // drops the stuck request and starts a fresh one
+      if (resumeAt > 0) {
+        const seekBack = () => {
+          try {
+            audio.currentTime = resumeAt;
+          } catch {
+            /* ignore */
+          }
+        };
+        audio.addEventListener('loadedmetadata', seekBack, { once: true });
+      }
+      setState('loading');
+      audio.play().catch((err) => {
+        restarting = false;
+        if (!(err instanceof DOMException && err.name === 'AbortError')) fail();
+      });
+      armWatchdog();
+    }, STALL_MS);
   };
 
   toggle.addEventListener('click', async () => {
@@ -79,6 +129,8 @@ function setupPlayer(root: HTMLElement) {
     if (audio.paused) {
       pauseOthers(audio);
       if (audio.readyState < HTMLMediaElement.HAVE_FUTURE_DATA) setState('loading');
+      retries = 0;
+      armWatchdog();
       try {
         await audio.play();
       } catch (err) {
@@ -90,14 +142,35 @@ function setupPlayer(root: HTMLElement) {
     }
   });
 
-  audio.addEventListener('play', () => pauseOthers(audio));
-  audio.addEventListener('playing', () => setState('playing'));
-  audio.addEventListener('waiting', () => setState('loading'));
+  audio.addEventListener('play', () => {
+    restarting = false;
+    pauseOthers(audio);
+  });
+  audio.addEventListener('playing', () => {
+    clearWatchdog();
+    setState('playing');
+  });
+  audio.addEventListener('waiting', () => {
+    setState('loading');
+    armWatchdog();
+  });
+  audio.addEventListener('stalled', () => {
+    if (!audio.paused && state === 'loading' && watchdog === undefined) armWatchdog();
+  });
   audio.addEventListener('pause', () => {
+    if (restarting) return;
+    clearWatchdog();
     if (state !== 'error') setState(audio.ended ? 'ended' : 'paused');
   });
   audio.addEventListener('ended', () => setState('ended'));
-  audio.addEventListener('timeupdate', render);
+  audio.addEventListener('timeupdate', () => {
+    // Some browsers resume after buffering without firing 'playing'; time moving means it's playing.
+    if (state === 'loading' && !audio.paused && audio.currentTime > 0 && audio.currentTime !== lastTime) {
+      clearWatchdog();
+      setState('playing');
+    }
+    render();
+  });
   audio.addEventListener('loadedmetadata', () => {
     if (Number.isFinite(audio.duration)) seek.max = audio.duration.toFixed(2);
     seek.disabled = false;
