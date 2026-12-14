@@ -1,0 +1,55 @@
+---
+/**
+ * Root URL. GitHub Pages has no server-side redirects, so "/" routes visitors
+ * statically:
+ *   - with JavaScript: to the language they last read (stored in localStorage),
+ *     otherwise to Arabic;
+ *   - without JavaScript: a <noscript> meta refresh to /ar/;
+ *   - always: visible links to both languages as a fallback.
+ * Search engines are pointed at /ar/ via the canonical link.
+ */
+import '../styles/global.css';
+import { LANG_STORAGE_KEY } from '../utils/i18n';
+---
+
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>ABORA Studio | أحمد بكر</title>
+    <meta name="description" content="ABORA Studio، استوديو الفنان أحمد بكر للتعليق والأداء الصوتي باللغة العربية." />
+    <link rel="canonical" href="https://aborastudio.com/ar/" />
+    <link rel="alternate" hreflang="ar" href="https://aborastudio.com/ar/" />
+    <link rel="alternate" hreflang="en" href="https://aborastudio.com/en/" />
+    <link rel="alternate" hreflang="x-default" href="https://aborastudio.com/ar/" />
+    <link rel="icon" href="/favicon.ico" sizes="48x48" />
+    <meta name="theme-color" content="#070605" />
+    <script is:inline define:vars={{ key: LANG_STORAGE_KEY }}>
+      (function () {
+        var lang = 'ar';
+        try {
+          if (localStorage.getItem(key) === 'en') lang = 'en';
+        } catch (e) {}
+        location.replace('/' + lang + '/' + location.hash);
+      })();
+    </script>
+    <noscript><meta http-equiv="refresh" content="0; url=/ar/" /></noscript>
+  </head>
+  <body>
+    <main class="router">
+      <p><a href="/ar/" hreflang="ar">الدخول إلى الموقع بالعربية</a></p>
+      <p lang="en" dir="ltr"><a href="/en/" hreflang="en">Continue in English</a></p>
+    </main>
+    <style>
+      .router {
+        display: grid;
+        place-content: center;
+        gap: 1rem;
+        min-height: 100vh;
+        text-align: center;
+        color: var(--gold);
+      }
+    </style>
+  </body>
+</html>

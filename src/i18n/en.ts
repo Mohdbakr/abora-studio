@@ -1,0 +1,154 @@
+import type { Dictionary } from './types';
+
+/**
+ * English copy, for international clients looking for Arabic voice talent.
+ * Ahmed performs in Arabic: never describe him as an English voice-over artist.
+ */
+export const en: Dictionary = {
+  locale: 'en',
+  dir: 'ltr',
+  otherLanguageName: 'العربية',
+  otherLanguageLabel: 'اقرأ هذه الصفحة بالعربية',
+
+  meta: {
+    title: 'Ahmed Bakr | Arabic Voice Artist & Audio Creative',
+    description:
+      'ABORA Studio is the studio of Ahmed Bakr, an Arabic voice artist. Listen to his voice and get in touch about Arabic voice-over for your next production.',
+    ogImageAlt: 'The Ahmed Bakr Voice Over logo beside a portrait of Ahmed',
+  },
+
+  a11y: {
+    skipToContent: 'Skip to content',
+    mainNav: 'Main navigation',
+    openMenu: 'Open menu',
+    closeMenu: 'Close menu',
+    homeLink: 'ABORA Studio, home',
+    decorativeNote: 'Decoration inspired by sound waves',
+  },
+
+  nav: {
+    about: 'About',
+    listen: 'Listen',
+    services: 'Services',
+    clients: 'Worldwide',
+    contact: 'Contact',
+  },
+
+  hero: {
+    eyebrow: 'ABORA Studio',
+    name: 'Ahmed Bakr',
+    role: 'Arabic Voice Artist',
+    headline: 'Every story deserves a voice worth hearing.',
+    intro:
+      'Arabic voice-over for agencies, producers and brands who need their message to sound true to Arabic-speaking audiences.',
+    ctaListen: 'Listen to my work',
+    ctaContact: 'Start a project',
+    portraitAlt: 'Ahmed Bakr in a black suit, photographed against a light backdrop',
+    featuredLabel: 'Hear Ahmed’s voice',
+  },
+
+  about: {
+    kicker: 'About Ahmed',
+    title: 'A voice is more than words',
+    paragraphs: [
+      'Ahmed Bakr is an Arabic voice artist. To him, a voice does more than deliver words: it carries emotion, personality and identity, and every script holds a story waiting to be told well.',
+      'ABORA Studio is his personal voice-over brand, the place where his Arabic voice meets your story.',
+      'Ahmed performs in Arabic. This English edition of the site is here so that teams anywhere in the world can find, hear and work with an Arabic voice directly.',
+    ],
+    quote: 'Every voice tells a story.',
+    quoteSource: 'ABORA Studio',
+  },
+
+  listen: {
+    kicker: 'Listen',
+    title: 'Hear the voice before you read about it',
+    intro: 'Selected Arabic recordings by Ahmed. Pick a sample and press play.',
+    allCategories: 'All',
+    filterLabel: 'Filter samples by type',
+    emptyTitle: 'Samples are on their way',
+    emptyBody:
+      'A selection of Ahmed’s Arabic work will be available to listen to here soon. In the meantime, get in touch to request a sample for your project.',
+    emptyCta: 'Request a sample',
+    languageLabel: 'Performance language',
+    arabic: 'Arabic',
+  },
+
+  player: {
+    play: 'Play',
+    pause: 'Pause',
+    seek: 'Playback position',
+    volume: 'Volume',
+    mute: 'Mute',
+    unmute: 'Unmute',
+    loading: 'Loading…',
+    error: 'This recording can’t be played right now.',
+    elapsed: 'Elapsed time',
+    duration: 'Duration',
+    unknownDuration: '--:--',
+    waveformNote: 'Waveform drawn from the recording itself',
+  },
+
+  services: {
+    kicker: 'Services',
+    title: 'What an Arabic voice can do for your project',
+    intro: 'Arabic voice-over and vocal performance.',
+  },
+
+  clients: {
+    kicker: 'Working worldwide',
+    title: 'Authentic Arabic voice, for productions anywhere.',
+    body:
+      'Arabic-speaking audiences can hear the difference between a voice that belongs and one that doesn’t. Ahmed offers Arabic voice-over to international agencies, production companies and brands who want their work to land with Arabic listeners.',
+    audiencesLabel: 'Who it’s for',
+    audiences: [
+      'Advertising agencies',
+      'Production companies',
+      'Documentary producers',
+      'Localization teams',
+      'International brands',
+      'Content creators',
+    ],
+    note: 'All recordings are performed in Arabic.',
+  },
+
+  contact: {
+    kicker: 'Contact',
+    title: 'Let’s give your story its voice.',
+    intro: 'Tell us about your project: what it is, who it’s for, and how it should feel.',
+    emailLabel: 'Or email directly',
+    form: {
+      name: 'Name',
+      email: 'Email',
+      company: 'Company or organisation',
+      optional: '(optional)',
+      projectType: 'Project type',
+      projectTypeHint: 'For example: TV commercial, documentary, e-learning',
+      message: 'Message',
+      submit: 'Send message',
+      sending: 'Sending…',
+      success: 'Thank you, your message has been sent. We’ll be in touch soon.',
+      failure: 'Your message wasn’t sent. Please try again in a moment.',
+      networkFailure: 'We couldn’t connect. Check your internet connection and try again.',
+      notConfiguredTitle: 'The contact form isn’t connected yet',
+      notConfiguredBody:
+        'This form hasn’t been linked to a delivery service, so it can’t send messages yet. Please check back soon.',
+      required: 'This field is required.',
+      invalidEmail: 'Enter a valid email address, like name@example.com',
+      tooShort: 'Please tell us a little more about your project.',
+      errorSummary: 'Please correct the highlighted fields.',
+      honeypot: 'Leave this field empty',
+    },
+  },
+
+  footer: {
+    tagline: 'Every voice tells a story.',
+    rights: 'All rights reserved.',
+    backToTop: 'Back to top',
+  },
+
+  notFound: {
+    title: 'This page is silent',
+    body: 'We couldn’t find the page you were looking for.',
+    cta: 'Back to the home page',
+  },
+};

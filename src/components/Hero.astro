@@ -1,0 +1,349 @@
+---
+import { Picture } from 'astro:assets';
+import { Headphones } from '@lucide/astro';
+import type { Locale } from '../config/site';
+import { t } from '../i18n';
+import SoundMark from './SoundMark.astro';
+import AudioPlayer from './AudioPlayer.astro';
+import { audioFor, featuredSample } from '../data/portfolio';
+import portrait from '../assets/images/ahmed-bakr-portrait.jpg';
+
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const dict = t(locale);
+const featured = featuredSample();
+const featuredAudio = featured ? audioFor(featured.id) : undefined;
+---
+
+<section class="hero" aria-labelledby="hero-title" data-section="top" id="top">
+  <div class="hero__grid container">
+    <div class="hero__copy">
+      <p class="hero__eyebrow">
+        <bdi class="latin" lang="en">{dict.hero.eyebrow}</bdi>
+        <span class="hero__rule" aria-hidden="true"></span>
+        <span>{dict.hero.role}</span>
+      </p>
+
+      <p class="hero__name">{dict.hero.name}</p>
+
+      <h1 class="hero__title" id="hero-title">{dict.hero.headline}</h1>
+
+      <p class="hero__intro">{dict.hero.intro}</p>
+
+      <div class="hero__actions">
+        <a class="button button--primary" href="#listen">
+          <Headphones aria-hidden="true" />
+          {dict.hero.ctaListen}
+        </a>
+        <a class="button" href="#contact">{dict.hero.ctaContact}</a>
+      </div>
+
+      {
+        featured && featuredAudio ? (
+          <div class="hero__listen">
+            <p class="hero__listen-label" id="hero-listen-label">
+              {dict.hero.featuredLabel}
+            </p>
+            <AudioPlayer
+              locale={locale}
+              id={`hero-${featured.id}`}
+              title={featured.title[locale]}
+              sources={featuredAudio.sources}
+              duration={featuredAudio.duration}
+              peaks={featuredAudio.peaks}
+            />
+          </div>
+        ) : (
+          <SoundMark class="hero__wave" bars={57} />
+        )
+      }
+    </div>
+
+    <figure class="hero__portrait">
+      <div class="hero__frame">
+        <Picture
+          src={portrait}
+          alt={dict.hero.portraitAlt}
+          widths={[360, 540, 723]}
+          sizes="(max-width: 44rem) 90vw, 34vw"
+          formats={['avif', 'webp']}
+          fallbackFormat="jpg"
+          loading="eager"
+          fetchpriority="high"
+          class="hero__img"
+        />
+      </div>
+      <figcaption class="hero__caption latin" lang="en" dir="ltr" aria-hidden="true">
+        Ahmed Bakr · Voice Over
+      </figcaption>
+    </figure>
+  </div>
+
+</section>
+
+<style>
+  .hero {
+    position: relative;
+    padding-block: clamp(1.5rem, 3vw, 3rem) var(--space-xl);
+    overflow: clip;
+  }
+
+  /* A single warm light, like a studio lamp behind the microphone. */
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset-block-start: -20%;
+    inset-inline-start: -10%;
+    inline-size: 70vw;
+    block-size: 70vw;
+    background: radial-gradient(closest-side, rgb(214 170 76 / 0.12), transparent 70%);
+    pointer-events: none;
+  }
+
+  .hero__grid {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    gap: clamp(2rem, 5vw, 6rem);
+    align-items: center;
+    min-block-size: min(calc(100svh - var(--header-height) - 4rem), 52rem);
+  }
+
+  .hero__eyebrow {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.85rem;
+    color: var(--gold);
+    font-size: var(--step--1);
+    font-weight: 500;
+  }
+
+  .hero__eyebrow .latin {
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    font-size: 0.95rem;
+  }
+
+  .hero__rule {
+    inline-size: 2.5rem;
+    block-size: 1px;
+    background: var(--line-strong);
+  }
+
+  .hero__name {
+    margin-block-start: var(--space-m);
+    color: var(--ink-muted);
+    font-family: var(--font-display);
+    font-size: var(--step-2);
+    font-weight: 500;
+    line-height: 1.2;
+  }
+
+  .hero__title {
+    margin-block-start: var(--space-s);
+    font-size: var(--step-4);
+    font-weight: 700;
+    max-inline-size: 15ch;
+    background: var(--gold-gradient);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: var(--gold);
+    -webkit-text-fill-color: transparent;
+  }
+
+  :global([lang='en']) .hero__title {
+    font-weight: 600;
+    max-inline-size: 13ch;
+    letter-spacing: -0.01em;
+  }
+
+  .hero__intro {
+    margin-block-start: var(--space-m);
+    max-inline-size: 40ch;
+    color: var(--ink);
+    font-size: var(--step-1);
+    opacity: 0.88;
+  }
+
+  .hero__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-s);
+    margin-block-start: var(--space-l);
+  }
+
+  .hero :global(.hero__wave) {
+    --soundmark-height: 3rem;
+    margin-block-start: var(--space-xl);
+    max-inline-size: 30rem;
+  }
+
+  /* A real, playable sample right in the hero (waveform measured from the file). */
+  .hero__listen {
+    margin-block-start: var(--space-l);
+    padding-block-start: var(--space-m);
+    border-block-start: 1px solid var(--line);
+    max-inline-size: 36rem;
+  }
+
+  .hero__listen-label {
+    margin-block-end: var(--space-s);
+    color: var(--gold);
+    font-size: var(--step--1);
+    font-weight: 500;
+  }
+
+  /* ---- Portrait: the light studio backdrop becomes ivory paper ---- */
+  .hero__portrait {
+    position: relative;
+    justify-self: end;
+    inline-size: min(100%, 27rem);
+  }
+
+  .hero__frame {
+    position: relative;
+    aspect-ratio: 723 / 1280;
+    max-block-size: 78svh;
+    margin-inline-start: auto;
+    background: var(--paper);
+    overflow: hidden;
+  }
+
+  /* Offset gold hairline frame. */
+  .hero__portrait::before {
+    content: '';
+    position: absolute;
+    inset: 1.25rem -1.25rem -1.25rem 1.25rem;
+    border: 1px solid var(--line-strong);
+    pointer-events: none;
+  }
+
+  :global([dir='rtl']) .hero__portrait::before {
+    inset: 1.25rem 1.25rem -1.25rem -1.25rem;
+  }
+
+  .hero__frame :global(img) {
+    inline-size: 100%;
+    block-size: 100%;
+    object-fit: cover;
+    object-position: 50% 0%;
+    /* Multiply turns the photo's white backdrop into the panel's ivory tone
+       without editing the photograph itself. */
+    mix-blend-mode: multiply;
+  }
+
+  .hero__caption {
+    position: absolute;
+    bottom: 0;
+    left: calc(100% + 1.75rem);
+    writing-mode: vertical-rl;
+    color: var(--ink-muted);
+    font-size: 0.78rem;
+    letter-spacing: 0.32em;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+
+  /* In LTR the portrait sits at the right edge, so the caption goes on its left. */
+  :global([dir='ltr']) .hero__caption {
+    left: auto;
+    right: calc(100% + 1.75rem);
+    transform: rotate(180deg);
+  }
+
+  /* ---- Entrance (CSS only; content is never held back for long) ---- */
+  @media (prefers-reduced-motion: no-preference) {
+    .hero__copy > * {
+      animation: rise 900ms var(--ease-out) both;
+    }
+    .hero__copy > :nth-child(2) {
+      animation-delay: 80ms;
+    }
+    .hero__copy > :nth-child(3) {
+      animation-delay: 160ms;
+    }
+    .hero__copy > :nth-child(4) {
+      animation-delay: 240ms;
+    }
+    .hero__copy > :nth-child(5) {
+      animation-delay: 320ms;
+    }
+    .hero__copy > :nth-child(6) {
+      animation-delay: 400ms;
+    }
+    .hero__frame {
+      animation: unveil 1200ms var(--ease-out) both;
+    }
+  }
+
+  @keyframes rise {
+    from {
+      opacity: 0;
+      transform: translateY(1rem);
+    }
+  }
+
+  @keyframes unveil {
+    from {
+      clip-path: inset(100% 0 0 0);
+    }
+    to {
+      clip-path: inset(0 0 0 0);
+    }
+  }
+
+  @media (max-width: 64rem) {
+    .hero__caption {
+      display: none;
+    }
+  }
+
+  /* ---- Mobile ---- */
+  @media (max-width: 44rem) {
+    .hero__grid {
+      grid-template-columns: minmax(0, 1fr);
+      min-block-size: 0;
+      gap: var(--space-l);
+    }
+
+    .hero__portrait {
+      order: -1;
+      justify-self: stretch;
+      inline-size: 100%;
+    }
+
+    .hero__frame {
+      aspect-ratio: 5 / 4;
+      max-block-size: 38svh;
+      margin-inline: 0 1.25rem;
+    }
+
+    .hero__portrait::before {
+      inset: 0.9rem 0 -0.9rem 1.25rem;
+    }
+
+    :global([dir='rtl']) .hero__portrait::before {
+      inset: 0.9rem 1.25rem -0.9rem 0;
+    }
+
+    .hero__caption {
+      display: none;
+    }
+
+    .hero__name {
+      margin-block-start: var(--space-m);
+    }
+
+    .hero :global(.hero__wave),
+    .hero__listen {
+      margin-block-start: var(--space-l);
+    }
+
+    .hero__actions .button {
+      flex: 1 1 14rem;
+    }
+  }
+</style>

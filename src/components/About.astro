@@ -1,0 +1,142 @@
+---
+import { Picture } from 'astro:assets';
+import type { Locale } from '../config/site';
+import { t } from '../i18n';
+import logo from '../assets/images/abora-logo.jpg';
+
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const dict = t(locale);
+const logoAlt =
+  locale === 'ar'
+    ? 'شعار أحمد بكر للتعليق الصوتي: حرفا AB مع ميكروفون وموجة صوتية بالذهبي على الأسود'
+    : 'The Ahmed Bakr Voice Over logo: an AB monogram with a microphone and sound wave in gold on black';
+---
+
+<section class="section about" id="about" aria-labelledby="about-title" data-section="about">
+  <div class="about__grid container">
+    <div class="about__text">
+      <p class="kicker" data-reveal>{dict.about.kicker}</p>
+      <h2 class="section-title" id="about-title" data-reveal>{dict.about.title}</h2>
+      <div class="about__body">
+        {
+          dict.about.paragraphs.map((p, i) => (
+            <p data-reveal style={`--reveal-delay:${i * 90}ms`} set:html={p.replace('ABORA Studio', '<bdi class="latin" lang="en">ABORA Studio</bdi>')} />
+          ))
+        }
+      </div>
+    </div>
+
+    <figure class="about__mark" data-reveal>
+      <Picture
+        src={logo}
+        alt={logoAlt}
+        widths={[400, 640, 900]}
+        sizes="(max-width: 52rem) 90vw, 38vw"
+        formats={['avif', 'webp']}
+        fallbackFormat="jpg"
+        loading="lazy"
+        class="about__logo"
+      />
+    </figure>
+
+    <blockquote class="about__quote" data-reveal>
+      <p>{dict.about.quote}</p>
+      <footer><bdi class="latin" lang="en">{dict.about.quoteSource}</bdi></footer>
+    </blockquote>
+  </div>
+</section>
+
+<style>
+  .about {
+    border-block-start: 1px solid var(--line);
+  }
+
+  .about__grid {
+    display: grid;
+    grid-template-columns: minmax(0, 6fr) minmax(0, 5fr);
+    grid-template-areas:
+      'text mark'
+      'quote quote';
+    gap: var(--space-xl) clamp(2rem, 6vw, 7rem);
+    align-items: center;
+  }
+
+  .about__text {
+    grid-area: text;
+  }
+
+  .about__body {
+    display: grid;
+    gap: var(--space-m);
+    max-inline-size: 54ch;
+    color: var(--ink-muted);
+    font-size: var(--step-1);
+  }
+
+  .about__body p:first-child {
+    color: var(--ink);
+  }
+
+  .about__mark {
+    grid-area: mark;
+    position: relative;
+  }
+
+  .about__mark::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    box-shadow: inset 0 0 0 1px var(--line);
+    pointer-events: none;
+  }
+
+  .about__logo :global(img),
+  .about__mark :global(img) {
+    inline-size: 100%;
+    aspect-ratio: 1;
+    object-fit: cover;
+  }
+
+  .about__quote {
+    grid-area: quote;
+    display: grid;
+    gap: var(--space-s);
+    justify-items: center;
+    padding-block-start: var(--space-xl);
+    border-block-start: 1px solid var(--line);
+    text-align: center;
+  }
+
+  .about__quote p {
+    font-family: var(--font-display);
+    font-size: var(--step-4);
+    font-weight: 500;
+    line-height: var(--leading-display);
+    color: var(--ink);
+  }
+
+  :global([lang='en']) .about__quote p {
+    font-style: italic;
+  }
+
+  .about__quote footer {
+    color: var(--gold);
+    font-size: var(--step--1);
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+  }
+
+  @media (max-width: 52rem) {
+    .about__grid {
+      grid-template-columns: minmax(0, 1fr);
+      grid-template-areas: 'text' 'mark' 'quote';
+    }
+
+    .about__mark {
+      max-inline-size: 26rem;
+    }
+  }
+</style>

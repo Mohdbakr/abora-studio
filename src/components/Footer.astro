@@ -1,0 +1,134 @@
+---
+import { Image } from 'astro:assets';
+import { ArrowUp } from '@lucide/astro';
+import type { Locale } from '../config/site';
+import { site } from '../config/site';
+import { t } from '../i18n';
+import LanguageSwitcher from './LanguageSwitcher.astro';
+import monogram from '../assets/images/abora-monogram.png';
+
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const dict = t(locale);
+const year = new Date().getFullYear();
+---
+
+<footer class="site-footer">
+  <div class="container site-footer__inner">
+    <div class="site-footer__brand">
+      <Image src={monogram} alt="" width={88} height={88} densities={[1, 2]} loading="lazy" class="site-footer__mark" />
+      <p class="site-footer__tagline">{dict.footer.tagline}</p>
+    </div>
+
+    <div class="site-footer__meta">
+      {
+        site.social.length > 0 && (
+          <ul class="site-footer__social" role="list">
+            {site.social.map((s) => (
+              <li>
+                <a href={s.url} rel="me noopener" target="_blank">
+                  {s.label}
+                </a>
+              </li>
+            ))}
+          </ul>
+        )
+      }
+      <LanguageSwitcher locale={locale} variant="footer" />
+      <a class="site-footer__top" href="#top">
+        <ArrowUp aria-hidden="true" />
+        {dict.footer.backToTop}
+      </a>
+    </div>
+
+    <p class="site-footer__legal">
+      © <bdi>{year}</bdi> <bdi class="latin" lang="en">ABORA Studio</bdi> · {dict.hero.name}. {dict.footer.rights}
+    </p>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    padding-block: var(--space-xl) var(--space-l);
+    border-block-start: 1px solid var(--line);
+  }
+
+  .site-footer__inner {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: var(--space-l);
+    align-items: center;
+  }
+
+  .site-footer__brand {
+    display: flex;
+    align-items: center;
+    gap: var(--space-m);
+  }
+
+  .site-footer__brand :global(.site-footer__mark) {
+    inline-size: 4.5rem;
+    block-size: 4.5rem;
+    border-radius: 50%;
+  }
+
+  .site-footer__tagline {
+    font-family: var(--font-display);
+    font-size: var(--step-2);
+    color: var(--ink);
+  }
+
+  :global([lang='en']) .site-footer__tagline {
+    font-style: italic;
+  }
+
+  .site-footer__meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-m);
+  }
+
+  .site-footer__social {
+    display: flex;
+    gap: var(--space-s);
+    padding: 0;
+    list-style: none;
+  }
+
+  .site-footer__social a,
+  .site-footer__top {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    min-block-size: 2.75rem;
+    color: var(--ink-muted);
+    font-size: var(--step--1);
+    text-decoration: none;
+  }
+
+  .site-footer__social a:hover,
+  .site-footer__top:hover {
+    color: var(--gold-bright);
+  }
+
+  .site-footer__top :global(svg) {
+    inline-size: 1rem;
+  }
+
+  .site-footer__legal {
+    grid-column: 1 / -1;
+    padding-block-start: var(--space-m);
+    border-block-start: 1px solid var(--line);
+    color: var(--ink-muted);
+    font-size: var(--step--1);
+  }
+
+  @media (max-width: 44rem) {
+    .site-footer__inner {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+</style>

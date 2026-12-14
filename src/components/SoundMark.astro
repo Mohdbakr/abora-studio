@@ -1,0 +1,66 @@
+---
+/**
+ * Decorative sound-wave motif, echoing the wave mark in the ABORA logo.
+ * It is ornament only: hidden from assistive tech, and never presented as a
+ * visualisation of any real recording. Bar heights follow a fixed, symmetric
+ * envelope (like the logo's mark), not audio data.
+ */
+interface Props {
+  bars?: number;
+  animated?: boolean;
+  class?: string;
+}
+const { bars = 41, animated = true, class: className = '' } = Astro.props;
+const mid = (bars - 1) / 2;
+const heights = Array.from({ length: bars }, (_, i) => {
+  const d = Math.abs(i - mid) / mid; // 0 at centre → 1 at edges
+  const envelope = Math.cos((d * Math.PI) / 2) ** 1.4;
+  const texture = 0.55 + 0.45 * Math.abs(Math.sin(i * 1.7));
+  return Math.max(0.08, envelope * texture);
+});
+---
+
+<div class:list={['soundmark', className, { 'soundmark--animated': animated }]} aria-hidden="true">
+  {
+    heights.map((h, i) => (
+      <span style={`--h:${h.toFixed(3)};--i:${i}`} />
+    ))
+  }
+</div>
+
+<style>
+  .soundmark {
+    display: flex;
+    align-items: center;
+    gap: clamp(2px, 0.35vw, 5px);
+    block-size: var(--soundmark-height, 3.5rem);
+  }
+
+  .soundmark span {
+    flex: 1 1 0;
+    max-inline-size: 4px;
+    min-inline-size: 1.5px;
+    block-size: calc(var(--h) * 100%);
+    border-radius: 2px;
+    background: var(--gold-gradient);
+    background-size: 100% 300%;
+    opacity: calc(0.35 + var(--h) * 0.65);
+    transform-origin: center;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .soundmark--animated span {
+      animation: breathe 3.2s var(--ease-out) infinite alternate;
+      animation-delay: calc(var(--i) * -137ms);
+    }
+  }
+
+  @keyframes breathe {
+    from {
+      transform: scaleY(0.55);
+    }
+    to {
+      transform: scaleY(1);
+    }
+  }
+</style>

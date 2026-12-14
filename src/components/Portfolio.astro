@@ -1,0 +1,292 @@
+---
+import { Mail } from '@lucide/astro';
+import type { Locale } from '../config/site';
+import { t } from '../i18n';
+import {
+  activeCategories,
+  audioFor,
+  categories,
+  publishedSamples,
+  type AudioAsset,
+  type Sample,
+} from '../data/portfolio';
+import AudioPlayer from './AudioPlayer.astro';
+import SoundMark from './SoundMark.astro';
+
+interface Props {
+  locale: Locale;
+  /** Override the sample list (used by the test fixture page). */
+  samples?: readonly Sample[];
+  /** Override measured audio assets (used by the test fixture page). */
+  assets?: Record<string, AudioAsset>;
+}
+const { locale, samples: override, assets } = Astro.props;
+const dict = t(locale);
+const list = override ? publishedSamples(override) : publishedSamples();
+const active = override ? activeCategories(override) : activeCategories();
+const labelFor = (id: string | undefined) => !id ? null : categories.find((c) => c.id === id)?.label[locale] ?? id;
+const pad = (n: number) => (locale === 'ar' ? (n + 1).toLocaleString('ar-EG', { minimumIntegerDigits: 2 }) : String(n + 1).padStart(2, '0'));
+---
+
+<section class="section listen" id="listen" aria-labelledby="listen-title" data-section="listen">
+  <div class="container">
+    <header class="listen__head">
+      <div>
+        <p class="kicker" data-reveal>{dict.listen.kicker}</p>
+        <h2 class="section-title" id="listen-title" data-reveal>{dict.listen.title}</h2>
+      </div>
+      {list.length > 0 && <p class="lede" data-reveal>{dict.listen.intro}</p>}
+    </header>
+
+    {
+      list.length > 0 ? (
+        <>
+          {active.length > 1 && (
+            <div class="filters" role="group" aria-label={dict.listen.filterLabel} data-filters hidden>
+              <button type="button" class="filter" aria-pressed="true" data-filter="all">
+                {dict.listen.allCategories}
+              </button>
+              {active.map((c) => (
+                <button type="button" class="filter" aria-pressed="false" data-filter={c.id}>
+                  {c.label[locale]}
+                </button>
+              ))}
+            </div>
+          )}
+
+          <ol class="tracks" role="list">
+            {list.map((sample, i) => {
+              const audio = assets ? assets[sample.id] : audioFor(sample.id);
+              return (
+                <li class="track" data-category={sample.category} data-reveal>
+                  <article aria-labelledby={`sample-${sample.id}-title`}>
+                    <div class="track__info">
+                      <span class="track__index" aria-hidden="true">
+                        {pad(i)}
+                      </span>
+                      <div>
+                        {labelFor(sample.category) && <p class="track__category">{labelFor(sample.category)}</p>}
+                        <h3 class="track__title" id={`sample-${sample.id}-title`}>
+                          {sample.title[locale]}
+                        </h3>
+                        {sample.description && <p class="track__desc">{sample.description[locale]}</p>}
+                        <dl class="track__facts">
+                          <div>
+                            <dt>{dict.listen.languageLabel}</dt>
+                            <dd>{dict.listen.arabic}</dd>
+                          </div>
+                          {sample.delivery && (
+                            <div>
+                              <dt class="sr-only">{locale === 'ar' ? 'أسلوب الأداء' : 'Delivery'}</dt>
+                              <dd>{sample.delivery[locale]}</dd>
+                            </div>
+                          )}
+                          {sample.credit && (
+                            <div>
+                              <dt class="sr-only">{locale === 'ar' ? 'العميل أو المشروع' : 'Client or project'}</dt>
+                              <dd>{sample.credit[locale]}</dd>
+                            </div>
+                          )}
+                        </dl>
+                      </div>
+                    </div>
+                    <AudioPlayer
+                      locale={locale}
+                      id={sample.id}
+                      title={sample.title[locale]}
+                      sources={audio?.sources ?? [{ src: `/audio/${sample.id}.mp3`, type: 'audio/mpeg' }]}
+                      duration={audio?.duration}
+                      peaks={audio?.peaks}
+                    />
+                  </article>
+                </li>
+              );
+            })}
+          </ol>
+        </>
+      ) : (
+        <div class="empty" data-reveal>
+          <SoundMark bars={71} class="empty__wave" />
+          <div class="empty__text">
+            <h3 class="empty__title">{dict.listen.emptyTitle}</h3>
+            <p>{dict.listen.emptyBody}</p>
+            <a class="button button--primary" href="#contact">
+              <Mail aria-hidden="true" />
+              {dict.listen.emptyCta}
+            </a>
+          </div>
+        </div>
+      )
+    }
+  </div>
+</section>
+
+<style>
+  .listen {
+    background: linear-gradient(to bottom, var(--night), var(--night-2) 30%, var(--night-2));
+    border-block-start: 1px solid var(--line);
+  }
+
+  .listen__head {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: var(--space-l);
+    align-items: end;
+    margin-block-end: var(--space-xl);
+  }
+
+  .listen__head .section-title {
+    margin-block-end: 0;
+  }
+
+  /* ---- Filters ---- */
+  .filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+    margin-block-end: var(--space-l);
+  }
+
+  :global(.js) .filters[hidden] {
+    display: flex;
+  }
+
+  .filter {
+    min-block-size: 2.75rem;
+    padding: 0.4rem 1.1rem;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    background: transparent;
+    color: var(--ink-muted);
+    font-size: var(--step--1);
+    transition:
+      color 200ms var(--ease-out),
+      border-color 200ms var(--ease-out),
+      background-color 200ms var(--ease-out);
+  }
+
+  .filter:hover {
+    color: var(--ink);
+    border-color: var(--gold);
+  }
+
+  .filter[aria-pressed='true'] {
+    background: var(--gold);
+    border-color: var(--gold);
+    color: var(--night);
+  }
+
+  /* ---- Track list: an editorial tracklist, not a grid of cards ---- */
+  .tracks {
+    padding: 0;
+    list-style: none;
+    border-block-start: 1px solid var(--line);
+  }
+
+  .track[hidden] {
+    display: none;
+  }
+
+  .track article {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    gap: var(--space-m) var(--space-xl);
+    align-items: center;
+    padding-block: var(--space-l);
+    border-block-end: 1px solid var(--line);
+  }
+
+  .track__info {
+    display: flex;
+    gap: var(--space-m);
+  }
+
+  .track__index {
+    color: var(--gold);
+    font-family: var(--font-display);
+    font-size: var(--step-2);
+    line-height: 1;
+    padding-block-start: 0.4rem;
+  }
+
+  .track__category {
+    color: var(--gold);
+    font-size: var(--step--1);
+  }
+
+  .track__title {
+    font-size: var(--step-2);
+    margin-block: 0.2rem 0.4rem;
+  }
+
+  .track__desc {
+    color: var(--ink-muted);
+  }
+
+  .track__facts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.3rem 1.2rem;
+    margin-block-start: 0.6rem;
+    color: var(--ink-muted);
+    font-size: var(--step--1);
+  }
+
+  .track__facts div {
+    display: flex;
+    gap: 0.4rem;
+  }
+
+  .track__facts dt:not(.sr-only)::after {
+    content: ':';
+  }
+
+  /* ---- Empty state: honest, still on-brand ---- */
+  .empty {
+    position: relative;
+    display: grid;
+    gap: var(--space-l);
+    padding: var(--space-xl) clamp(1.5rem, 5vw, 5rem);
+    border: 1px solid var(--line);
+    background:
+      radial-gradient(ellipse at 50% 0%, rgb(214 170 76 / 0.08), transparent 60%),
+      var(--night);
+    text-align: center;
+    justify-items: center;
+  }
+
+  .empty :global(.empty__wave) {
+    --soundmark-height: 4.5rem;
+    inline-size: min(100%, 38rem);
+  }
+
+  .empty__text {
+    display: grid;
+    gap: var(--space-s);
+    justify-items: center;
+    max-inline-size: 44ch;
+  }
+
+  .empty__text p {
+    color: var(--ink-muted);
+  }
+
+  .empty__text .button {
+    margin-block-start: var(--space-s);
+  }
+
+  .empty__title {
+    font-size: var(--step-2);
+  }
+
+  @media (max-width: 52rem) {
+    .listen__head {
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-s);
+    }
+
+    .track article {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+</style>

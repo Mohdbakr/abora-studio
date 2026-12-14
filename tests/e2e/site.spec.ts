@@ -1,0 +1,144 @@
+import { expect, test, type Page } from '@playwright/test';
+
+async function openMenuIfCollapsed(page: Page) {
+  const toggle = page.locator('[data-menu-toggle]');
+  if (await toggle.isVisible()) {
+    await toggle.click();
+    await expect(toggle).toHaveAttribute('aria-expanded', 'true');
+  }
+}
+
+test.describe('routing', () => {
+  test('root routes a first-time visitor to Arabic', async ({ page }) => {
+    await page.goto('/');
+    await expect(page).toHaveURL(/\/ar\/$/);
+    await expect(page.locator('html')).toHaveAttribute('lang', 'ar');
+  });
+
+  test('root remembers a visitor who chose English', async ({ page }) => {
+    await page.goto('/en/');
+    await page.goto('/');
+    await expect(page).toHaveURL(/\/en\/$/);
+  });
+
+  test('root works without JavaScript', async ({ browser }) => {
+    const context = await browser.newContext({ javaScriptEnabled: false });
+    const page = await context.newPage();
+    await page.goto('/');
+    await expect(page).toHaveURL(/\/ar\/$/);
+    await context.close();
+  });
+
+  for (const [path, lang, dir] of [
+    ['/ar/', 'ar', 'rtl'],
+    ['/en/', 'en', 'ltr'],
+  ] as const) {
+    test(`${path} loads directly, survives refresh, and has lang/dir`, async ({ page }) => {
+      const response = await page.goto(path);
+      expect(response?.status()).toBe(200);
+      await page.reload();
+      await expect(page.locator('html')).toHaveAttribute('lang', lang);
+      await expect(page.locator('html')).toHaveAttribute('dir', dir);
+      await expect(page.locator('h1')).toHaveCount(1);
+    });
+  }
+
+  test('language routes without a trailing slash redirect', async ({ page }) => {
+    await page.goto('/en');
+    await expect(page).toHaveURL(/\/en\/$/);
+  });
+
+  test('unknown pages return the bilingual 404', async ({ page }) => {
+    const response = await page.goto('/en/does-not-exist/');
+    expect(response?.status()).toBe(404);
+    await expect(page.getByRole('link', { name: /Back to the home page/ })).toBeVisible();
+  });
+});
+
+test.describe('language switching', () => {
+  test('keeps the current section', async ({ page }) => {
+    await page.goto('/ar/');
+    await page.locator('#contact').scrollIntoViewIfNeeded();
+    await page.waitForTimeout(400);
+    await openMenuIfCollapsed(page);
+    await page.locator('header [data-lang-switch="en"]').click();
+    await expect(page).toHaveURL(/\/en\/#contact$/);
+    await expect(page.locator('html')).toHaveAttribute('dir', 'ltr');
+  });
+
+  test('switcher is a real link with an accessible name in its language', async ({ page }) => {
+    await page.goto('/en/');
+    const link = page.locator('footer [data-lang-switch="ar"]');
+    await expect(link).toHaveAttribute('href', /\/ar\//);
+    await expect(link).toHaveAttribute('lang', 'ar');
+    await expect(link).toContainText('العربية');
+  });
+});
+
+test.describe('navigation', () => {
+  test('section links scroll to their sections', async ({ page }) => {
+    await page.goto('/ar/');
+    await openMenuIfCollapsed(page);
+    await page.locator('#site-nav').getByRole('link', { name: 'استمع' }).click();
+    await expect(page).toHaveURL(/#listen$/);
+    await expect(page.locator('#listen h2')).toBeInViewport();
+  });
+
+  test('skip link moves focus to main content', async ({ page }) => {
+    await page.goto('/en/');
+    await page.keyboard.press('Tab');
+    await expect(page.getByRole('link', { name: 'Skip to content' })).toBeFocused();
+  });
+
+  test('mobile menu opens, closes with Escape and restores focus', async ({ page, isMobile }) => {
+    test.skip(!isMobile, 'mobile only');
+    await page.goto('/en/');
+    const toggle = page.locator('[data-menu-toggle]');
+    await toggle.click();
+    await expect(page.locator('#site-nav')).toBeVisible();
+    await page.keyboard.press('Escape');
+    await expect(toggle).toHaveAttribute('aria-expanded', 'false');
+    await expect(page.locator('#site-nav')).toBeHidden();
+    await expect(toggle).toBeFocused();
+  });
+});
+
+test.describe('honest content states', () => {
+  test('portfolio lists only real samples, never placeholders', async ({ page }) => {
+    await page.goto('/en/');
+    await expect(page.locator('#listen .track')).toHaveCount(1);
+    await expect(page.locator('#listen')).not.toContainText('Sample title');
+  });
+
+  test('hero sample plays the real recording, and the list copy takes over', async ({ page }) => {
+    await page.goto('/ar/');
+    const hero = page.locator('.hero [data-player]');
+    await expect(hero.locator('[data-duration]')).toHaveText('1:24');
+    await hero.locator('[data-toggle]').click();
+    await expect(hero).toHaveAttribute('data-state', 'playing');
+    const listed = page.locator('#listen [data-player]');
+    await listed.locator('[data-toggle]').click();
+    await expect(listed).toHaveAttribute('data-state', 'playing');
+    await expect(hero).toHaveAttribute('data-state', 'paused');
+  });
+
+  test('no audio ever autoplays', async ({ page }) => {
+    await page.goto('/ar/');
+    const playing = await page.evaluate(() => [...document.querySelectorAll('audio')].some((a) => !a.paused));
+    expect(playing).toBe(false);
+  });
+
+  test('unconfigured contact form says so and cannot submit', async ({ page }) => {
+    await page.goto('/en/');
+    await expect(page.locator('#form-not-configured')).toContainText('isn’t connected yet');
+    await expect(page.locator('[data-submit]')).toBeDisabled();
+    await page.goto('/ar/');
+    await expect(page.locator('#form-not-configured')).toContainText('غير متصل');
+    await expect(page.locator('#cf-email')).toHaveAttribute('dir', 'ltr');
+  });
+
+  test('services section is hidden until services are verified', async ({ page }) => {
+    await page.goto('/en/');
+    await expect(page.locator('#services')).toHaveCount(0);
+  });
+});

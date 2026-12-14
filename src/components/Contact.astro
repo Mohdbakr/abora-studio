@@ -1,0 +1,364 @@
+---
+import { Mail, Send, LoaderCircle } from '@lucide/astro';
+import type { Locale } from '../config/site';
+import { getFormEndpoint, site } from '../config/site';
+import { t } from '../i18n';
+import { MIN_MESSAGE_LENGTH } from '../utils/validation';
+
+interface Props {
+  locale: Locale;
+  /** Override the configured endpoint (used by the test fixture page only). */
+  endpoint?: string | null;
+}
+const { locale, endpoint: endpointOverride } = Astro.props;
+const dict = t(locale);
+const f = dict.contact.form;
+const endpoint = endpointOverride !== undefined ? endpointOverride : getFormEndpoint();
+const email = site.contact.email;
+const messages = {
+  required: f.required,
+  invalidEmail: f.invalidEmail,
+  tooShort: f.tooShort,
+  success: f.success,
+  failure: f.failure,
+  networkFailure: f.networkFailure,
+  sending: f.sending,
+  submit: f.submit,
+};
+---
+
+<section class="section contact" id="contact" aria-labelledby="contact-title" data-section="contact">
+  <div class="container contact__grid">
+    <div class="contact__intro">
+      <p class="kicker" data-reveal>{dict.contact.kicker}</p>
+      <h2 class="section-title" id="contact-title" data-reveal>{dict.contact.title}</h2>
+      <p class="lede" data-reveal>{dict.contact.intro}</p>
+      {
+        email && (
+          <p class="contact__email" data-reveal>
+            <span>{dict.contact.emailLabel}</span>
+            <a href={`mailto:${email}`} dir="ltr">
+              <Mail aria-hidden="true" />
+              <bdi>{email}</bdi>
+            </a>
+          </p>
+        )
+      }
+    </div>
+
+    <form
+      class="form"
+      method="post"
+      action={endpoint ?? undefined}
+      novalidate
+      data-contact-form
+      data-configured={endpoint ? 'true' : 'false'}
+      data-messages={JSON.stringify(messages)}
+      aria-describedby={endpoint ? undefined : 'form-not-configured'}
+    >
+      {
+        !endpoint && (
+          <div class="form__notice" id="form-not-configured" role="note">
+            <strong>{f.notConfiguredTitle}</strong>
+            <p>{f.notConfiguredBody}</p>
+          </div>
+        )
+      }
+
+      <div class="form__summary" role="alert" tabindex="-1" hidden data-summary>{f.errorSummary}</div>
+
+      <div class="form__row">
+        <div class="field">
+          <label for="cf-name">{f.name}</label>
+          <input id="cf-name" name="name" type="text" autocomplete="name" required aria-describedby="cf-name-error" />
+          <p class="field__error" id="cf-name-error" hidden></p>
+        </div>
+        <div class="field">
+          <label for="cf-email">{f.email}</label>
+          <input
+            id="cf-email"
+            name="email"
+            type="email"
+            dir="ltr"
+            inputmode="email"
+            autocomplete="email"
+            spellcheck="false"
+            required
+            aria-describedby="cf-email-error"
+          />
+          <p class="field__error" id="cf-email-error" hidden></p>
+        </div>
+      </div>
+
+      <div class="form__row">
+        <div class="field">
+          <label for="cf-company">{f.company} <span class="field__optional">{f.optional}</span></label>
+          <input id="cf-company" name="company" type="text" autocomplete="organization" />
+        </div>
+        <div class="field">
+          <label for="cf-type">{f.projectType} <span class="field__optional">{f.optional}</span></label>
+          <input id="cf-type" name="projectType" type="text" aria-describedby="cf-type-hint" />
+          <p class="field__hint" id="cf-type-hint">{f.projectTypeHint}</p>
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="cf-message">{f.message}</label>
+        <textarea
+          id="cf-message"
+          name="message"
+          rows="6"
+          required
+          minlength={MIN_MESSAGE_LENGTH}
+          aria-describedby="cf-message-error"
+        ></textarea>
+        <p class="field__error" id="cf-message-error" hidden></p>
+      </div>
+
+      <!-- Spam trap: invisible to people, tempting to bots. Formspree discards
+           submissions where _gotcha is filled in. -->
+      <div class="form__trap" aria-hidden="true">
+        <label for="cf-gotcha">{f.honeypot}</label>
+        <input id="cf-gotcha" name="_gotcha" type="text" tabindex="-1" autocomplete="off" />
+      </div>
+      <input type="hidden" name="_language" value={locale} />
+      <input type="hidden" name="_subject" value={locale === 'ar' ? 'رسالة جديدة من موقع ABORA Studio' : 'New message from the ABORA Studio website'} />
+
+      <div class="form__footer">
+        <button class="button button--primary form__submit" type="submit" disabled={!endpoint} data-submit>
+          <span class="form__submit-icon" aria-hidden="true"><Send /></span>
+          <span class="form__submit-spinner" aria-hidden="true"><LoaderCircle /></span>
+          <span data-submit-label>{f.submit}</span>
+        </button>
+        <p class="form__status" role="status" aria-live="polite" data-status></p>
+      </div>
+    </form>
+  </div>
+</section>
+
+<style>
+  .contact {
+    border-block-start: 1px solid var(--line);
+    background:
+      radial-gradient(ellipse at 100% 100%, rgb(214 170 76 / 0.07), transparent 55%),
+      var(--night);
+  }
+
+  .contact__grid {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    gap: var(--space-xl);
+    align-items: start;
+  }
+
+  .contact__email {
+    display: grid;
+    gap: 0.4rem;
+    margin-block-start: var(--space-l);
+    color: var(--ink-muted);
+    font-size: var(--step--1);
+  }
+
+  .contact__email a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    color: var(--gold-bright);
+    font-family: var(--font-body-latin);
+    font-size: var(--step-1);
+    justify-self: start;
+  }
+
+  .contact__email :global(svg) {
+    inline-size: 1.1em;
+  }
+
+  /* ---- Form ---- */
+  .form {
+    display: grid;
+    gap: var(--space-m);
+  }
+
+  .form__notice {
+    padding: var(--space-s) var(--space-m);
+    border: 1px solid var(--line-strong);
+    border-inline-start: 3px solid var(--gold);
+    background: rgb(214 170 76 / 0.06);
+  }
+
+  .form__notice strong {
+    color: var(--gold-bright);
+    font-weight: 600;
+  }
+
+  .form__notice p {
+    color: var(--ink-muted);
+    font-size: var(--step--1);
+  }
+
+  .form__summary {
+    padding: var(--space-s) var(--space-m);
+    border-inline-start: 3px solid var(--danger);
+    background: rgb(255 155 133 / 0.08);
+    color: var(--danger);
+  }
+
+  .form__row {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-m);
+  }
+
+  .field {
+    display: grid;
+    gap: 0.4rem;
+    align-content: start;
+  }
+
+  .field label {
+    color: var(--ink);
+    font-size: var(--step--1);
+    font-weight: 500;
+  }
+
+  .field__optional,
+  .field__hint {
+    color: var(--ink-muted);
+    font-weight: 400;
+    font-size: var(--step--1);
+  }
+
+  .field input,
+  .field textarea {
+    inline-size: 100%;
+    padding: 0.85rem 0.1rem;
+    border: 0;
+    border-block-end: 1px solid var(--line-strong);
+    border-radius: 0;
+    background: transparent;
+    color: var(--ink);
+    font-size: var(--step-0);
+    transition: border-color 200ms var(--ease-out);
+  }
+
+  /* LTR fields (email) keep LTR text but align with the RTL layout's start edge. */
+  :global([dir='rtl']) .field input[dir='ltr'] {
+    text-align: right;
+  }
+
+  .field textarea {
+    resize: vertical;
+    min-block-size: 9rem;
+    line-height: var(--leading-body);
+  }
+
+  .field input:hover,
+  .field textarea:hover {
+    border-block-end-color: var(--gold);
+  }
+
+  .field input:focus-visible,
+  .field textarea:focus-visible {
+    box-shadow: none;
+    border-block-end: 2px solid var(--gold-bright);
+    outline: 2px solid transparent;
+    background: rgb(214 170 76 / 0.05);
+  }
+
+  .field [aria-invalid='true'] {
+    border-block-end-color: var(--danger);
+  }
+
+  .field__error {
+    color: var(--danger);
+    font-size: var(--step--1);
+  }
+
+  .form__trap {
+    position: absolute;
+    inline-size: 1px;
+    block-size: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+
+  .form__footer {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-m);
+    margin-block-start: var(--space-s);
+  }
+
+  .form__submit {
+    min-inline-size: 12rem;
+  }
+
+  .form__submit-spinner {
+    display: none;
+  }
+
+  .form[aria-busy='true'] .form__submit-icon {
+    display: none;
+  }
+
+  .form[aria-busy='true'] .form__submit-spinner {
+    display: inline-flex;
+  }
+
+  .form__submit-icon,
+  .form__submit-spinner {
+    display: inline-flex;
+  }
+
+  .form:not([aria-busy='true']) .form__submit-spinner {
+    display: none;
+  }
+
+  /* The send icon points "forward": mirror it in RTL. */
+  :global([dir='rtl']) .form__submit-icon :global(svg) {
+    transform: scaleX(-1);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .form__submit-spinner :global(svg) {
+      animation: spin 1s linear infinite;
+    }
+  }
+
+  @keyframes spin {
+    to {
+      rotate: 1turn;
+    }
+  }
+
+  .form__status {
+    flex: 1 1 16rem;
+    font-size: var(--step--1);
+  }
+
+  .form__status[data-tone='success'] {
+    color: var(--success);
+  }
+
+  .form__status[data-tone='error'] {
+    color: var(--danger);
+  }
+
+  @media (max-width: 52rem) {
+    .contact__grid {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+
+  @media (max-width: 36rem) {
+    .form__row {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .form__submit {
+      inline-size: 100%;
+    }
+  }
+</style>

@@ -1,0 +1,46 @@
+---
+/**
+ * TEST-ONLY page used by the Playwright suite to exercise the audio player.
+ * It is generated only when ABORA_FIXTURES=1 is set at build time, so it never
+ * exists in the production build. Its audio files are served by Playwright
+ * route interception from tests/fixtures/ (they are never deployed).
+ */
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Portfolio from '../../components/Portfolio.astro';
+import Contact from '../../components/Contact.astro';
+import type { Sample } from '../../data/portfolio';
+
+export function getStaticPaths() {
+  return process.env['ABORA_FIXTURES'] === '1'
+    ? [{ params: { name: 'player-ar' }, props: { locale: 'ar' } }, { params: { name: 'player-en' }, props: { locale: 'en' } }]
+    : [];
+}
+
+const { locale } = Astro.props as { locale: 'ar' | 'en' };
+
+const fixtureSamples: Sample[] = [
+  { id: 'fixture-tone-a', status: 'published', category: 'voice-over', title: { ar: 'نغمة اختبار أ', en: 'Test tone A' }, language: 'ar' },
+  { id: 'fixture-tone-b', status: 'published', category: 'commercials', title: { ar: 'نغمة اختبار ب', en: 'Test tone B' }, language: 'ar' },
+  { id: 'fixture-missing', status: 'published', category: 'voice-over', title: { ar: 'ملف مفقود', en: 'Missing file' }, language: 'ar' },
+  { id: 'fixture-hidden', status: 'placeholder', category: 'documentary', title: { ar: 'مسودة', en: 'Draft' }, language: 'ar' },
+];
+// Peaks here are a synthetic test pattern for exercising the waveform renderer only.
+const peaks = Array.from({ length: 64 }, (_, i) => 0.2 + 0.7 * Math.abs(Math.sin(i / 5)));
+const assets = {
+  'fixture-tone-a': { sources: [{ src: '/audio/fixture-tone-a.mp3', type: 'audio/mpeg' }], duration: 4, peaks },
+  'fixture-tone-b': { sources: [{ src: '/audio/fixture-tone-b.mp3', type: 'audio/mpeg' }], duration: 4, peaks: [] },
+  'fixture-missing': { sources: [{ src: '/audio/does-not-exist.mp3', type: 'audio/mpeg' }], duration: 0, peaks: [] },
+};
+---
+
+<BaseLayout locale={locale} index={false} alternates={false} rememberLocale={false}>
+  <main id="main">
+    <Portfolio locale={locale} samples={fixtureSamples} assets={assets} />
+    <!-- Fake endpoint: the test suite intercepts it; nothing is ever sent. -->
+    <Contact locale={locale} endpoint="https://formspree.io/f/test-fixture" />
+  </main>
+</BaseLayout>
+
+<script>
+  import '../../scripts/site';
+</script>

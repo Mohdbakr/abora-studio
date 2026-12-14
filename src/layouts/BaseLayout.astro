@@ -1,0 +1,134 @@
+---
+import '../styles/global.css';
+import { getImage } from 'astro:assets';
+import type { Locale } from '../config/site';
+import { site } from '../config/site';
+import { t } from '../i18n';
+import { absoluteUrl, LANG_STORAGE_KEY, swapLocalePath } from '../utils/i18n';
+import portrait from '../assets/images/ahmed-bakr-portrait.jpg';
+import logo from '../assets/images/abora-logo.jpg';
+
+interface Props {
+  locale: Locale;
+  title?: string;
+  description?: string;
+  /** Set false for pages that must not be indexed (404, fixtures). */
+  index?: boolean;
+  /** Emit hreflang alternates (only for pages that exist in both languages). */
+  alternates?: boolean;
+  /** Remember this page's language for the next visit to "/" (off for 404s and fixtures). */
+  rememberLocale?: boolean;
+}
+
+const { locale, title, description, index = true, alternates = true, rememberLocale = true } = Astro.props;
+const dict = t(locale);
+const pageTitle = title ?? dict.meta.title;
+const pageDescription = description ?? dict.meta.description;
+
+const path = Astro.url.pathname;
+const canonical = absoluteUrl(path);
+const arUrl = absoluteUrl(swapLocalePath(path, 'ar'));
+const enUrl = absoluteUrl(swapLocalePath(path, 'en'));
+const ogImage = absoluteUrl('/images/og-abora-studio.jpg');
+
+// Stable, optimised JPEGs for structured data (hashed by Astro, so cache-safe).
+const portraitJpg = await getImage({ src: portrait, width: 720, format: 'jpg' });
+const logoJpg = await getImage({ src: logo, width: 600, format: 'jpg' });
+
+const sameAs = site.social.map((s) => s.url);
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'WebSite',
+      '@id': `${site.url}/#website`,
+      url: `${site.url}/`,
+      name: site.brand,
+      inLanguage: ['ar', 'en'],
+      publisher: { '@id': `${site.url}/#ahmed` },
+    },
+    {
+      '@type': 'Person',
+      '@id': `${site.url}/#ahmed`,
+      name: site.person.nameEn,
+      alternateName: site.person.nameAr,
+      jobTitle: locale === 'ar' ? 'معلّق صوتي وفنان أداء صوتي' : 'Arabic Voice Artist',
+      knowsLanguage: { '@type': 'Language', name: 'Arabic', alternateName: 'ar' },
+      image: absoluteUrl(portraitJpg.src),
+      url: `${site.url}/`,
+      brand: { '@type': 'Brand', name: site.brand, logo: absoluteUrl(logoJpg.src) },
+      ...(sameAs.length ? { sameAs } : {}),
+    },
+    {
+      '@type': 'WebPage',
+      '@id': `${canonical}#webpage`,
+      url: canonical,
+      name: pageTitle,
+      description: pageDescription,
+      inLanguage: locale,
+      isPartOf: { '@id': `${site.url}/#website` },
+      about: { '@id': `${site.url}/#ahmed` },
+    },
+  ],
+};
+---
+
+<!doctype html>
+<html lang={locale} dir={dict.dir} data-locale={locale}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{pageTitle}</title>
+    <meta name="description" content={pageDescription} />
+    <meta name="theme-color" content="#070605" />
+    <meta name="color-scheme" content="dark" />
+    {!index && <meta name="robots" content="noindex, follow" />}
+
+    {index && <link rel="canonical" href={canonical} />}
+    {
+      alternates && (
+        <>
+          <link rel="alternate" hreflang="ar" href={arUrl} />
+          <link rel="alternate" hreflang="en" href={enUrl} />
+          <link rel="alternate" hreflang="x-default" href={arUrl} />
+        </>
+      )
+    }
+
+    <link rel="icon" href="/favicon.ico" sizes="48x48" />
+    <link rel="icon" href="/favicon/icon-32.png" type="image/png" sizes="32x32" />
+    <link rel="apple-touch-icon" href="/favicon/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={site.brand} />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={pageDescription} />
+    {index && <meta property="og:url" content={canonical} />}
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={dict.meta.ogImageAlt} />
+    <meta property="og:locale" content={locale === 'ar' ? 'ar_AR' : 'en_US'} />
+    <meta property="og:locale:alternate" content={locale === 'ar' ? 'en_US' : 'ar_AR'} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={pageTitle} />
+    <meta name="twitter:description" content={pageDescription} />
+    <meta name="twitter:image" content={ogImage} />
+
+    <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+
+    <!-- Marks JS as available (enables progressive enhancements) and remembers
+         the language of the page being read, for the next visit to "/". -->
+    <script is:inline define:vars={{ locale, key: LANG_STORAGE_KEY, remember: rememberLocale }}>
+      document.documentElement.classList.add('js');
+      try {
+        if (remember) localStorage.setItem(key, locale);
+      } catch (e) {}
+    </script>
+  </head>
+  <body>
+    <slot />
+  </body>
+</html>

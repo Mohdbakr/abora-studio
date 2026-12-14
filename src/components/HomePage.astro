@@ -1,0 +1,40 @@
+---
+/** The complete one-page experience, shared by /ar/ and /en/. */
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Header from './Header.astro';
+import Hero from './Hero.astro';
+import About from './About.astro';
+import Portfolio from './Portfolio.astro';
+import Services from './Services.astro';
+import Worldwide from './Worldwide.astro';
+import Contact from './Contact.astro';
+import Footer from './Footer.astro';
+import type { Locale } from '../config/site';
+import { t } from '../i18n';
+import { publishedServices } from '../data/services';
+
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const dict = t(locale);
+const showServices = publishedServices().length > 0;
+---
+
+<BaseLayout locale={locale}>
+  <a class="skip-link" href="#main">{dict.a11y.skipToContent}</a>
+  <Header locale={locale} showServices={showServices} />
+  <main id="main" tabindex="-1">
+    <Hero locale={locale} />
+    <About locale={locale} />
+    <Portfolio locale={locale} />
+    <Services locale={locale} />
+    <Worldwide locale={locale} />
+    <Contact locale={locale} />
+  </main>
+  <Footer locale={locale} />
+</BaseLayout>
+
+<script>
+  import '../scripts/site';
+</script>

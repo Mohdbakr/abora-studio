@@ -1,0 +1,398 @@
+---
+/**
+ * Accessible custom audio player built on the native <audio> element.
+ *
+ * - Without JavaScript, the browser's own controls are shown (progressive enhancement).
+ * - With JavaScript (src/scripts/audio-player.ts) the custom controls take over.
+ * - Never autoplays; preload="none" so nothing downloads until the visitor presses play.
+ * - The waveform is drawn ONLY from peaks measured from the real file by
+ *   scripts/prepare-audio.mjs. Without measured peaks, a plain progress line is shown.
+ */
+import { Play, Pause, Volume2, VolumeX, LoaderCircle, CircleExclamationPoint } from '@lucide/astro';
+import type { Locale } from '../config/site';
+import { t } from '../i18n';
+import { formatTime } from '../utils/time';
+
+interface Props {
+  locale: Locale;
+  id: string;
+  title: string;
+  sources: { src: string; type: string }[];
+  /** Measured duration in seconds, if known. */
+  duration?: number | undefined;
+  /** Measured, normalised peaks, if known. */
+  peaks?: number[] | undefined;
+}
+
+const { locale, id, title, sources, duration, peaks = [] } = Astro.props;
+const dict = t(locale).player;
+const durationText = formatTime(duration && duration > 0 ? duration : null) ?? dict.unknownDuration;
+const hasPeaks = peaks.length > 8;
+const barWidth = 100 / Math.max(peaks.length, 1);
+const labels = {
+  play: `${dict.play}: ${title}`,
+  pause: `${dict.pause}: ${title}`,
+  mute: dict.mute,
+  unmute: dict.unmute,
+  loading: dict.loading,
+  error: dict.error,
+};
+---
+
+<div
+  class="player"
+  data-player
+  data-state="idle"
+  data-labels={JSON.stringify(labels)}
+  id={`player-${id}`}
+>
+  <audio controls preload="none" class="player__native" data-audio>
+    {sources.map((s) => <source src={s.src} type={s.type} />)}
+  </audio>
+
+  <div class="player__ui" hidden data-ui>
+    <button class="player__toggle" type="button" aria-label={labels.play} data-toggle>
+      <span class="player__icon player__icon--play"><Play aria-hidden="true" /></span>
+      <span class="player__icon player__icon--pause"><Pause aria-hidden="true" /></span>
+      <span class="player__icon player__icon--loading"><LoaderCircle aria-hidden="true" /></span>
+      <span class="player__icon player__icon--error"><CircleExclamationPoint aria-hidden="true" /></span>
+    </button>
+
+    <div class="player__body">
+      <div class="player__track" style="--progress: 0">
+        {
+          hasPeaks &&
+            ['base', 'played'].map((layer) => (
+              <svg
+                class={`player__wave player__wave--${layer}`}
+                viewBox="0 0 100 40"
+                preserveAspectRatio="none"
+                aria-hidden="true"
+              >
+                {peaks.map((p, i) => {
+                  const v = Math.max(p, 0.04);
+                  return (
+                    <rect
+                      x={(i * barWidth + barWidth * 0.2).toFixed(3)}
+                      y={(20 - v * 19).toFixed(3)}
+                      width={(barWidth * 0.6).toFixed(3)}
+                      height={(v * 38).toFixed(3)}
+                    />
+                  );
+                })}
+              </svg>
+            ))
+        }
+        {hasPeaks && <span class="sr-only">{dict.waveformNote}</span>}
+        {!hasPeaks && <span class="player__line" aria-hidden="true" />}
+        <input
+          class="player__seek"
+          type="range"
+          min="0"
+          max={duration ? duration.toFixed(2) : '0'}
+          step="0.1"
+          value="0"
+          aria-label={`${dict.seek}: ${title}`}
+          data-seek
+          disabled
+        />
+      </div>
+
+      <div class="player__meta">
+        <span class="player__time" dir="ltr">
+          <span class="sr-only">{dict.elapsed}</span>
+          <bdi dir="ltr" data-elapsed>0:00</bdi>
+          <span aria-hidden="true">/</span>
+          <span class="sr-only">{dict.duration}</span>
+          <bdi dir="ltr" data-duration>{durationText}</bdi>
+        </span>
+        <span class="player__status" role="status" aria-live="polite" data-status></span>
+      </div>
+    </div>
+
+    <div class="player__volume">
+      <button class="player__mute" type="button" aria-label={dict.mute} aria-pressed="false" data-mute>
+        <span class="player__icon player__icon--vol"><Volume2 aria-hidden="true" /></span>
+        <span class="player__icon player__icon--muted"><VolumeX aria-hidden="true" /></span>
+      </button>
+      <input
+        class="player__vol"
+        type="range"
+        min="0"
+        max="1"
+        step="0.05"
+        value="1"
+        aria-label={dict.volume}
+        data-volume
+      />
+    </div>
+  </div>
+</div>
+
+<style>
+  .player {
+    --track-h: 2.75rem;
+    position: relative;
+  }
+
+  .player__native {
+    inline-size: 100%;
+  }
+
+  .player__ui {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    align-items: center;
+    gap: var(--space-m);
+  }
+
+  .player__ui[hidden] {
+    display: none;
+  }
+
+  /* ---- Toggle ---- */
+  .player__toggle {
+    position: relative;
+    display: grid;
+    place-items: center;
+    inline-size: 3.5rem;
+    block-size: 3.5rem;
+    border: 1px solid var(--gold);
+    border-radius: 50%;
+    background: transparent;
+    color: var(--gold);
+    transition:
+      background-color 250ms var(--ease-out),
+      color 250ms var(--ease-out),
+      transform 250ms var(--ease-out);
+  }
+
+  .player__toggle:hover {
+    background: var(--gold);
+    color: var(--night);
+  }
+
+  .player__toggle:disabled {
+    cursor: not-allowed;
+    border-color: var(--danger);
+    color: var(--danger);
+    background: transparent;
+  }
+
+  .player__icon {
+    display: none;
+    grid-area: 1 / 1;
+  }
+
+  .player__icon :global(svg) {
+    inline-size: 1.35rem;
+    block-size: 1.35rem;
+  }
+
+  /* Media glyphs are universal: play/pause are intentionally NOT mirrored in RTL. */
+  .player__icon--play :global(svg) {
+    translate: 0.1rem 0;
+  }
+
+  [data-state='idle'] .player__icon--play,
+  [data-state='paused'] .player__icon--play,
+  [data-state='ended'] .player__icon--play,
+  [data-state='playing'] .player__icon--pause,
+  [data-state='loading'] .player__icon--loading,
+  [data-state='error'] .player__icon--error {
+    display: block;
+  }
+
+  [data-state='playing'] .player__toggle {
+    background: var(--gold);
+    color: var(--night);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    [data-state='loading'] .player__icon--loading :global(svg) {
+      animation: spin 1s linear infinite;
+    }
+  }
+
+  @keyframes spin {
+    to {
+      rotate: 1turn;
+    }
+  }
+
+  /* ---- Track ---- */
+  .player__body {
+    display: grid;
+    gap: 0.35rem;
+    min-inline-size: 0;
+  }
+
+  .player__track {
+    position: relative;
+    block-size: var(--track-h);
+  }
+
+  .player__wave {
+    position: absolute;
+    inset: 0;
+    inline-size: 100%;
+    block-size: 100%;
+    fill: rgb(191 179 156 / 0.45);
+  }
+
+  /* Played portion: the same measured bars in gold, revealed from the start edge. */
+  .player__wave--played {
+    fill: var(--gold);
+    clip-path: inset(0 calc((1 - var(--progress)) * 100%) 0 0);
+  }
+
+  /* In Arabic the timeline runs right-to-left, like the seek slider. */
+  :global([dir='rtl']) .player__wave {
+    transform: scaleX(-1);
+  }
+
+  .player__line {
+    position: absolute;
+    inset-inline: 0;
+    inset-block-start: 50%;
+    block-size: 1px;
+    background: var(--line-strong);
+  }
+
+  .player__seek {
+    position: absolute;
+    inset: 0;
+    inline-size: 100%;
+    block-size: 100%;
+    margin: 0;
+    background: transparent;
+    appearance: none;
+    -webkit-appearance: none;
+    cursor: pointer;
+  }
+
+  .player__seek:disabled {
+    cursor: default;
+  }
+
+  .player__seek::-webkit-slider-runnable-track {
+    block-size: 100%;
+    background: linear-gradient(
+      to var(--fill-dir, right),
+      rgb(214 170 76 / 0.28) calc(var(--progress) * 100%),
+      transparent calc(var(--progress) * 100%)
+    );
+  }
+
+  .player__seek::-moz-range-track {
+    block-size: 100%;
+    background: transparent;
+  }
+
+  .player__seek::-moz-range-progress {
+    block-size: 100%;
+    background: rgb(214 170 76 / 0.28);
+  }
+
+  .player__seek::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    inline-size: 2px;
+    block-size: var(--track-h);
+    background: var(--gold-bright);
+    border: 0;
+  }
+
+  .player__seek::-moz-range-thumb {
+    inline-size: 2px;
+    block-size: var(--track-h);
+    background: var(--gold-bright);
+    border: 0;
+    border-radius: 0;
+  }
+
+  :global([dir='rtl']) .player__seek {
+    --fill-dir: left;
+  }
+
+  .player__seek:focus-visible {
+    box-shadow: var(--focus);
+  }
+
+  /* ---- Meta ---- */
+  .player__meta {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0.5rem 1rem;
+    color: var(--ink-muted);
+    font-family: var(--font-body-latin);
+    font-size: var(--step--1);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .player__time {
+    display: inline-flex;
+    gap: 0.4rem;
+  }
+
+  .player__status {
+    font-family: var(--font-body);
+  }
+
+  [data-state='error'] .player__status {
+    color: var(--danger);
+  }
+
+  /* ---- Volume ---- */
+  .player__volume {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+  }
+
+  .player__mute {
+    display: grid;
+    place-items: center;
+    inline-size: 2.75rem;
+    block-size: 2.75rem;
+    border: 0;
+    border-radius: 50%;
+    background: transparent;
+    color: var(--ink-muted);
+  }
+
+  .player__mute:hover {
+    color: var(--gold-bright);
+  }
+
+  .player__mute .player__icon--vol {
+    display: block;
+  }
+
+  .player__mute[aria-pressed='true'] .player__icon--vol {
+    display: none;
+  }
+
+  .player__mute[aria-pressed='true'] .player__icon--muted {
+    display: block;
+  }
+
+  .player__vol {
+    inline-size: 5.5rem;
+    accent-color: var(--gold);
+  }
+
+  /* Volume is set by the device on most phones; keep the mute button only. */
+  @media (max-width: 40rem), (pointer: coarse) {
+    .player__vol {
+      display: none;
+    }
+  }
+
+  @media (max-width: 30rem) {
+    .player__ui {
+      gap: var(--space-s);
+    }
+  }
+</style>

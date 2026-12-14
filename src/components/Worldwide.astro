@@ -1,0 +1,115 @@
+---
+/**
+ * Positioning for international clients. The audiences listed are the kinds of
+ * teams this is for, NOT existing clients or partnerships.
+ */
+import type { Locale } from '../config/site';
+import { t } from '../i18n';
+
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const dict = t(locale);
+---
+
+<section class="section worldwide" id="worldwide" aria-labelledby="worldwide-title" data-section="worldwide">
+  <div class="container worldwide__grid">
+    <div>
+      <p class="kicker" data-reveal>{dict.clients.kicker}</p>
+      <h2 class="section-title" id="worldwide-title" data-reveal>{dict.clients.title}</h2>
+      <p class="worldwide__body" data-reveal>{dict.clients.body}</p>
+      <p class="worldwide__note" data-reveal>{dict.clients.note}</p>
+    </div>
+    <div class="worldwide__aside" data-reveal>
+      <h3 class="worldwide__label">{dict.clients.audiencesLabel}</h3>
+      <ul class="worldwide__list" role="list">
+        {dict.clients.audiences.map((a) => <li>{a}</li>)}
+      </ul>
+    </div>
+  </div>
+</section>
+
+<style>
+  /* The one light section: ivory paper, the same tone the portrait sits on. */
+  .worldwide {
+    background: var(--paper);
+    color: var(--paper-ink);
+  }
+
+  .worldwide :global(.kicker) {
+    color: var(--bronze);
+  }
+
+  .worldwide__grid {
+    display: grid;
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    gap: var(--space-xl);
+    align-items: start;
+  }
+
+  .worldwide .section-title {
+    font-size: var(--step-4);
+    max-inline-size: 16ch;
+  }
+
+  .worldwide__body {
+    max-inline-size: 50ch;
+    color: var(--paper-muted);
+    font-size: var(--step-1);
+  }
+
+  .worldwide__note {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin-block-start: var(--space-l);
+    padding-block-start: var(--space-s);
+    border-block-start: 1px solid currentColor;
+    color: var(--bronze);
+    font-weight: 600;
+  }
+
+  .worldwide__aside {
+    padding-block-start: var(--space-l);
+  }
+
+  .worldwide__label {
+    font-family: var(--font-body);
+    font-size: var(--step--1);
+    font-weight: 600;
+    color: var(--bronze);
+    letter-spacing: var(--tracking-caps);
+    text-transform: uppercase;
+    margin-block-end: var(--space-s);
+  }
+
+  .worldwide__list {
+    padding: 0;
+    list-style: none;
+    border-block-start: 1px solid rgb(23 18 10 / 0.2);
+  }
+
+  .worldwide__list li {
+    padding-block: 0.9rem;
+    border-block-end: 1px solid rgb(23 18 10 / 0.2);
+    font-family: var(--font-display);
+    font-size: var(--step-2);
+    line-height: 1.3;
+  }
+
+  .worldwide :global(:focus-visible) {
+    box-shadow: 0 0 0 2px var(--paper), 0 0 0 4px var(--paper-ink);
+  }
+
+  @media (max-width: 52rem) {
+    .worldwide__grid {
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-l);
+    }
+
+    .worldwide__aside {
+      padding-block-start: 0;
+    }
+  }
+</style>
