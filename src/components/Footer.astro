@@ -48,7 +48,6 @@ const arabicGloss = 'أحمد بكر · تسجيلات أصيلة وفنون';
     <div class="signature" role="group" aria-label={dict.footer.brandLabel}>
       <p class="signature__mark">
         <bdi class="signature__word" lang="en">ABORA</bdi>
-        <span class="signature__say">{dict.footer.pronunciation}</span>
       </p>
       <p class="signature__expansion" lang="en" dir="ltr">
         {expansion.map(([initial, rest], i) => (
@@ -164,16 +163,6 @@ const arabicGloss = 'أحمد بكر · تسجيلات أصيلة وفنون';
     letter-spacing: 0.42em;
     /* Letter-spacing adds trailing space after the last letter; balance it. */
     margin-inline-end: -0.42em;
-  }
-
-  .signature__say {
-    color: var(--ink-muted);
-    font-size: var(--step--1);
-    font-style: italic;
-  }
-
-  :global([lang='ar']) .signature__say {
-    font-style: normal;
   }
 
   .signature__expansion {

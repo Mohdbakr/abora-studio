@@ -151,8 +151,6 @@ export interface Dictionary {
 
   footer: {
     tagline: string;
-    /** How to say ABORA, shown once, quietly, beside the brand signature. */
-    pronunciation: string;
     /** Screen-reader label for the signature that spells out the name. */
     brandLabel: string;
     rights: string;

@@ -221,7 +221,7 @@ The audio and form tests use `src/pages/test-fixtures/`, which is only built wit
 
 ### Brand
 
-ABORA = **A**hmed **B**akr **O**riginal **R**ecording & **A**rts, pronounced "Ah-bor-ah" (`site.brandExpansion`). It appears as a quiet signature in the footer (with the pronunciation and, in Arabic, a short gloss), on the hero portrait caption, and as the Brand `alternateName` in structured data. It is deliberately not in the headline.
+ABORA = **A**hmed **B**akr **O**riginal **R**ecording & **A**rts (`site.brandExpansion`). It appears as a quiet signature in the footer (in Arabic with a short gloss), on the hero portrait caption, and as the Brand `alternateName` in structured data. It is deliberately not in the headline.
 
 ### Still to confirm with Ahmed
 

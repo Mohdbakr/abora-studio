@@ -180,7 +180,6 @@ export const en: Dictionary = {
 
   footer: {
     tagline: 'Every voice tells a story.',
-    pronunciation: 'Pronounced Ah-bor-ah',
     brandLabel: 'What the name ABORA stands for',
     rights: 'All rights reserved.',
     backToTop: 'Back to top',

@@ -179,7 +179,6 @@ export const ar: Dictionary = {
 
   footer: {
     tagline: 'كلّ صوتٍ يحكي حكاية.',
-    pronunciation: 'وتُنطق «أبورا»',
     brandLabel: 'معنى اسم ABORA',
     rights: 'جميع الحقوق محفوظة.',
     backToTop: 'العودة إلى الأعلى',
