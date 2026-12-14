@@ -203,26 +203,73 @@ const featuredAudio = featured ? audioFor(featured.id) : undefined;
     inline-size: min(100%, 27rem);
   }
 
+  /* Arched studio window: rounded top, gold gradient rim, warm glow behind. */
   .hero__frame {
+    --arch: 999px 999px 1.5rem 1.5rem;
     position: relative;
+    z-index: 1;
     aspect-ratio: 941 / 1672;
     max-block-size: 78svh;
     margin-inline-start: auto;
-    background: #120d07;
+    padding: 2px; /* the gold rim */
+    border-radius: var(--arch);
+    background: var(--gold-gradient);
+    box-shadow:
+      0 2.5rem 5rem -1.5rem rgb(0 0 0 / 0.55),
+      0 0 0 1px rgb(214 170 76 / 0.12);
     overflow: hidden;
+    transition:
+      transform 700ms var(--ease-out),
+      box-shadow 700ms var(--ease-out);
   }
 
-  /* Offset gold hairline frame. */
+  .hero__frame :global(picture) {
+    display: block;
+    block-size: 100%;
+    border-radius: calc(999px) calc(999px) calc(1.5rem - 2px) calc(1.5rem - 2px);
+    overflow: hidden;
+    background: #120d07;
+  }
+
+  /* Soft gold light behind the portrait, like a key light on the backdrop. */
+  .hero__portrait::after {
+    content: '';
+    position: absolute;
+    inset: 8% -12% 18% -12%;
+    z-index: 0;
+    border-radius: 50%;
+    background: radial-gradient(closest-side, rgb(214 170 76 / 0.32), transparent 72%);
+    filter: blur(28px);
+    pointer-events: none;
+  }
+
+  /* Offset hairline echoing the arch. */
   .hero__portrait::before {
     content: '';
     position: absolute;
+    z-index: 0;
     inset: 1.25rem -1.25rem -1.25rem 1.25rem;
     border: 1px solid var(--line-strong);
+    border-radius: 999px 999px 1.5rem 1.5rem;
     pointer-events: none;
   }
 
   :global([dir='rtl']) .hero__portrait::before {
     inset: 1.25rem 1.25rem -1.25rem -1.25rem;
+  }
+
+  @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    .hero__portrait:hover .hero__frame {
+      transform: translateY(-4px);
+    }
+
+    .hero__frame :global(img) {
+      transition: transform 1200ms var(--ease-out);
+    }
+
+    .hero__portrait:hover .hero__frame :global(img) {
+      transform: scale(1.03);
+    }
   }
 
   .hero__frame :global(img) {
@@ -271,7 +318,7 @@ const featuredAudio = featured ? audioFor(featured.id) : undefined;
     .hero__copy > :nth-child(6) {
       animation-delay: 400ms;
     }
-    .hero__frame {
+    .hero__frame :global(picture) {
       animation: unveil 1200ms var(--ease-out) both;
     }
   }
@@ -313,13 +360,19 @@ const featuredAudio = featured ? audioFor(featured.id) : undefined;
     }
 
     .hero__frame {
+      --arch: 1.5rem;
       aspect-ratio: 5 / 4;
       max-block-size: 38svh;
       margin-inline: 0 1.25rem;
     }
 
+    .hero__frame :global(picture) {
+      border-radius: calc(1.5rem - 2px);
+    }
+
     .hero__portrait::before {
       inset: 0.9rem 0 -0.9rem 1.25rem;
+      border-radius: 1.5rem;
     }
 
     :global([dir='rtl']) .hero__portrait::before {
