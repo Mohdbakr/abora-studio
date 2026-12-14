@@ -53,6 +53,7 @@ export interface Dictionary {
     paragraphs: string[];
     quote: string;
     quoteSource: string;
+    achievementsTitle: string;
   };
 
   listen: {
@@ -103,6 +104,10 @@ export interface Dictionary {
     title: string;
     intro: string;
     emailLabel: string;
+    directLabel: string;
+    whatsappLabel: string;
+    phoneLabel: string;
+    socialLabel: string;
     form: {
       name: string;
       email: string;
@@ -118,6 +123,7 @@ export interface Dictionary {
       networkFailure: string;
       notConfiguredTitle: string;
       notConfiguredBody: string;
+      notConfiguredFallback: string;
       required: string;
       invalidEmail: string;
       tooShort: string;

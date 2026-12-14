@@ -100,9 +100,10 @@ All words on the site live in **`src/i18n/ar.ts`** and **`src/i18n/en.ts`**. Bot
 | Biography | `about.paragraphs` (an array of paragraphs) |
 | International section | `clients` |
 | Page title / meta description | `meta` |
-| Contact email | `site.contact.email` in `src/config/site.ts` (a `mailto:` link appears automatically) |
+| Contact email, phone/WhatsApp | `site.contact` in `src/config/site.ts` (links appear automatically) |
+| Achievements | `src/data/achievements.ts` |
 | Social profiles | `site.social` in `src/config/site.ts` (also added to structured data as `sameAs`) |
-| Services | `src/data/services.ts`: set `status: 'published'`. The section and its nav link appear only when at least one service is published. |
+| Services | `src/data/services.ts`: only `status: 'published'` entries render. The section and its nav link disappear when none are published. |
 
 **Replace the photograph:** overwrite `src/assets/images/ahmed-bakr-portrait.jpg` (portrait orientation, light background, at least 1000 px tall). Update `hero.portraitAlt` in both dictionaries. Regenerate the social image if wanted (`public/images/og-abora-studio.jpg`, 1200×630).
 
@@ -127,7 +128,7 @@ All words on the site live in **`src/i18n/ar.ts`** and **`src/i18n/en.ts`**. Bot
    },
    ```
 
-4. Commit `public/audio/*.mp3`, the manifest and `portfolio.ts`. The empty state disappears once one sample is published. Category filters appear once two or more categories have samples, and empty categories never show.
+4. Commit `public/audio/*.mp3`, the manifest and `portfolio.ts`. A `published` entry stays hidden until its audio is in the manifest. Category filters appear once two or more categories have playable samples, and empty categories never show. The hero plays the playable sample with the lowest `featured` number.
 
 **Add a category:** add it to `CategoryId` and `categories` in `src/data/portfolio.ts` with Arabic and English labels.
 
@@ -213,14 +214,26 @@ The audio and form tests use `src/pages/test-fixtures/`, which is only built wit
 | Custom domain shows a GitHub 404 | Re-enter the domain under Settings → Pages (Actions deployments ignore `CNAME`), then check DNS with `dig`. |
 | "Enforce HTTPS" is greyed out | DNS hasn't propagated yet, or extra A records remain. Remove and re-add the custom domain to retrigger the certificate. |
 
-## Content that still needs Ahmed's input
+## Content sources and what's still needed
 
-Nothing below is invented on the site. Each item is either hidden or shown honestly as "coming soon" until it's supplied.
+The bio, achievements (`src/data/achievements.ts`), services, sample titles, descriptions and credits, and the contact details all come verbatim from Ahmed's own profile page, captured on 2026-12-14. Nothing is invented.
 
-- [ ] **Audio samples** (WAV or MP3, with title, category and short description for each)
-- [ ] **Verified biography facts**: years of experience, types of projects, approved credits, Arabic dialects/registers performed
-- [ ] **Services** to list (`src/data/services.ts`)
-- [ ] **Public contact email** (`site.contact.email`)
-- [ ] **Formspree endpoint** (`PUBLIC_FORM_ENDPOINT` or `site.contact.formEndpoint`)
-- [ ] **Social profiles** (`site.social`)
-- [ ] Review the About copy, which is currently built only from verified facts and the logo's tagline
+**The nine profile samples are already in `src/data/portfolio.ts`.** Each appears on the site automatically once its audio exists. Save the downloaded files into `audio-src/` under these names, then run `npm run audio` and commit:
+
+| Profile file | Save as `audio-src/…` |
+| --- | --- |
+| F35TBX6R.mp3 | `novel-dar-al-fasiqeen.mp3` |
+| 6A3FABHG.mp3 | `poem-al-samt-qatal.mp3` |
+| 2BEFCMZR.mp3 | `promo-al-sakr.mp3` |
+| HEFUNDTI.mp3 | `documentary-stellar-death.mp3` (hero sample) |
+| H6BYDWSH.mp3 | `radio-ad-meeza-al-sakr.mp3` |
+| QX7SEP4R.mp3 | `kids-donkey-and-tiger.mp3` |
+| HQ5BW3XD.mp3 | `radio-show-my-son-and-i.mp3` |
+| 6ETVELAN.mp3 | `news-bulletin.mp3` |
+| MZ5AAPWM.mp3 | `dua-al-sahar.mp3` |
+
+Still needed:
+
+- [ ] The nine audio files above
+- [ ] A title and category for `voice-sample-01` (the recording shared separately)
+- [ ] **Formspree endpoint** (`PUBLIC_FORM_ENDPOINT` or `site.contact.formEndpoint`). Until then, the form points visitors to email and WhatsApp.

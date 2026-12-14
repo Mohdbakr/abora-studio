@@ -106,7 +106,8 @@ test.describe('navigation', () => {
 test.describe('honest content states', () => {
   test('portfolio lists only real samples, never placeholders', async ({ page }) => {
     await page.goto('/en/');
-    await expect(page.locator('#listen .track')).toHaveCount(1);
+    await expect(page.locator('#listen .track').first()).toBeVisible();
+    await expect(page.locator('#listen audio:not([data-audio])')).toHaveCount(0);
     await expect(page.locator('#listen')).not.toContainText('Sample title');
   });
 
@@ -137,8 +138,11 @@ test.describe('honest content states', () => {
     await expect(page.locator('#cf-email')).toHaveAttribute('dir', 'ltr');
   });
 
-  test('services section is hidden until services are verified', async ({ page }) => {
+  test('verified services, achievements and direct contact details are shown', async ({ page }) => {
     await page.goto('/en/');
-    await expect(page.locator('#services')).toHaveCount(0);
+    await expect(page.locator('#services h3')).toHaveCount(6);
+    await expect(page.locator('.achievement')).toHaveCount(6);
+    await expect(page.locator('#contact a[href="mailto:bakrora@gmail.com"]')).toBeVisible();
+    await expect(page.locator('#contact a[href="https://wa.me/971551522026"]')).toBeVisible();
   });
 });

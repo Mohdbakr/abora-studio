@@ -14,14 +14,11 @@ import manifest from './audio-manifest.json';
 
 export type Localized = { ar: string; en: string };
 
-export type CategoryId =
-  | 'commercials'
-  | 'voice-over'
-  | 'documentary'
-  | 'storytelling'
-  | 'dubbing'
-  | 'broadcast'
-  | 'educational';
+/**
+ * Category groups exactly as Ahmed organises his own portfolio
+ * (source: his profile page, captured 2026-12-14).
+ */
+export type CategoryId = 'poetry' | 'narration' | 'documentary-promo' | 'radio' | 'supplication';
 
 export interface Category {
   id: CategoryId;
@@ -29,14 +26,15 @@ export interface Category {
 }
 
 export const categories: readonly Category[] = [
-  { id: 'commercials', label: { ar: 'الإعلانات التجارية', en: 'Commercials' } },
-  { id: 'voice-over', label: { ar: 'التعليق الصوتي', en: 'Voice-over' } },
-  { id: 'documentary', label: { ar: 'الأفلام الوثائقية', en: 'Documentaries' } },
-  { id: 'storytelling', label: { ar: 'السرد القصصي', en: 'Storytelling' } },
-  { id: 'dubbing', label: { ar: 'الدوبلاج والأداء الصوتي', en: 'Dubbing & Character Performance' } },
-  { id: 'broadcast', label: { ar: 'البث الإذاعي والتلفزيوني', en: 'Radio & Broadcasting' } },
-  { id: 'educational', label: { ar: 'المحتوى التعليمي', en: 'Educational Content' } },
+  { id: 'poetry', label: { ar: 'الإلقاء الشعري', en: 'Poetry recitation' } },
+  { id: 'narration', label: { ar: 'السرد والحكايات', en: 'Narration & storytelling' } },
+  { id: 'documentary-promo', label: { ar: 'التعليق الوثائقي والترويجي', en: 'Documentary & promo voice-over' } },
+  { id: 'radio', label: { ar: 'العمل الإذاعي', en: 'Radio work' } },
+  { id: 'supplication', label: { ar: 'الدعاء', en: 'Supplication (du’a)' } },
 ];
+
+const MSA: Localized = { ar: 'الفصحى', en: 'Modern Standard Arabic' };
+const EGY: Localized = { ar: 'العامية المصرية', en: 'Egyptian colloquial Arabic' };
 
 export interface Sample {
   /** Stable slug; also the audio file base name in public/audio/. */
@@ -45,8 +43,10 @@ export interface Sample {
   status: 'published' | 'placeholder';
   /** Leave out until the kind of work is confirmed; uncategorised samples show no category label. */
   category?: CategoryId;
-  /** Featured in the hero player. Only the first featured, published sample is used. */
-  featured?: boolean;
+  /** Hero player priority (1 = first choice). The best-ranked sample with audio is used. */
+  featured?: number;
+  /** The specific kind of piece, e.g. "Novel narration". */
+  kind?: Localized;
   title: Localized;
   description?: Localized;
   /** Language of the performance. Ahmed's verified performance language is Arabic. */
@@ -57,23 +57,152 @@ export interface Sample {
   credit?: Localized;
 }
 
+/**
+ * Samples. A 'published' sample appears on the site as soon as its audio file
+ * exists in the manifest (run `npm run audio`); until then it stays hidden.
+ * Titles, descriptions and credits are verbatim from Ahmed's profile page.
+ * The "profile asset" comment names the file on that page, to match downloads.
+ */
 export const samples: readonly Sample[] = [
   {
-    // Supplied by Bakr on 2026-12-14 (84.9 s). Title, category and description
-    // are generic until Ahmed confirms what the recording is.
+    // profile asset F35TBX6R.mp3 (1:18)
+    id: 'novel-dar-al-fasiqeen',
+    status: 'published',
+    category: 'narration',
+    kind: { ar: 'سرد روائي', en: 'Novel narration' },
+    title: { ar: 'سأريكم دار الفاسقين', en: 'Sa’areekum Dar Al-Fasiqeen' },
+    description: {
+      ar: 'سرد بالفصحى، بنبرة متحفّظة تتصاعد مع المشهد.',
+      en: 'Narration in Modern Standard Arabic, with a restrained tone that builds with the scene.',
+    },
+    language: 'ar',
+    delivery: MSA,
+    credit: { ar: 'النص: محمد صادق، بحسب التسجيل', en: 'Text: Mohamed Sadek, per the recording' },
+  },
+  {
+    // profile asset 6A3FABHG.mp3 (0:51)
+    id: 'poem-al-samt-qatal',
+    status: 'published',
+    category: 'poetry',
+    kind: { ar: 'إلقاء شعري', en: 'Poetry recitation' },
+    title: { ar: 'الصمت قتل', en: 'Al-Samt Qatal (Silence Kills)' },
+    description: {
+      ar: 'مقتطف من مطلع القصيدة، بإلقاء درامي يبرز إيقاع الأبيات.',
+      en: 'An excerpt from the poem’s opening, delivered dramatically to bring out the rhythm of the verses.',
+    },
+    language: 'ar',
+    credit: { ar: 'الشعر: أحمد جنيدو', en: 'Poetry: Ahmed Juneidu' },
+  },
+  {
+    // profile asset 2BEFCMZR.mp3 (0:32)
+    id: 'promo-al-sakr',
+    status: 'published',
+    category: 'documentary-promo',
+    kind: { ar: 'تعليق صوتي ترويجي', en: 'Promotional voice-over' },
+    title: { ar: 'برومو الصقر', en: 'Al-Sakr Promo' },
+    description: {
+      ar: 'مقتطف بالعامية المصرية يفتتح بفكرة الموهبة وكيف تترك أثرًا.',
+      en: 'An Egyptian colloquial excerpt opening with the idea of talent and the mark it leaves.',
+    },
+    language: 'ar',
+    delivery: EGY,
+    credit: { ar: 'المشروع: مجموعة الصقر للإبداع', en: 'Project: Al-Sakr Creativity Group' },
+  },
+  {
+    // profile asset HEFUNDTI.mp3 (0:49). Featured first on Ahmed's own profile.
+    id: 'documentary-stellar-death',
+    status: 'published',
+    featured: 1,
+    category: 'documentary-promo',
+    kind: { ar: 'تعليق صوتي وثائقي', en: 'Documentary voice-over' },
+    title: { ar: 'الموت النجمي', en: 'The Death of a Star' },
+    description: {
+      ar: 'مقتطف وثائقي بالفصحى يشرح دورة حياة النجوم: نهاية ثم بداية.',
+      en: 'A Modern Standard Arabic documentary excerpt on the life cycle of stars: an ending, then a beginning.',
+    },
+    language: 'ar',
+    delivery: MSA,
+  },
+  {
+    // profile asset H6BYDWSH.mp3 (0:29)
+    id: 'radio-ad-meeza-al-sakr',
+    status: 'published',
+    category: 'radio',
+    kind: { ar: 'إعلان إذاعي', en: 'Radio ad' },
+    title: { ar: 'إعلان إذاعي لراديو ميزة الصقر', en: 'Meeza Al-Sakr radio ad' },
+    description: {
+      ar: 'إعلان كامل بالعامية المصرية عن عودة الإذاعة، بالموسيقى المصاحبة.',
+      en: 'A complete Egyptian colloquial ad for the station’s return, with its original music.',
+    },
+    language: 'ar',
+    delivery: EGY,
+    credit: { ar: 'المشروع: راديو ميزة الصقر', en: 'Project: Meeza Al-Sakr Radio' },
+  },
+  {
+    // profile asset QX7SEP4R.mp3 (0:27)
+    id: 'kids-donkey-and-tiger',
+    status: 'published',
+    category: 'narration',
+    kind: { ar: 'حكاية للأطفال', en: 'Children’s story' },
+    title: { ar: 'حكاية الحمار والنمر', en: 'The Donkey and the Tiger' },
+    description: {
+      ar: 'مقتطف من بداية الحكاية بالعامية المصرية، مع خلفية موسيقية هادئة.',
+      en: 'The opening of the tale in Egyptian colloquial, over a gentle music bed.',
+    },
+    language: 'ar',
+    delivery: EGY,
+  },
+  {
+    // profile asset HQ5BW3XD.mp3 (1:54)
+    id: 'radio-show-my-son-and-i',
+    status: 'published',
+    category: 'radio',
+    kind: { ar: 'برنامج إذاعي', en: 'Radio program' },
+    title: { ar: 'أنا وابني كبرنا سوا', en: 'My Son and I Grew Up Together' },
+    description: {
+      ar: 'مقدمة البرنامج ومقتطف من حلقة «ابني مش أنا... ولا نسخة مني» بالعامية المصرية، مع موسيقى هادئة.',
+      en: 'The show’s intro and an excerpt from the episode “My son isn’t me… or a copy of me,” in Egyptian colloquial with gentle music.',
+    },
+    language: 'ar',
+    delivery: EGY,
+    credit: { ar: 'البرنامج: راديو الإذاعة', en: 'Program: Radio Al-Izaa’a' },
+  },
+  {
+    // profile asset 6ETVELAN.mp3 (1:32)
+    id: 'news-bulletin',
+    status: 'published',
+    category: 'radio',
+    kind: { ar: 'موجز إخباري', en: 'News bulletin' },
+    title: { ar: 'موجز لأهم الأنباء', en: 'Top News Bulletin' },
+    description: {
+      ar: 'موجز إخباري كامل بالفصحى من غير موسيقى: تحية، وأربعة أخبار في السياسة والاقتصاد والثقافة والرياضة، وخاتمة باسم أحمد.',
+      en: 'A full Modern Standard Arabic bulletin with no music: a greeting, four stories across politics, economy, culture and sports, and a sign-off in Ahmed’s name.',
+    },
+    language: 'ar',
+    delivery: MSA,
+    credit: { ar: 'الإذاعة: أون إير، بحسب التسجيل', en: 'Station: On Air, per the recording' },
+  },
+  {
+    // profile asset MZ5AAPWM.mp3 (1:40)
+    id: 'dua-al-sahar',
+    status: 'published',
+    category: 'supplication',
+    kind: { ar: 'دعاء', en: 'Supplication' },
+    title: { ar: 'دعاء السَّحَر', en: 'Dua Al-Sahar' },
+    description: {
+      ar: 'دعاء كامل بالفصحى بأداء هادئ، من تسجيل منشور على صفحة زاد الصقر الإسلامية.',
+      en: 'A complete supplication in Modern Standard Arabic, calmly delivered; from a recording published on the Zad Al-Sakr Islamic page.',
+    },
+    language: 'ar',
+    delivery: MSA,
+  },
+  {
+    // Supplied in the project thread on 2026-12-14 (84.9 s). Not one of the nine
+    // profile samples; generic title until Ahmed names it.
     id: 'voice-sample-01',
     status: 'published',
-    featured: true,
+    featured: 2,
     title: { ar: 'نموذج من صوت أحمد', en: 'A sample of Ahmed’s voice' },
-    language: 'ar',
-  },
-  // TODO(Ahmed): add more recordings; this entry shows the full shape and never renders.
-  {
-    id: 'sample-placeholder',
-    status: 'placeholder',
-    category: 'voice-over',
-    title: { ar: 'عنوان النموذج', en: 'Sample title' },
-    description: { ar: 'وصف قصير للنموذج.', en: 'Short description of the sample.' },
     language: 'ar',
   },
 ];
@@ -92,17 +221,25 @@ export function audioFor(id: string): AudioAsset | undefined {
   return audioManifest[id];
 }
 
-export function publishedSamples(list: readonly Sample[] = samples): Sample[] {
-  return list.filter((s) => s.status === 'published');
+/** Samples that are ready to show: published AND their audio has been prepared. */
+export function publishedSamples(list: readonly Sample[] = samples, assets: Record<string, AudioAsset> = audioManifest): Sample[] {
+  return list.filter((s) => s.status === 'published' && !!assets[s.id]);
 }
 
-/** The sample played from the hero, if any. */
+/** Published entries still waiting for their audio file (reported by tests, never rendered). */
+export function samplesAwaitingAudio(list: readonly Sample[] = samples): Sample[] {
+  return list.filter((s) => s.status === 'published' && !audioManifest[s.id]);
+}
+
+/** The sample played from the hero: the best-ranked featured sample that has audio. */
 export function featuredSample(list: readonly Sample[] = samples): Sample | undefined {
-  return publishedSamples(list).find((s) => s.featured && audioFor(s.id));
+  return publishedSamples(list)
+    .filter((s) => s.featured)
+    .sort((a, b) => (a.featured ?? 99) - (b.featured ?? 99))[0];
 }
 
-/** Categories that actually contain published work, in their canonical order. */
-export function activeCategories(list: readonly Sample[] = samples): Category[] {
-  const used = new Set(publishedSamples(list).map((s) => s.category).filter(Boolean));
+/** Categories that actually contain playable work, in their canonical order. */
+export function activeCategories(list: readonly Sample[] = samples, assets: Record<string, AudioAsset> = audioManifest): Category[] {
+  const used = new Set(publishedSamples(list, assets).map((s) => s.category).filter(Boolean));
   return categories.filter((c) => used.has(c.id));
 }

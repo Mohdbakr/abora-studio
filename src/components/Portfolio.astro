@@ -22,8 +22,8 @@ interface Props {
 }
 const { locale, samples: override, assets } = Astro.props;
 const dict = t(locale);
-const list = override ? publishedSamples(override) : publishedSamples();
-const active = override ? activeCategories(override) : activeCategories();
+const list = publishedSamples(override, assets);
+const active = activeCategories(override, assets);
 const labelFor = (id: string | undefined) => !id ? null : categories.find((c) => c.id === id)?.label[locale] ?? id;
 const pad = (n: number) => (locale === 'ar' ? (n + 1).toLocaleString('ar-EG', { minimumIntegerDigits: 2 }) : String(n + 1).padStart(2, '0'));
 ---
@@ -65,7 +65,9 @@ const pad = (n: number) => (locale === 'ar' ? (n + 1).toLocaleString('ar-EG', { 
                         {pad(i)}
                       </span>
                       <div>
-                        {labelFor(sample.category) && <p class="track__category">{labelFor(sample.category)}</p>}
+                        {(sample.kind || labelFor(sample.category)) && (
+                          <p class="track__category">{sample.kind ? sample.kind[locale] : labelFor(sample.category)}</p>
+                        )}
                         <h3 class="track__title" id={`sample-${sample.id}-title`}>
                           {sample.title[locale]}
                         </h3>

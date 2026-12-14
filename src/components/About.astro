@@ -3,6 +3,7 @@ import { Picture } from 'astro:assets';
 import type { Locale } from '../config/site';
 import { t } from '../i18n';
 import logo from '../assets/images/abora-logo.jpg';
+import { achievements, achievementTypeLabel } from '../data/achievements';
 
 interface Props {
   locale: Locale;
@@ -23,7 +24,7 @@ const logoAlt =
       <div class="about__body">
         {
           dict.about.paragraphs.map((p, i) => (
-            <p data-reveal style={`--reveal-delay:${i * 90}ms`} set:html={p.replace('ABORA Studio', '<bdi class="latin" lang="en">ABORA Studio</bdi>')} />
+            <p data-reveal style={`--reveal-delay:${i * 90}ms`} set:html={p.replace('ABORA Studio', '<bdi class="latin" lang="en">ABORA Studio</bdi>').replace(/\bMaono\b/, '<bdi lang="en">Maono</bdi>')} />
           ))
         }
       </div>
@@ -42,6 +43,25 @@ const logoAlt =
       />
     </figure>
 
+    {
+      achievements.length > 0 && (
+        <div class="about__achievements">
+          <h3 class="about__achievements-title" data-reveal>{dict.about.achievementsTitle}</h3>
+          <ul class="achievements" role="list">
+            {achievements.map((a, i) => (
+              <li class="achievement" data-reveal style={`--reveal-delay:${(i % 3) * 80}ms`}>
+                <p class="achievement__meta">
+                  <span>{achievementTypeLabel[a.type][locale]}</span>
+                  {a.date && <span class="achievement__date">{a.date[locale]}</span>}
+                </p>
+                <p class="achievement__text">{a.text[locale]}</p>
+              </li>
+            ))}
+          </ul>
+        </div>
+      )
+    }
+
     <blockquote class="about__quote" data-reveal>
       <p>{dict.about.quote}</p>
       <footer><bdi class="latin" lang="en">{dict.about.quoteSource}</bdi></footer>
@@ -59,6 +79,7 @@ const logoAlt =
     grid-template-columns: minmax(0, 6fr) minmax(0, 5fr);
     grid-template-areas:
       'text mark'
+      'achievements achievements'
       'quote quote';
     gap: var(--space-xl) clamp(2rem, 6vw, 7rem);
     align-items: center;
@@ -100,6 +121,57 @@ const logoAlt =
     object-fit: cover;
   }
 
+  .about__achievements {
+    grid-area: achievements;
+  }
+
+  .about__achievements-title {
+    margin-block-end: var(--space-m);
+    color: var(--gold);
+    font-family: var(--font-body);
+    font-size: var(--step--1);
+    font-weight: 500;
+    letter-spacing: var(--tracking-caps);
+    text-transform: uppercase;
+  }
+
+  .achievements {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+    padding: 0;
+    list-style: none;
+    border-block-start: 1px solid var(--line);
+  }
+
+  .achievement {
+    display: grid;
+    gap: 0.4rem;
+    align-content: start;
+    padding: var(--space-m) var(--space-m) var(--space-m) 0;
+    border-block-end: 1px solid var(--line);
+  }
+
+  :global([dir='rtl']) .achievement {
+    padding: var(--space-m) 0 var(--space-m) var(--space-m);
+  }
+
+  .achievement__meta {
+    display: flex;
+    gap: 0.75rem;
+    color: var(--gold);
+    font-size: var(--step--1);
+  }
+
+  .achievement__date {
+    color: var(--ink-muted);
+  }
+
+  .achievement__text {
+    font-family: var(--font-display);
+    font-size: var(--step-1);
+    line-height: 1.45;
+  }
+
   .about__quote {
     grid-area: quote;
     display: grid;
@@ -132,7 +204,7 @@ const logoAlt =
   @media (max-width: 52rem) {
     .about__grid {
       grid-template-columns: minmax(0, 1fr);
-      grid-template-areas: 'text' 'mark' 'quote';
+      grid-template-areas: 'text' 'mark' 'achievements' 'quote';
     }
 
     .about__mark {

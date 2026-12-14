@@ -15,16 +15,21 @@ export const site = {
   person: {
     nameAr: 'أحمد بكر',
     nameEn: 'Ahmed Bakr',
-    /** Verified: Arabic is Ahmed's voice-over language. Do not add languages without confirmation. */
+    /** Verified from Ahmed's profile: Arabic, in Modern Standard Arabic and Egyptian colloquial. */
     performanceLanguages: ['ar'] as const,
+    registers: ['Modern Standard Arabic', 'Egyptian colloquial Arabic'] as const,
   },
 
   contact: {
     /**
-     * TODO(Ahmed): public contact email, e.g. 'hello@aborastudio.com'.
+     * Public contact email (from Ahmed's profile page).
      * null = no email is shown anywhere on the site.
      */
-    email: null as string | null,
+    email: 'bakrora@gmail.com' as string | null,
+
+    /** Mobile + WhatsApp, as published on Ahmed's profile. E.164 without spaces. */
+    phone: '+971551522026' as string | null,
+    phoneDisplay: '+971 55 152 2026',
 
     /**
      * Form provider endpoint, e.g. 'https://formspree.io/f/abcdwxyz'.
@@ -36,11 +41,15 @@ export const site = {
   },
 
   /**
-   * TODO(Ahmed): verified public profiles only, e.g.
+   * Verified public profiles only (from Ahmed's profile page), e.g.
    * { label: 'Instagram', url: 'https://instagram.com/…' }.
    * Empty = no social links rendered and none in structured data.
    */
-  social: [] as ReadonlyArray<{ label: string; url: string }>,
+  social: [
+    { label: 'Instagram', url: 'https://www.instagram.com/bakrora/' },
+    { label: 'Facebook', url: 'https://www.facebook.com/bakrora' },
+    { label: 'TikTok', url: 'https://www.tiktok.com/@bakroraalex' },
+  ] as ReadonlyArray<{ label: string; url: string }>,
 } as const;
 
 export type Locale = (typeof site.locales)[number];
