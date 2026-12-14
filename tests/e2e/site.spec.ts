@@ -192,7 +192,7 @@ test.describe('honest content states', () => {
   test('verified services, achievements and direct contact details are shown', async ({ page }) => {
     await page.goto('/en/');
     await expect(page.locator('#services h3')).toHaveCount(4);
-    await expect(page.locator('.achievement')).toHaveCount(6);
+    await expect(page.locator('.achievement')).toHaveCount(7);
     const footer = page.locator('.site-footer');
     await expect(footer.locator('a[href="mailto:bakrora@gmail.com"]').first()).toBeVisible();
     await expect(footer.locator('a[href="https://wa.me/971551522026"]').first()).toBeVisible();
@@ -239,5 +239,22 @@ test.describe('theme', () => {
     await page.locator('.site-footer [data-theme-switch]').getByRole('button', { name: 'حسب جهازي' }).click();
     await expect(page.locator('html')).not.toHaveAttribute('data-theme', /.+/);
     expect(await bg()).toBe('rgb(250, 246, 238)');
+  });
+});
+
+test.describe('award and membership photos', () => {
+  test('open in a lightbox and close with Escape, returning focus', async ({ page }) => {
+    await page.goto('/en/');
+    const thumbs = page.locator('#about [data-lightbox]');
+    await expect(thumbs).toHaveCount(2);
+    const first = thumbs.first();
+    await first.scrollIntoViewIfNeeded();
+    await first.click();
+    const dialog = page.locator('[data-lightbox-dialog]');
+    await expect(dialog).toBeVisible();
+    await expect(dialog.locator('img')).toHaveAttribute('alt', /Best Presenter/);
+    await page.keyboard.press('Escape');
+    await expect(dialog).toBeHidden();
+    await expect(first).toBeFocused();
   });
 });

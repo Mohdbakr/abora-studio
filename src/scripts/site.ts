@@ -174,6 +174,28 @@ themeSwitches.forEach((g) => {
 });
 syncThemeButtons();
 
+/* ---------- Award and membership photos: open in a lightbox ---------- */
+const lightbox = document.querySelector<HTMLDialogElement>('[data-lightbox-dialog]');
+const lightboxImg = lightbox?.querySelector<HTMLImageElement>('[data-lightbox-img]');
+if (lightbox && lightboxImg && typeof lightbox.showModal === 'function') {
+  let opener: HTMLElement | null = null;
+  document.querySelectorAll<HTMLAnchorElement>('[data-lightbox]').forEach((a) =>
+    a.addEventListener('click', (e) => {
+      e.preventDefault();
+      opener = a;
+      lightboxImg.src = a.href;
+      lightboxImg.alt = a.dataset['alt'] ?? '';
+      lightbox.showModal();
+    }),
+  );
+  lightbox.querySelector('[data-lightbox-close]')?.addEventListener('click', () => lightbox.close());
+  // Click on the backdrop closes; Escape is handled by <dialog> itself.
+  lightbox.addEventListener('click', (e) => {
+    if (e.target === lightbox) lightbox.close();
+  });
+  lightbox.addEventListener('close', () => opener?.focus());
+}
+
 /* ---------- Audio + contact ---------- */
 initAudioPlayers();
 document.querySelectorAll<HTMLFormElement>('[data-contact-form]').forEach(initContactForm);

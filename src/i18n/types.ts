@@ -55,6 +55,8 @@ export interface Dictionary {
     quoteSource: string;
     achievementsTitle: string;
     credentialsTitle: string;
+    viewPhoto: string;
+    closePhoto: string;
   };
 
   listen: {

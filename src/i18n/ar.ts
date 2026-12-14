@@ -59,7 +59,9 @@ export const ar: Dictionary = {
     quote: 'كلّ صوتٍ يحكي حكاية',
     quoteSource: 'ABORA Studio',
     achievementsTitle: 'الجوائز',
-    credentialsTitle: 'التدريب',
+    credentialsTitle: 'التدريب والعضوية',
+    viewPhoto: 'عرض الصورة',
+    closePhoto: 'إغلاق',
   },
 
   listen: {

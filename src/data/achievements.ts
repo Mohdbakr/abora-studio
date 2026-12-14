@@ -3,7 +3,16 @@
  * (captured 2026-12-14). Add only what Ahmed has published or confirmed.
  * Leave a field out rather than guess it (organiser, year, edition, evidence).
  */
+import type { ImageMetadata } from 'astro';
 import type { Localized } from './portfolio';
+import bestPresenterPhoto from '../assets/images/evidence/best-presenter-2025.jpg';
+import alSakrMembershipCard from '../assets/images/evidence/al-sakr-membership.jpg';
+
+/** A supporting photo (certificate, trophy, card), shown as a thumbnail that opens larger. */
+export interface EvidencePhoto {
+  src: ImageMetadata;
+  alt: Localized;
+}
 
 export interface Award {
   /** Placement, e.g. "Second place". */
@@ -18,13 +27,15 @@ export interface Award {
   date?: Localized;
   /** Link to an official announcement or certificate, once Ahmed supplies one. */
   evidence?: string;
+  photo?: EvidencePhoto;
 }
 
 export interface Credential {
   /** training = training Ahmed received; teaching = training Ahmed delivered. */
-  type: 'training' | 'teaching';
+  type: 'training' | 'teaching' | 'membership';
   text: Localized;
   evidence?: string;
+  photo?: EvidencePhoto;
 }
 
 export const awards: readonly Award[] = [
@@ -37,7 +48,15 @@ export const awards: readonly Award[] = [
   {
     result: { ar: 'المركز الأول', en: 'First place' },
     event: { ar: 'مسابقة المذيع الأفضل', en: 'Best Presenter competition' },
+    edition: { ar: 'الدورة الخامسة', en: 'Fifth edition' },
     date: { ar: 'أكتوبر ٢٠٢٥', en: 'October 2025' },
+    photo: {
+      src: bestPresenterPhoto,
+      alt: {
+        ar: 'أحمد بكر على المسرح يرفع كأس مسابقة المذيع الأفضل ٢٠٢٥ ويحمل شهادة المركز الأول',
+        en: 'Ahmed Bakr on stage raising the Best Presenter 2025 trophy and holding his first-place certificate',
+      },
+    },
   },
   {
     result: { ar: 'المركز الثاني', en: 'Second place' },
@@ -67,11 +86,28 @@ export const credentials: readonly Credential[] = [
       en: 'Trainer in the Emotional Recitation Department, Al-Sakr Creativity Group',
     },
   },
+  {
+    // From his membership card (issued 2026-11-01, valid to 2027-11-01).
+    // The card's QR code and membership number are cropped out of the published photo.
+    type: 'membership',
+    text: {
+      ar: 'عضو في مجموعة الصقر للإبداع، وعضويته سارية حتى نوفمبر ٢٠٢٧',
+      en: 'Member of Al-Sakr Creativity Group, membership valid to November 2027',
+    },
+    photo: {
+      src: alSakrMembershipCard,
+      alt: {
+        ar: 'بطاقة عضوية أحمد بكر في مجموعة الصقر للإبداع',
+        en: 'Ahmed Bakr’s Al-Sakr Creativity Group membership card',
+      },
+    },
+  },
 ];
 
 export const credentialTypeLabel: Record<Credential['type'], Localized> = {
   training: { ar: 'تدريب حصل عليه', en: 'Professional training' },
   teaching: { ar: 'تدريب قدّمه', en: 'Training delivered' },
+  membership: { ar: 'عضوية', en: 'Membership' },
 };
 
 export const awardFieldLabel = {

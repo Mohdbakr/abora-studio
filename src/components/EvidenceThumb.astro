@@ -1,0 +1,51 @@
+---
+/**
+ * Small thumbnail of a supporting photo (certificate, trophy, card).
+ * Without JavaScript it is a plain link to the full-size image; with
+ * JavaScript it opens in the page's lightbox (see src/scripts/site.ts).
+ */
+import { getImage } from 'astro:assets';
+import type { Locale } from '../config/site';
+import { t } from '../i18n';
+import type { EvidencePhoto } from '../data/achievements';
+
+interface Props {
+  locale: Locale;
+  photo: EvidencePhoto;
+}
+const { locale, photo } = Astro.props;
+const dict = t(locale);
+const alt = photo.alt[locale];
+const thumb = await getImage({ src: photo.src, width: 176, height: 176, fit: 'cover', position: 'top', format: 'webp' });
+const large = await getImage({ src: photo.src, width: Math.min(1400, photo.src.width), format: 'webp' });
+---
+
+<a class="evidence" href={large.src} data-lightbox data-alt={alt} aria-label={`${dict.about.viewPhoto}: ${alt}`}>
+  <img src={thumb.src} alt="" width="88" height="88" loading="lazy" decoding="async" />
+</a>
+
+<style>
+  .evidence {
+    display: block;
+    inline-size: 4.25rem;
+    block-size: 4.25rem;
+    flex: none;
+    border: 1px solid var(--line-strong);
+    border-radius: 0.6rem;
+    overflow: hidden;
+    transition:
+      border-color 200ms var(--ease-out),
+      transform 300ms var(--ease-out);
+  }
+
+  .evidence:hover {
+    border-color: var(--gold);
+    transform: translateY(-2px);
+  }
+
+  .evidence img {
+    inline-size: 100%;
+    block-size: 100%;
+    object-fit: cover;
+  }
+</style>

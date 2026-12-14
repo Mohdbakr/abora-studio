@@ -3,6 +3,8 @@ import { Picture } from 'astro:assets';
 import type { Locale } from '../config/site';
 import { t } from '../i18n';
 import logo from '../assets/images/abora-logo.jpg';
+import EvidenceThumb from './EvidenceThumb.astro';
+import { X } from '@lucide/astro';
 import { awards, awardFieldLabel, credentials, credentialTypeLabel } from '../data/achievements';
 
 interface Props {
@@ -65,6 +67,7 @@ const logoAlt =
                           ),
                       )}
                     </dl>
+                    {a.photo && <EvidenceThumb locale={locale} photo={a.photo} />}
                     {a.evidence && (
                       <a class="achievement__evidence" href={a.evidence} target="_blank" rel="noopener">
                         {locale === 'ar' ? 'الإعلان الرسمي' : 'Official announcement'}
@@ -83,6 +86,7 @@ const logoAlt =
                   <li class="achievement achievement--credential" data-reveal>
                     <span class="achievement__meta">{credentialTypeLabel[c.type][locale]}</span>
                     <span class="credential__text">{c.text[locale]}</span>
+                    {c.photo && <EvidenceThumb locale={locale} photo={c.photo} />}
                   </li>
                 ))}
               </ul>
@@ -91,6 +95,13 @@ const logoAlt =
         </div>
       )
     }
+
+    <dialog class="lightbox" data-lightbox-dialog aria-label={dict.about.viewPhoto}>
+      <button type="button" class="lightbox__close" data-lightbox-close aria-label={dict.about.closePhoto}>
+        <X aria-hidden="true" />
+      </button>
+      <img class="lightbox__img" alt="" data-lightbox-img />
+    </dialog>
 
     <blockquote class="about__quote" data-reveal>
       <p>{dict.about.quote}</p>
@@ -224,7 +235,8 @@ const logoAlt =
 
   .achievement--credential {
     display: grid;
-    grid-template-columns: minmax(9rem, 13rem) minmax(0, 1fr);
+    grid-template-columns: minmax(9rem, 13rem) minmax(0, 1fr) auto;
+    align-items: center;
     gap: 0.25rem var(--space-m);
     padding-block: 0.85rem;
     border-block-end: 1px solid var(--line);
@@ -238,8 +250,58 @@ const logoAlt =
 
   @media (max-width: 36rem) {
     .achievement--credential {
-      grid-template-columns: minmax(0, 1fr);
+      grid-template-columns: minmax(0, 1fr) auto;
     }
+
+    .achievement--credential .achievement__meta {
+      grid-column: 1 / -1;
+    }
+  }
+
+  .achievement--award :global(.evidence) {
+    margin-block-start: 0.5rem;
+  }
+
+  /* ---- Lightbox ---- */
+  .lightbox {
+    position: fixed;
+    inset: 0;
+    margin: auto;
+    max-inline-size: min(92vw, 60rem);
+    max-block-size: 90vh;
+    padding: 0;
+    border: 1px solid var(--line-strong);
+    border-radius: 0.75rem;
+    background: #000;
+    overflow: hidden;
+  }
+
+  .lightbox::backdrop {
+    background: rgb(0 0 0 / 0.8);
+    backdrop-filter: blur(4px);
+  }
+
+  .lightbox__img {
+    display: block;
+    max-inline-size: 100%;
+    max-block-size: 90vh;
+    margin-inline: auto;
+    object-fit: contain;
+  }
+
+  .lightbox__close {
+    position: absolute;
+    inset-block-start: 0.6rem;
+    inset-inline-end: 0.6rem;
+    display: grid;
+    place-items: center;
+    inline-size: 2.75rem;
+    block-size: 2.75rem;
+    border: 1px solid rgb(214 170 76 / 0.5);
+    border-radius: 50%;
+    background: rgb(0 0 0 / 0.6);
+    color: #f3ebda;
+    cursor: pointer;
   }
 
   .about__quote {

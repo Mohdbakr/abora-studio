@@ -59,7 +59,9 @@ export const en: Dictionary = {
     quote: 'Every voice tells a story.',
     quoteSource: 'ABORA Studio',
     achievementsTitle: 'Awards',
-    credentialsTitle: 'Training & teaching',
+    credentialsTitle: 'Training, teaching & membership',
+    viewPhoto: 'View photo',
+    closePhoto: 'Close',
   },
 
   listen: {
