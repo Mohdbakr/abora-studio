@@ -30,7 +30,6 @@ const active = activeCategories(override, assets);
 const activeVar = activeVarieties(override, assets);
 const varietyLabel = (id: string | undefined) => varieties.find((v) => v.id === id)?.label[locale];
 const labelFor = (id: string | undefined) => !id ? null : categories.find((c) => c.id === id)?.label[locale] ?? id;
-const pad = (n: number) => (locale === 'ar' ? (n + 1).toLocaleString('ar-EG', { minimumIntegerDigits: 2 }) : String(n + 1).padStart(2, '0'));
 ---
 
 <section class="section listen" id="listen" aria-labelledby="listen-title" data-section="listen">
@@ -77,15 +76,12 @@ const pad = (n: number) => (locale === 'ar' ? (n + 1).toLocaleString('ar-EG', { 
           )}
 
           <ol class="tracks" role="list">
-            {list.map((sample, i) => {
+            {list.map((sample) => {
               const audio = assets ? assets[sample.id] : audioFor(sample.id);
               return (
                 <li class="track" data-category={sample.category} data-variety={sample.variety} data-reveal>
                   <article aria-labelledby={`sample-${sample.id}-title`}>
                     <div class="track__info">
-                      <span class="track__index" aria-hidden="true">
-                        {pad(i)}
-                      </span>
                       <div>
                         {(sample.kind || labelFor(sample.category)) && (
                           <p class="track__category">{sample.kind ? sample.kind[locale] : labelFor(sample.category)}</p>
@@ -258,14 +254,6 @@ const pad = (n: number) => (locale === 'ar' ? (n + 1).toLocaleString('ar-EG', { 
   .track__info {
     display: flex;
     gap: var(--space-m);
-  }
-
-  .track__index {
-    color: var(--gold);
-    font-family: var(--font-display);
-    font-size: var(--step-2);
-    line-height: 1;
-    padding-block-start: 0.4rem;
   }
 
   .track__category {
