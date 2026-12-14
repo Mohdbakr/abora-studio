@@ -265,7 +265,7 @@ const logoAlt =
   .achievement--credential {
     display: grid;
     grid-template-columns: minmax(9rem, 13rem) minmax(0, 1fr);
-    align-items: center;
+    align-items: baseline;
     gap: 0.25rem var(--space-m);
     padding-block: 0.85rem;
     border-block-end: 1px solid var(--line);
@@ -275,16 +275,6 @@ const logoAlt =
     color: var(--gold);
     font-size: var(--step--1);
     padding-block-start: 0.2rem;
-  }
-
-  @media (max-width: 36rem) {
-    .achievement--credential {
-      grid-template-columns: minmax(0, 1fr);
-    }
-
-    .achievement--credential :global(.evidence--wide) {
-      grid-column: 1;
-    }
   }
 
   /* Membership card: under its text, at its own proportions. */
@@ -298,6 +288,20 @@ const logoAlt =
   .achievement--credential :global(.evidence--wide img) {
     block-size: auto;
   }
+
+  /* Phones: the label sits on its own line above the text and photo.
+     Kept after the rules above so it wins. */
+  @media (max-width: 36rem) {
+    .achievement--credential {
+      grid-template-columns: minmax(0, 1fr);
+      align-items: start;
+    }
+
+    .achievement--credential :global(.evidence--wide) {
+      grid-column: 1;
+    }
+  }
+
 
   /* Photos sit at the foot of each award card, so they line up across the row. */
   .achievement--award :global(.evidence) {

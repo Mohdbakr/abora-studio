@@ -22,17 +22,17 @@ export const services: readonly Service[] = [
     status: 'published',
     title: { ar: 'أداء صوتي بالعربية', en: 'Arabic voice performance' },
     description: {
-      ar: 'بالفصحى والعامية المصرية، في التعليق الوثائقي والترويجي، والعمل الإذاعي، والسرد والحكي، والإلقاء الشعري، والدعاء. وكل العيّنات التي تسمعها هنا بصوت أحمد نفسه.',
-      en: 'In Modern Standard Arabic and Egyptian colloquial: documentary and promo voice-over, radio, narration and storytelling, poetry and supplication. Every sample on this page is Ahmed’s own voice.',
+      ar: 'أؤدّي بالفصحى والعامية المصرية، في التعليق الوثائقي والترويجي، والعمل الإذاعي، والسرد والحكي، والإلقاء الشعري، والدعاء. وكل العيّنات التي تسمعها هنا بصوتي أنا.',
+      en: 'I perform in Modern Standard Arabic and Egyptian colloquial: documentary and promo voice-over, radio, narration and storytelling, poetry and supplication. Every sample on this page is my own voice.',
     },
   },
   {
     id: 'recording',
     status: 'published',
-    title: { ar: 'يسجّل بأدواته الخاصة', en: 'Recorded on his own setup' },
+    title: { ar: 'أسجّل بأدواتي الخاصة', en: 'Recorded on my own setup' },
     description: {
-      ar: 'يسجّل أحمد بأدواته الخاصة. اكتب في رسالتك كيف تريد جلسة التسجيل، وبأي صيغة تحتاج الملفات، ويتّفق معك عليها مباشرة.',
-      en: 'Ahmed records on his own equipment. Tell him in your brief how you need the session run and the files delivered, and agree it with him directly.',
+      ar: 'أسجّل بأدواتي الخاصة. اكتب لي في رسالتك كيف تريد جلسة التسجيل، وبأي صيغة تحتاج الملفات، ونتّفق عليها معًا.',
+      en: 'I record on my own equipment. Tell me in your brief how you need the session run and the files delivered, and we’ll agree it together.',
     },
     detail: { ar: 'ميكروفون وكارت صوت من Maono', en: 'Maono microphone and audio interface' },
   },
@@ -41,17 +41,17 @@ export const services: readonly Service[] = [
     status: 'published',
     title: { ar: 'خلفية في هندسة الصوت', en: 'Audio engineering background' },
     description: {
-      ar: 'إلى جانب الأداء، يعمل أحمد في هندسة الصوت. فإن احتاج مشروعك إلى تجهيز الملف الصوتي بعد التسجيل، اذكر ذلك في رسالتك.',
-      en: 'Alongside performance, Ahmed works in audio engineering. If your project needs the voice track prepared after the session, mention it in your brief.',
+      ar: 'إلى جانب الأداء، أعمل في هندسة الصوت. فإن احتاج مشروعك إلى تجهيز الملف الصوتي بعد التسجيل، اذكر لي ذلك في رسالتك.',
+      en: 'Alongside performance, I work in audio engineering. If your project needs the voice track prepared after the session, mention it in your brief.',
     },
   },
   {
     id: 'direct',
     status: 'published',
-    title: { ar: 'تتعامل مع أحمد مباشرة', en: 'You work with Ahmed directly' },
+    title: { ar: 'تتعامل معي مباشرة', en: 'You work with me directly' },
     description: {
-      ar: 'رسالتك تصل إلى أحمد نفسه بلا وسيط؛ هو من يتّفق معك على التفاصيل، وهو من يؤدّي العمل بصوته.',
-      en: 'Your message reaches Ahmed himself. He agrees the details with you and performs the work in his own voice.',
+      ar: 'رسالتك تصل إليّ أنا بلا وسيط؛ أتّفق معك على التفاصيل بنفسي، وأؤدّي العمل بصوتي.',
+      en: 'Your message comes straight to me, with no go-between. I agree the details with you myself and perform the work in my own voice.',
     },
   },
 ];
