@@ -3,6 +3,8 @@ import { Picture } from 'astro:assets';
 import type { Locale } from '../config/site';
 import { t } from '../i18n';
 import logo from '../assets/images/abora-logo.jpg';
+import studioPhoto from '../assets/images/ahmed-studio-headphones.jpg';
+import { getImage } from 'astro:assets';
 import EvidenceThumb from './EvidenceThumb.astro';
 import { X } from '@lucide/astro';
 import { awards, awardFieldLabel, credentials, credentialTypeLabel } from '../data/achievements';
@@ -12,6 +14,12 @@ interface Props {
 }
 const { locale } = Astro.props;
 const dict = t(locale);
+const studioAlt =
+  locale === 'ar'
+    ? 'صورة بالأبيض والأسود لأحمد بكر يرتدي سمّاعات الاستوديو ويرفع إبهامه مبتسمًا'
+    : 'Black-and-white photo of Ahmed Bakr wearing studio headphones, smiling with a thumbs up';
+// Soft fill behind the photo on wide screens (the photo itself is never stretched beyond its resolution).
+const studioBg = await getImage({ src: studioPhoto, width: 480, format: 'webp' });
 const logoAlt =
   locale === 'ar'
     ? 'شعار أحمد بكر للتعليق الصوتي: حرفا AB مع ميكروفون وموجة صوتية بالذهبي على الأسود'
@@ -104,6 +112,19 @@ const logoAlt =
       <img class="lightbox__img" alt="" data-lightbox-img />
     </dialog>
 
+    <figure class="about__band" style={`--band-bg: url('${studioBg.src}')`}>
+      <Picture
+        src={studioPhoto}
+        alt={studioAlt}
+        widths={[390, 560, 720]}
+        sizes="(max-width: 44rem) 100vw, 36rem"
+        formats={['avif', 'webp']}
+        fallbackFormat="jpg"
+        loading="lazy"
+        class="about__band-img"
+      />
+    </figure>
+
     <blockquote class="about__quote" data-reveal>
       <p>{dict.about.quote}</p>
       <footer><bdi class="latin" lang="en">{dict.about.quoteSource}</bdi></footer>
@@ -122,6 +143,7 @@ const logoAlt =
     grid-template-areas:
       'text mark'
       'achievements achievements'
+      'band band'
       'quote quote';
     gap: var(--space-xl) clamp(2rem, 6vw, 7rem);
     align-items: center;
@@ -317,6 +339,57 @@ const logoAlt =
     cursor: pointer;
   }
 
+  /* ---- Full-bleed photo band, edge to edge of the window ---- */
+  .about__band {
+    grid-area: band;
+    position: relative;
+    isolation: isolate;
+    display: grid;
+    place-items: center;
+    inline-size: 100vw;
+    margin-inline: calc(50% - 50vw);
+    block-size: clamp(24rem, 52vw, 40rem);
+    overflow: hidden;
+    background: #000;
+  }
+
+  /* The same photo, softened and darkened, fills the width around it. */
+  .about__band::before {
+    content: '';
+    position: absolute;
+    inset: -5%;
+    z-index: -1;
+    background: var(--band-bg) center 30% / cover no-repeat;
+    filter: blur(22px) brightness(0.4);
+  }
+
+  .about__band :global(picture),
+  .about__band :global(img) {
+    display: block;
+    block-size: 100%;
+  }
+
+  .about__band :global(img) {
+    inline-size: auto;
+    max-inline-size: none;
+    object-fit: cover;
+    box-shadow: 0 0 6rem rgb(0 0 0 / 0.6);
+  }
+
+  @media (max-width: 44rem) {
+    .about__band {
+      block-size: auto;
+    }
+
+    .about__band :global(picture),
+    .about__band :global(img) {
+      inline-size: 100%;
+      block-size: auto;
+      aspect-ratio: 4 / 5;
+      object-position: 50% 25%;
+    }
+  }
+
   .about__quote {
     grid-area: quote;
     display: grid;
@@ -349,7 +422,7 @@ const logoAlt =
   @media (max-width: 52rem) {
     .about__grid {
       grid-template-columns: minmax(0, 1fr);
-      grid-template-areas: 'text' 'mark' 'achievements' 'quote';
+      grid-template-areas: 'text' 'mark' 'achievements' 'band' 'quote';
     }
 
     .about__mark {
