@@ -6,6 +6,7 @@
 import type { ImageMetadata } from 'astro';
 import type { Localized } from './portfolio';
 import bestPresenterPhoto from '../assets/images/evidence/best-presenter-2025.jpg';
+import goldenVoiceCertificate from '../assets/images/evidence/golden-voice-certificate-2026.jpg';
 import alSakrMembershipCard from '../assets/images/evidence/al-sakr-membership.jpg';
 
 /** A supporting photo (certificate, trophy, card), shown as a thumbnail that opens larger. */
@@ -28,6 +29,8 @@ export interface Award {
   /** Link to an official announcement or certificate, once Ahmed supplies one. */
   evidence?: string;
   photo?: EvidencePhoto;
+  /** A short clarification shown under the entry. */
+  note?: Localized;
 }
 
 export interface Credential {
@@ -44,6 +47,15 @@ export const awards: readonly Award[] = [
     event: { ar: 'مسابقة جولدين فويس', en: 'Golden Voice competition' },
     category: { ar: 'فئة اللون الوثائقي', en: 'Documentary category' },
     date: { ar: '٢٠٢٦', en: '2026' },
+    // Bakr chose (2026-12-14) to publish the certificate as issued, with this note.
+    photo: {
+      src: goldenVoiceCertificate,
+      alt: {
+        ar: 'شهادة أكاديمية جولدن فويس بالمركز الثاني في مسابقة التعليق الصوتي، أغسطس ٢٠٢٦، صادرة باسم Ahmed Saleh',
+        en: 'Golden Voice Academy certificate for second place in the voice-over competition, August 2026, issued under the name Ahmed Saleh',
+      },
+    },
+    note: { ar: 'صدرت الشهادة باسم Ahmed Saleh.', en: 'The certificate was issued under the name Ahmed Saleh.' },
   },
   {
     result: { ar: 'المركز الأول', en: 'First place' },

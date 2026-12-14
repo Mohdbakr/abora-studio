@@ -246,13 +246,13 @@ test.describe('award and membership photos', () => {
   test('open in a lightbox and close with Escape, returning focus', async ({ page }) => {
     await page.goto('/en/');
     const thumbs = page.locator('#about [data-lightbox]');
-    await expect(thumbs).toHaveCount(2);
+    await expect(thumbs).toHaveCount(3);
     const first = thumbs.first();
     await first.scrollIntoViewIfNeeded();
     await first.click();
     const dialog = page.locator('[data-lightbox-dialog]');
     await expect(dialog).toBeVisible();
-    await expect(dialog.locator('img')).toHaveAttribute('alt', /Best Presenter/);
+    await expect(dialog.locator('img')).toHaveAttribute('alt', /Golden Voice/);
     await page.keyboard.press('Escape');
     await expect(dialog).toBeHidden();
     await expect(first).toBeFocused();

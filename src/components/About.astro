@@ -67,6 +67,7 @@ const logoAlt =
                           ),
                       )}
                     </dl>
+                    {a.note && <p class="achievement__note">{a.note[locale]}</p>}
                     {a.photo && <EvidenceThumb locale={locale} photo={a.photo} />}
                     {a.evidence && (
                       <a class="achievement__evidence" href={a.evidence} target="_blank" rel="noopener">
@@ -215,6 +216,12 @@ const logoAlt =
     gap: 0.1rem 0.9rem;
     color: var(--ink-muted);
     font-size: var(--step--1);
+  }
+
+  .achievement__note {
+    color: var(--ink-muted);
+    font-size: var(--step--1);
+    font-style: italic;
   }
 
   .achievement__evidence {
