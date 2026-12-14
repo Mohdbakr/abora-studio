@@ -76,7 +76,7 @@ src/
   data/services.ts         services (only "published" ones render)
   i18n/ar.ts, i18n/en.ts   all copy, per language; i18n/types.ts keeps them in sync
   layouts/BaseLayout.astro <head>: SEO, hreflang, Open Graph, JSON-LD
-  pages/index.astro        "/" → language routing (static, no server redirects)
+  pages/index.astro        "/" → the Arabic homepage itself (canonical /ar/, no redirect)
   pages/ar/, pages/en/     the two language editions
   pages/404.astro          bilingual not-found page
   pages/test-fixtures/     test-only pages; only built when ABORA_FIXTURES=1
@@ -123,8 +123,11 @@ All words on the site live in **`src/i18n/ar.ts`** and **`src/i18n/en.ts`**. Bot
      title: { ar: 'رحلة النيل', en: 'Journey of the Nile' },
      description: { ar: 'سرد وثائقي هادئ.', en: 'Calm documentary narration.' },
      language: 'ar',
-     // delivery: { ar: 'الفصحى', en: 'Modern Standard Arabic' },   // only if confirmed
-     // credit:   { ar: '…', en: '…' },                             // only with client approval
+     // variety: 'msa' | 'egyptian',                 // only if stated or confirmed
+     // style:      { ar: '…', en: '…' },            // only as Ahmed describes it
+     // source:     { ar: '…', en: '…' },            // author / text. Never a client
+     // production: { ar: '…', en: '…' },            // client or production, with approval
+     // recordingType: 'demo' | 'personal' | 'commissioned' | 'published', // only if verified
    },
    ```
 
@@ -197,7 +200,7 @@ npx playwright install chromium  # once
 npm run test:e2e                 # 60+ browser tests on desktop and mobile viewports
 ```
 
-The end-to-end suite covers: root → Arabic routing (with and without JavaScript), remembered language, direct access and refresh of `/ar/` and `/en/`, trailing-slash redirects, the 404 page, the language switch keeping the current section, navigation, the mobile menu (Escape, focus return), the skip link, the honest empty and unconfigured states, the audio player (play/pause, one-at-a-time, real duration, keyboard seeking, missing-file error, mute, filters, RTL), form validation, success only on 2xx, error on failure, the honeypot, and an axe-core WCAG 2.2 AA scan of every page.
+The end-to-end suite covers: the root serving the Arabic homepage (with and without JavaScript), direct access and refresh of `/ar/` and `/en/`, trailing-slash redirects, the 404 page, the language switch keeping the current section, navigation, the mobile menu (Escape, focus return), the skip link, the honest empty and unconfigured states, the audio player (play/pause, one-at-a-time, real duration, keyboard seeking, missing-file error, mute, type and Arabic-variety filters, RTL), the contact process and prefilled WhatsApp link, form validation, success only on 2xx, error on failure, the honeypot, and an axe-core WCAG 2.2 AA scan of every page.
 
 The audio and form tests use `src/pages/test-fixtures/`, which is only built with `ABORA_FIXTURES=1` into `dist-test/`. They use generated sine tones from `tests/fixtures/` and an intercepted fake form endpoint. None of it is ever deployed, and `verify-dist` fails if it leaks into `dist/`.
 
@@ -215,6 +218,17 @@ The audio and form tests use `src/pages/test-fixtures/`, which is only built wit
 | "Enforce HTTPS" is greyed out | DNS hasn't propagated yet, or extra A records remain. Remove and re-add the custom domain to retrigger the certificate. |
 
 ## Content sources and what's still needed
+
+### Brand
+
+ABORA = **A**hmed **B**akr **O**riginal **R**ecording & **A**rts, pronounced "Ah-bor-ah" (`site.brandExpansion`). It appears as a quiet signature in the footer (with the pronunciation and, in Arabic, a short gloss), on the hero portrait caption, and as the Brand `alternateName` in structured data. It is deliberately not in the headline.
+
+### Still to confirm with Ahmed
+
+- Whether he offers editing / post-production of the voice track as a service, and remote (directed) sessions.
+- Delivery formats and revision terms (nothing is promised on the site until confirmed).
+- Award details: organisers of Golden Voice and Best Presenter; the year of Sawt Watnak season five; links to official announcements or certificates (`evidence` in `src/data/achievements.ts`).
+- Portfolio: whether each sample is a demo, personal performance or commissioned work (`recordingType`); whether the productions credited (Al-Sakr Creativity Group, Meeza Al-Sakr Radio, Radio Al-Izaa'a, On Air) were clients; the Arabic variety of "Al-Samt Qatal" and "Hyenas".
 
 The bio, achievements (`src/data/achievements.ts`), services, sample titles, descriptions and credits, and the contact details all come verbatim from Ahmed's own profile page, captured on 2026-12-14. Nothing is invented.
 
