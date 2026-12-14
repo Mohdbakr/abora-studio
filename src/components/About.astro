@@ -117,7 +117,7 @@ const logoAlt =
         src={studioPhoto}
         alt={studioAlt}
         widths={[390, 560, 720]}
-        sizes="(max-width: 44rem) 100vw, 36rem"
+        sizes="(max-width: 60rem) 100vw, 36rem"
         formats={['avif', 'webp']}
         fallbackFormat="jpg"
         loading="lazy"
@@ -388,7 +388,7 @@ const logoAlt =
     box-shadow: 0 0 6rem rgb(0 0 0 / 0.6);
   }
 
-  @media (max-width: 44rem) {
+  @media (max-width: 60rem) {
     .about__band {
       block-size: auto;
     }
@@ -399,6 +399,14 @@ const logoAlt =
       block-size: auto;
       aspect-ratio: 4 / 5;
       object-position: 50% 25%;
+    }
+  }
+
+  @media (min-width: 44.0625rem) and (max-width: 60rem) {
+    .about__band :global(picture),
+    .about__band :global(img) {
+      aspect-ratio: 1 / 1;
+      object-position: 50% 20%;
     }
   }
 
@@ -425,6 +433,38 @@ const logoAlt =
     inset-block-end: 0;
     z-index: 2;
     padding: var(--space-l) var(--gutter, 1.25rem) clamp(1.75rem, 5vw, 3.5rem);
+  }
+
+  /* Wider screens: the photo keeps the centre at a fixed 9:10 shape, and the
+     quote sits in the darkened space beside it (the right in Arabic, the left
+     in English), so it never covers the face. */
+  @media (min-width: 60.0625rem) {
+    .about__band {
+      --band-h: clamp(24rem, 52vw, 40rem);
+      block-size: var(--band-h);
+    }
+
+    .about__band :global(img) {
+      aspect-ratio: 9 / 10;
+      object-position: 50% 30%;
+    }
+
+    .about__band::after {
+      display: none;
+    }
+
+    .about__band-caption {
+      inset-block: 0;
+      inset-inline-end: auto;
+      inline-size: calc((100% - var(--band-h) * 0.9) / 2);
+      display: grid;
+      align-content: center;
+      padding: var(--space-l) clamp(1.25rem, 3vw, 3rem);
+    }
+
+    .about__band-caption .about__quote p {
+      font-size: clamp(1.75rem, 2.6vw, 3rem);
+    }
   }
 
   .about__quote {
