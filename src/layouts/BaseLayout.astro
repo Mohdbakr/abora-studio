@@ -4,7 +4,7 @@ import { getImage } from 'astro:assets';
 import type { Locale } from '../config/site';
 import { site } from '../config/site';
 import { t } from '../i18n';
-import { absoluteUrl, LANG_STORAGE_KEY, swapLocalePath } from '../utils/i18n';
+import { absoluteUrl, swapLocalePath } from '../utils/i18n';
 import portrait from '../assets/images/ahmed-bakr-portrait.jpg';
 import logo from '../assets/images/abora-logo.jpg';
 
@@ -16,16 +16,19 @@ interface Props {
   index?: boolean;
   /** Emit hreflang alternates (only for pages that exist in both languages). */
   alternates?: boolean;
-  /** Remember this page's language for the next visit to "/" (off for 404s and fixtures). */
-  rememberLocale?: boolean;
+  /**
+   * Path the page is filed under for search engines. The root URL renders the
+   * Arabic page, so it points here at /ar/ to avoid duplicate content.
+   */
+  canonicalPath?: string | undefined;
 }
 
-const { locale, title, description, index = true, alternates = true, rememberLocale = true } = Astro.props;
+const { locale, title, description, index = true, alternates = true, canonicalPath } = Astro.props;
 const dict = t(locale);
 const pageTitle = title ?? dict.meta.title;
 const pageDescription = description ?? dict.meta.description;
 
-const path = Astro.url.pathname;
+const path = canonicalPath ?? Astro.url.pathname;
 const canonical = absoluteUrl(path);
 const arUrl = absoluteUrl(swapLocalePath(path, 'ar'));
 const enUrl = absoluteUrl(swapLocalePath(path, 'en'));
@@ -121,13 +124,9 @@ const jsonLd = {
 
     <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
 
-    <!-- Marks JS as available (enables progressive enhancements) and remembers
-         the language of the page being read, for the next visit to "/". -->
-    <script is:inline define:vars={{ locale, key: LANG_STORAGE_KEY, remember: rememberLocale }}>
+    <!-- Marks JS as available (enables progressive enhancements). -->
+    <script is:inline>
       document.documentElement.classList.add('js');
-      try {
-        if (remember) localStorage.setItem(key, locale);
-      } catch (e) {}
     </script>
   </head>
   <body>

@@ -15,13 +15,15 @@ import { publishedServices } from '../data/services';
 
 interface Props {
   locale: Locale;
+  /** Set on the root URL, which renders the Arabic page but is filed under /ar/. */
+  canonicalPath?: string;
 }
-const { locale } = Astro.props;
+const { locale, canonicalPath } = Astro.props;
 const dict = t(locale);
 const showServices = publishedServices().length > 0;
 ---
 
-<BaseLayout locale={locale}>
+<BaseLayout locale={locale} canonicalPath={canonicalPath}>
   <a class="skip-link" href="#main">{dict.a11y.skipToContent}</a>
   <Header locale={locale} showServices={showServices} />
   <main id="main" tabindex="-1">

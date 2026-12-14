@@ -10,23 +10,29 @@ async function openMenuIfCollapsed(page: Page) {
 }
 
 test.describe('routing', () => {
-  test('root routes a first-time visitor to Arabic', async ({ page }) => {
-    await page.goto('/');
-    await expect(page).toHaveURL(/\/ar\/$/);
+  test('root opens the Arabic homepage directly, without redirecting', async ({ page }) => {
+    const response = await page.goto('/');
+    expect(response?.status()).toBe(200);
+    await expect(page).toHaveURL(/\/$/);
     await expect(page.locator('html')).toHaveAttribute('lang', 'ar');
+    await expect(page.locator('h1')).toHaveCount(1);
+    await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', 'https://aborastudio.com/ar/');
   });
 
-  test('root remembers a visitor who chose English', async ({ page }) => {
+  test('root stays Arabic for a returning English reader, and English is one click away', async ({ page }) => {
     await page.goto('/en/');
     await page.goto('/');
-    await expect(page).toHaveURL(/\/en\/$/);
+    await expect(page).not.toHaveURL(/\/en\//);
+    await expect(page.locator('html')).toHaveAttribute('lang', 'ar');
+    await expect(page.locator('a[data-lang-switch="en"]').first()).toHaveAttribute('href', /\/en\/$/);
   });
 
   test('root works without JavaScript', async ({ browser }) => {
     const context = await browser.newContext({ javaScriptEnabled: false });
     const page = await context.newPage();
     await page.goto('/');
-    await expect(page).toHaveURL(/\/ar\/$/);
+    await expect(page.locator('html')).toHaveAttribute('lang', 'ar');
+    await expect(page.locator('#listen')).toBeAttached();
     await context.close();
   });
 

@@ -97,10 +97,12 @@ const expectPage = (path, lang, dir) => {
 expectPage('ar', 'ar', 'rtl');
 expectPage('en', 'en', 'ltr');
 
-// 4. Root routes to Arabic without server redirects
+// 4. Root serves the Arabic homepage itself (filed under /ar/), with a way to English
 const root = existsSync(join(DIST, 'index.html')) ? readFileSync(join(DIST, 'index.html'), 'utf8') : '';
-if (!root.includes('url=/ar/')) fail('index.html: missing no-JS meta refresh to /ar/');
-if (!root.includes('href="/ar/"')) fail('index.html: missing visible link to /ar/');
+if (!root.includes('<html lang="ar" dir="rtl"')) fail('index.html: root must render the Arabic page');
+if (!root.includes(`<link rel="canonical" href="${SITE}/ar/">`)) fail('index.html: canonical must be /ar/');
+if (/http-equiv="refresh"|location\.replace/.test(root)) fail('index.html: root must not redirect');
+if (!root.includes('href="/en/"')) fail('index.html: missing language switch to /en/');
 
 // 5. Sitemap lists both languages and not the root redirect
 const sitemap = existsSync(join(DIST, 'sitemap-0.xml')) ? readFileSync(join(DIST, 'sitemap-0.xml'), 'utf8') : '';

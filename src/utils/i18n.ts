@@ -2,7 +2,6 @@ import type { Locale } from '../config/site';
 
 export const LOCALES: readonly Locale[] = ['ar', 'en'];
 export const DEFAULT_LOCALE: Locale = 'ar';
-export const LANG_STORAGE_KEY = 'abora-lang';
 
 export function isLocale(value: unknown): value is Locale {
   return value === 'ar' || value === 'en';
@@ -32,9 +31,4 @@ export function swapLocalePath(pathname: string, target: Locale): string {
 /** Absolute URL for a path on the production site. */
 export function absoluteUrl(path: string, site = 'https://aborastudio.com'): string {
   return new URL(path, site).toString();
-}
-
-/** Root-page routing decision: stored preference if valid, otherwise Arabic. */
-export function preferredLocale(stored: string | null | undefined): Locale {
-  return isLocale(stored) ? stored : DEFAULT_LOCALE;
 }

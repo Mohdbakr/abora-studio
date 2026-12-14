@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { localeFromPath, otherLocale, preferredLocale, swapLocalePath } from '../../src/utils/i18n';
+import { localeFromPath, otherLocale, swapLocalePath } from '../../src/utils/i18n';
 import { ar } from '../../src/i18n/ar';
 import { en } from '../../src/i18n/en';
 
@@ -17,11 +17,9 @@ describe('language routing helpers', () => {
     expect(localeFromPath('/fr/')).toBeNull();
   });
 
-  it('defaults to Arabic unless English was explicitly stored', () => {
-    expect(preferredLocale(null)).toBe('ar');
-    expect(preferredLocale('fr')).toBe('ar');
-    expect(preferredLocale('en')).toBe('en');
+  it('pairs each language with the other', () => {
     expect(otherLocale('ar')).toBe('en');
+    expect(otherLocale('en')).toBe('ar');
   });
 });
 

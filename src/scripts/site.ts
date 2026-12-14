@@ -1,6 +1,5 @@
 import { initAudioPlayers } from './audio-player';
 import { initContactForm } from './contact-form';
-import { LANG_STORAGE_KEY } from '../utils/i18n';
 
 const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -91,14 +90,8 @@ computeCurrent();
 applyCurrent();
 
 switchers.forEach((a) =>
-  a.addEventListener('click', () => {
-    applyCurrent(); // make sure the link carries the section being read right now
-    try {
-      localStorage.setItem(LANG_STORAGE_KEY, a.dataset['langSwitch'] ?? '');
-    } catch {
-      /* storage unavailable: the link still works */
-    }
-  }),
+  // Make sure the link carries the section being read right now.
+  a.addEventListener('click', applyCurrent),
 );
 
 /* ---------- Gentle reveal on scroll ---------- */
