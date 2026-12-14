@@ -1,6 +1,7 @@
 import { validateContact, type ContactInput, type FieldError } from '../utils/validation';
 
 interface Messages {
+  errorSummary: string;
   required: string;
   invalidEmail: string;
   tooShort: string;
@@ -86,11 +87,13 @@ export function initContactForm(form: HTMLFormElement) {
     const errors = validate();
     const firstInvalid = (['name', 'email', 'message'] as const).find((n) => errors[n]);
     if (firstInvalid) {
+      summary.textContent = messages.errorSummary;
       summary.hidden = false;
       field(firstInvalid)?.focus();
       return;
     }
     summary.hidden = true;
+    summary.textContent = '';
     if (!configured) return;
 
     setBusy(true);

@@ -1,5 +1,6 @@
 ---
-import { Send, LoaderCircle } from '@lucide/astro';
+import { Send, LoaderCircle, Mail } from '@lucide/astro';
+import { siWhatsapp } from 'simple-icons';
 import type { Locale } from '../config/site';
 import { getFormEndpoint, site } from '../config/site';
 import { t } from '../i18n';
@@ -16,7 +17,12 @@ const f = dict.contact.form;
 const endpoint = endpointOverride !== undefined ? endpointOverride : getFormEndpoint();
 const email = site.contact.email;
 const phone = site.contact.phone;
+/** wa.me opens the WhatsApp app on phones and WhatsApp Web on desktop, with the message prefilled. */
+const whatsappHref = phone
+  ? `https://wa.me/${phone.replace(/\D/g, '')}?text=${encodeURIComponent(dict.contact.whatsappMessage)}`
+  : null;
 const messages = {
+  errorSummary: f.errorSummary,
   required: f.required,
   invalidEmail: f.invalidEmail,
   tooShort: f.tooShort,
@@ -34,6 +40,48 @@ const messages = {
       <p class="kicker" data-reveal>{dict.contact.kicker}</p>
       <h2 class="section-title" id="contact-title" data-reveal>{dict.contact.title}</h2>
       <p class="lede" data-reveal>{dict.contact.intro}</p>
+
+      <h3 class="process__title" data-reveal>{dict.contact.processTitle}</h3>
+      <ol class="process" role="list">
+        {
+          dict.contact.process.map((step, i) => (
+            <li class="process__step" data-reveal style={`--reveal-delay:${i * 80}ms`}>
+              <span class="process__num" aria-hidden="true">
+                {locale === 'ar' ? (i + 1).toLocaleString('ar-EG') : i + 1}
+              </span>
+              <div>
+                <p class="process__step-title">{step.title}</p>
+                <p class="process__step-body">{step.body}</p>
+              </div>
+            </li>
+          ))
+        }
+      </ol>
+
+      {
+        (whatsappHref || email) && (
+          <div class="direct" data-reveal>
+            <p class="direct__label">{dict.contact.directLabel}</p>
+            <div class="direct__actions">
+              {whatsappHref && (
+                <a class="button direct__whatsapp" href={whatsappHref} target="_blank" rel="noopener" data-whatsapp>
+                  <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                    <path d={siWhatsapp.path} />
+                  </svg>
+                  {dict.contact.whatsappCta}
+                </a>
+              )}
+              {email && (
+                <a class="direct__email" href={`mailto:${email}`}>
+                  <Mail aria-hidden="true" />
+                  <span class="sr-only">{dict.contact.emailCta}: </span>
+                  <bdi dir="ltr">{email}</bdi>
+                </a>
+              )}
+            </div>
+          </div>
+        )
+      }
     </div>
 
     <form
@@ -58,7 +106,8 @@ const messages = {
         )
       }
 
-      <div class="form__summary" role="alert" tabindex="-1" hidden data-summary>{f.errorSummary}</div>
+      <!-- Filled in only when a submission has errors, so no error text exists on load. -->
+      <div class="form__summary" role="alert" tabindex="-1" hidden data-summary></div>
 
       <div class="form__row">
         <div class="field">
@@ -93,6 +142,15 @@ const messages = {
           <input id="cf-type" name="projectType" type="text" aria-describedby="cf-type-hint" />
           <p class="field__hint" id="cf-type-hint">{f.projectTypeHint}</p>
         </div>
+      </div>
+
+      <div class="field field--select">
+        <label for="cf-variety">{f.variety} <span class="field__optional">{f.optional}</span></label>
+        <select id="cf-variety" name="arabicVariety">
+          <option value="">{f.varietyUnsure}</option>
+          <option value="Modern Standard Arabic">{f.varietyMsa}</option>
+          <option value="Egyptian colloquial Arabic">{f.varietyEgyptian}</option>
+        </select>
       </div>
 
       <div class="field">
@@ -142,6 +200,98 @@ const messages = {
     grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
     gap: var(--space-xl);
     align-items: start;
+  }
+
+  /* ---- How it works ---- */
+  .process__title {
+    margin-block: var(--space-l) var(--space-s);
+    color: var(--gold);
+    font-family: var(--font-body);
+    font-size: var(--step--1);
+    font-weight: 500;
+    letter-spacing: var(--tracking-caps);
+    text-transform: uppercase;
+  }
+
+  .process {
+    display: grid;
+    gap: var(--space-s);
+    padding: 0;
+    list-style: none;
+  }
+
+  .process__step {
+    display: grid;
+    grid-template-columns: 2.25rem minmax(0, 1fr);
+    gap: var(--space-s);
+    align-items: start;
+  }
+
+  .process__num {
+    display: grid;
+    place-items: center;
+    inline-size: 2.25rem;
+    block-size: 2.25rem;
+    border: 1px solid var(--line-strong);
+    border-radius: 50%;
+    color: var(--gold);
+    font-family: var(--font-display);
+    font-size: var(--step-0);
+    line-height: 1;
+  }
+
+  .process__step-title {
+    color: var(--ink);
+    font-weight: 500;
+  }
+
+  .process__step-body {
+    color: var(--ink-muted);
+    font-size: var(--step--1);
+  }
+
+  /* ---- Direct contact ---- */
+  .direct {
+    display: grid;
+    gap: var(--space-s);
+    margin-block-start: var(--space-l);
+    padding-block-start: var(--space-m);
+    border-block-start: 1px solid var(--line);
+  }
+
+  .direct__label {
+    color: var(--ink-muted);
+    font-size: var(--step--1);
+  }
+
+  .direct__actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-s) var(--space-m);
+  }
+
+  .direct__whatsapp svg {
+    fill: currentColor;
+  }
+
+  .direct__email {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-block-size: 2.75rem;
+    color: var(--gold-bright);
+    font-family: var(--font-body-latin);
+    text-decoration: none;
+  }
+
+  .direct__email:hover bdi {
+    text-decoration: underline;
+    text-underline-offset: 0.25em;
+  }
+
+  .direct__email :global(svg) {
+    inline-size: 1.1rem;
   }
 
   /* ---- Form ---- */
@@ -200,6 +350,7 @@ const messages = {
   }
 
   .field input,
+  .field select,
   .field textarea {
     inline-size: 100%;
     padding: 0.85rem 0.1rem;
@@ -217,6 +368,31 @@ const messages = {
     text-align: right;
   }
 
+  .field select {
+    appearance: none;
+    padding-inline-end: 1.75rem;
+    background-image: linear-gradient(45deg, transparent 50%, var(--gold) 50%),
+      linear-gradient(135deg, var(--gold) 50%, transparent 50%);
+    background-position:
+      calc(100% - 0.85rem) 55%,
+      calc(100% - 0.5rem) 55%;
+    background-size: 0.35rem 0.35rem;
+    background-repeat: no-repeat;
+    cursor: pointer;
+  }
+
+  :global([dir='rtl']) .field select {
+    padding-inline: 1.75rem 0.1rem;
+    background-position:
+      0.5rem 55%,
+      0.85rem 55%;
+  }
+
+  .field select option {
+    background: var(--night-2);
+    color: var(--ink);
+  }
+
   .field textarea {
     resize: vertical;
     min-block-size: 9rem;
@@ -224,11 +400,13 @@ const messages = {
   }
 
   .field input:hover,
+  .field select:hover,
   .field textarea:hover {
     border-block-end-color: var(--gold);
   }
 
   .field input:focus-visible,
+  .field select:focus-visible,
   .field textarea:focus-visible {
     box-shadow: none;
     border-block-end: 2px solid var(--gold-bright);

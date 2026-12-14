@@ -8,6 +8,8 @@
 export const site = {
   url: 'https://aborastudio.com',
   brand: 'ABORA Studio',
+  /** What ABORA stands for, as defined by Ahmed. Pronounced "Ah-bor-ah". */
+  brandExpansion: 'Ahmed Bakr Original Recording & Arts',
   repository: 'https://github.com/Mohdbakr/abora-studio',
   defaultLocale: 'ar',
   locales: ['ar', 'en'] as const,

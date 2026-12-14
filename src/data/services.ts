@@ -1,7 +1,9 @@
 /**
- * Ahmed's areas of work. Each one is demonstrated by his own recordings or
- * stated on his own profile (captured 2026-12-14). Only 'published' entries render;
- * the Services section and its nav link disappear when none are published.
+ * "Beyond the voice": what a client can rely on when working with Ahmed.
+ * Each point is stated on his own profile (captured 2026-12-14) or demonstrated
+ * by his recordings. Do not add a capability (remote sessions, delivery formats,
+ * revisions, mixing) until Ahmed confirms he offers it.
+ * Only 'published' entries render; the section and its nav link disappear when none are.
  */
 import type { Localized } from './portfolio';
 
@@ -10,61 +12,46 @@ export interface Service {
   status: 'published' | 'placeholder';
   title: Localized;
   description: Localized;
+  /** Secondary technical note, shown small. */
+  detail?: Localized;
 }
 
 export const services: readonly Service[] = [
   {
-    id: 'poetry',
+    id: 'performance',
     status: 'published',
-    title: { ar: 'الإلقاء الشعري', en: 'Poetry recitation' },
+    title: { ar: 'أداء صوتي عربي', en: 'Arabic voice performance' },
     description: {
-      ar: 'إلقاء يُبرز إيقاع الأبيات ويحمل معناها وإحساسها إلى المستمع.',
-      en: 'Recitation that brings out the rhythm of the verse and carries its meaning and feeling.',
+      ar: 'بالفصحى وبالعامية المصرية: تعليق وثائقي وترويجي، وعمل إذاعي، وسرد وحكايات، وإلقاء شعري، ودعاء. وكل ما تسمعه في هذه الصفحة بصوت أحمد نفسه.',
+      en: 'In Modern Standard Arabic and Egyptian colloquial: documentary and promo voice-over, radio, narration and storytelling, poetry and supplication. Every sample on this page is Ahmed’s own voice.',
     },
   },
   {
-    id: 'narration',
+    id: 'recording',
     status: 'published',
-    title: { ar: 'السرد والحكايات', en: 'Narration & storytelling' },
+    title: { ar: 'تسجيل بمعدّاته الخاصة', en: 'Recorded on his own setup' },
     description: {
-      ar: 'سرد روائي وحكايات للأطفال، بنبرة تتبع المشهد وتتصاعد معه.',
-      en: 'Novel narration and children’s stories, with a tone that follows the scene as it builds.',
+      ar: 'يسجّل أحمد بمعدّاته الخاصة. اذكر في رسالتك طريقة التسجيل وشكل الملفات التي يحتاجها مشروعك، ليتّفق معك عليها.',
+      en: 'Ahmed records on his own equipment. Tell him in your brief how you need the session run and the files delivered, and agree it with him directly.',
     },
-  },
-  {
-    id: 'documentary-promo',
-    status: 'published',
-    title: { ar: 'التعليق الوثائقي والترويجي', en: 'Documentary & promo voice-over' },
-    description: {
-      ar: 'تعليق وثائقي بالفصحى، وبرومو ترويجي بالعامية المصرية.',
-      en: 'Documentary voice-over in Modern Standard Arabic and promotional voice-over in Egyptian colloquial.',
-    },
-  },
-  {
-    id: 'radio',
-    status: 'published',
-    title: { ar: 'العمل الإذاعي', en: 'Radio work' },
-    description: {
-      ar: 'إعلانات إذاعية، ومقدّمات البرامج، والمواجيز الإخبارية.',
-      en: 'Radio ads, programme intros and news bulletins.',
-    },
-  },
-  {
-    id: 'supplication',
-    status: 'published',
-    title: { ar: 'الدعاء', en: 'Supplication (du’a)' },
-    description: {
-      ar: 'أداء هادئ وكامل للأدعية بالفصحى.',
-      en: 'Calm, complete supplications in Modern Standard Arabic.',
-    },
+    detail: { ar: 'ميكروفون وواجهة صوتية من Maono', en: 'Maono microphone and audio interface' },
   },
   {
     id: 'audio-engineering',
     status: 'published',
-    title: { ar: 'الهندسة الصوتية', en: 'Audio engineering' },
+    title: { ar: 'خبرة في الهندسة الصوتية', en: 'Audio engineering background' },
     description: {
-      ar: 'إلى جانب الأداء، يعمل أحمد في الهندسة الصوتية، ويسجّل بميكروفون وواجهة صوتية من Maono.',
-      en: 'Alongside performance, Ahmed works in audio engineering and records on a Maono microphone and audio interface.',
+      ar: 'إلى جانب الأداء، يعمل أحمد في الهندسة الصوتية. إن احتاج مشروعك إلى تجهيز التسجيل الصوتي بعد الأداء، فاذكر ذلك في رسالتك.',
+      en: 'Alongside performance, Ahmed works in audio engineering. If your project needs the voice track prepared after the session, mention it in your brief.',
+    },
+  },
+  {
+    id: 'direct',
+    status: 'published',
+    title: { ar: 'تعامل مباشر مع أحمد', en: 'You work with Ahmed directly' },
+    description: {
+      ar: 'رسالتك تصل إلى أحمد نفسه، وهو من يتّفق معك على التفاصيل ويؤدّي العمل بصوته.',
+      en: 'Your message reaches Ahmed himself. He agrees the details with you and performs the work in his own voice.',
     },
   },
 ];

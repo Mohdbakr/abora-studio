@@ -10,7 +10,7 @@ import {
   type Sample,
 } from '../../src/data/portfolio';
 import { publishedServices, services } from '../../src/data/services';
-import { achievements } from '../../src/data/achievements';
+import { awards, credentials } from '../../src/data/achievements';
 
 const asset: AudioAsset = { sources: [{ src: '/audio/a.mp3', type: 'audio/mpeg' }], duration: 10, peaks: [] };
 
@@ -61,6 +61,7 @@ describe('services & achievements', () => {
 
   it('every entry is bilingual', () => {
     for (const s of services) expect(s.title.ar && s.title.en && s.description.ar && s.description.en).toBeTruthy();
-    for (const a of achievements) expect(a.text.ar && a.text.en).toBeTruthy();
+    for (const a of awards) expect(a.result.ar && a.result.en && a.event.ar && a.event.en).toBeTruthy();
+    for (const c of credentials) expect(c.text.ar && c.text.en).toBeTruthy();
   });
 });

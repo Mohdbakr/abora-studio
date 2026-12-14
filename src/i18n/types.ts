@@ -54,6 +54,7 @@ export interface Dictionary {
     quote: string;
     quoteSource: string;
     achievementsTitle: string;
+    credentialsTitle: string;
   };
 
   listen: {
@@ -115,6 +116,11 @@ export interface Dictionary {
     whatsappLabel: string;
     phoneLabel: string;
     socialLabel: string;
+    processTitle: string;
+    process: { title: string; body: string }[];
+    whatsappCta: string;
+    whatsappMessage: string;
+    emailCta: string;
     form: {
       name: string;
       email: string;
@@ -122,6 +128,10 @@ export interface Dictionary {
       optional: string;
       projectType: string;
       projectTypeHint: string;
+      variety: string;
+      varietyUnsure: string;
+      varietyMsa: string;
+      varietyEgyptian: string;
       message: string;
       submit: string;
       sending: string;
@@ -141,6 +151,10 @@ export interface Dictionary {
 
   footer: {
     tagline: string;
+    /** How to say ABORA, shown once, quietly, beside the brand signature. */
+    pronunciation: string;
+    /** Screen-reader label for the signature that spells out the name. */
+    brandLabel: string;
     rights: string;
     backToTop: string;
   };

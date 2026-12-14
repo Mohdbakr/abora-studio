@@ -20,6 +20,19 @@ const dict = t(locale);
 const year = new Date().getFullYear();
 const phone = site.contact.phone;
 const logoAlt = locale === 'ar' ? 'شعار أحمد بكر للتعليق الصوتي' : 'Ahmed Bakr Voice Over logo';
+/**
+ * The ABORA signature: Ahmed Bakr Original Recording & Arts, with the five
+ * letters of the name picked out. Arabic adds a natural gloss rather than a
+ * word-for-word translation.
+ */
+const expansion = [
+  ['A', 'hmed'],
+  ['B', 'akr'],
+  ['O', 'riginal'],
+  ['R', 'ecording &'],
+  ['A', 'rts'],
+] as const;
+const arabicGloss = 'أحمد بكر · تسجيلات أصيلة وفنون';
 ---
 
 <footer class="site-footer">
@@ -31,6 +44,22 @@ const logoAlt = locale === 'ar' ? 'شعار أحمد بكر للتعليق ال�
     <p class="site-footer__name">
       {dict.hero.name} <span aria-hidden="true">·</span> <span class="site-footer__role">{dict.hero.role}</span>
     </p>
+
+    <div class="signature" role="group" aria-label={dict.footer.brandLabel}>
+      <p class="signature__mark">
+        <bdi class="signature__word" lang="en">ABORA</bdi>
+        <span class="signature__say">{dict.footer.pronunciation}</span>
+      </p>
+      <p class="signature__expansion" lang="en" dir="ltr">
+        {expansion.map(([initial, rest], i) => (
+          <>
+            {i > 0 && ' '}
+            <span class="signature__word-part"><b>{initial}</b>{rest}</span>
+          </>
+        ))}
+      </p>
+      {locale === 'ar' && <p class="signature__gloss">{arabicGloss}</p>}
+    </div>
 
     {
       (site.contact.email || phone) && (
@@ -109,6 +138,59 @@ const logoAlt = locale === 'ar' ? 'شعار أحمد بكر للتعليق ال�
 
   .site-footer__role {
     color: var(--gold);
+  }
+
+  /* ---- ABORA signature: quiet, typographic, below the name ---- */
+  .signature {
+    display: grid;
+    justify-items: center;
+    gap: 0.35rem;
+    margin-block-start: calc(var(--space-s) * -0.5);
+  }
+
+  .signature__mark {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: center;
+    gap: 0.75rem;
+  }
+
+  .signature__word {
+    color: var(--gold);
+    font-family: var(--font-body-latin);
+    font-size: var(--step--1);
+    font-weight: 600;
+    letter-spacing: 0.42em;
+    /* Letter-spacing adds trailing space after the last letter; balance it. */
+    margin-inline-end: -0.42em;
+  }
+
+  .signature__say {
+    color: var(--ink-muted);
+    font-size: var(--step--1);
+    font-style: italic;
+  }
+
+  :global([lang='ar']) .signature__say {
+    font-style: normal;
+  }
+
+  .signature__expansion {
+    color: var(--ink-muted);
+    font-family: var(--font-display-latin);
+    font-size: var(--step-1);
+    letter-spacing: 0.03em;
+  }
+
+  .signature__expansion b {
+    color: var(--gold-bright);
+    font-weight: 600;
+  }
+
+  .signature__gloss {
+    color: var(--ink-muted);
+    font-size: var(--step--1);
   }
 
   .site-footer__contacts {

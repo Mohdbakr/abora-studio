@@ -11,9 +11,9 @@ export const en: Dictionary = {
   otherLanguageLabel: 'اقرأ هذه الصفحة بالعربية',
 
   meta: {
-    title: 'Ahmed Bakr | Arabic Voice Artist & Audio Creative',
+    title: 'Ahmed Bakr | Arabic Voice Artist | ABORA Studio',
     description:
-      'ABORA Studio is the studio of Ahmed Bakr, an Arabic voice artist. Listen to his voice and get in touch about Arabic voice-over for your next production.',
+      'Arabic voice-over by Ahmed Bakr in Modern Standard Arabic and Egyptian colloquial: documentary, promo, radio, narration and poetry. Listen to samples and send your brief.',
     ogImageAlt: 'The Ahmed Bakr Voice Over logo beside a portrait of Ahmed',
   },
 
@@ -29,7 +29,7 @@ export const en: Dictionary = {
   nav: {
     about: 'About',
     listen: 'Listen',
-    services: 'Services',
+    services: 'Beyond the voice',
     clients: 'Worldwide',
     contact: 'Contact',
   },
@@ -40,8 +40,8 @@ export const en: Dictionary = {
     role: 'Arabic Voice Artist',
     headline: 'Every story deserves a voice worth hearing.',
     intro:
-      'Arabic voice-over, narration and poetry recitation in Modern Standard Arabic and Egyptian colloquial, for producers and brands who want to sound true to Arabic-speaking audiences.',
-    ctaListen: 'Listen to my work',
+      'Arabic voice-over in Modern Standard Arabic and Egyptian colloquial, for documentaries, promos, radio, narration and poetry. For productions that need to sound native to Arabic-speaking audiences.',
+    ctaListen: 'Listen to samples',
     ctaContact: 'Start a project',
     portraitAlt: 'Ahmed Bakr in a black suit, photographed against a light backdrop',
     featuredLabel: 'Hear Ahmed’s voice',
@@ -51,14 +51,15 @@ export const en: Dictionary = {
     kicker: 'About Ahmed',
     title: 'A voice is more than words',
     paragraphs: [
-      'Ahmed Bakr is an Arabic voice artist and poetry reciter, performing in Modern Standard Arabic and Egyptian colloquial Arabic. Correct delivery is only the start for him: what matters is that the meaning and the feeling reach the listener.',
-      'His work spans poetry recitation, narration and storytelling, documentary and promotional voice-over, radio, and supplication (du’a).',
-      'He records on a Maono microphone and audio interface and also works in audio engineering. ABORA Studio is his personal brand, the place where his Arabic voice meets your story.',
-      'Ahmed performs in Arabic only. This English edition is here so that teams anywhere in the world can find, hear and work with him directly.',
+      'Ahmed Bakr is an Arabic voice artist and poetry reciter, working in Modern Standard Arabic and Egyptian colloquial. Getting the words right is only his starting point: what he cares about is that the meaning and the feeling reach the listener.',
+      'His recordings span documentary and promotional voice-over, radio ads, programmes and news, novel and children’s narration, poetry recitation and Islamic supplication.',
+      'ABORA Studio is his own label: the place where his Arabic voice meets your story.',
+      'Ahmed performs in Arabic only. This English edition is here so that producers anywhere in the world can find him, hear him and work with him directly.',
     ],
     quote: 'Every voice tells a story.',
     quoteSource: 'ABORA Studio',
-    achievementsTitle: 'Achievements & experience',
+    achievementsTitle: 'Awards',
+    credentialsTitle: 'Training & teaching',
   },
 
   listen: {
@@ -98,9 +99,9 @@ export const en: Dictionary = {
   },
 
   services: {
-    kicker: 'Services',
-    title: 'What Ahmed does',
-    intro: 'His areas of work, as you can hear them in his recordings.',
+    kicker: 'Beyond the voice',
+    title: 'What you can count on',
+    intro: 'The questions every producer asks before booking a voice, answered plainly.',
   },
 
   clients: {
@@ -123,12 +124,31 @@ export const en: Dictionary = {
   contact: {
     kicker: 'Contact',
     title: 'Let’s give your story its voice.',
-    intro: 'Tell us about your project: what it is, who it’s for, and how it should feel.',
+    intro: 'Tell Ahmed about your project: what it is, who it’s for, and how it should sound.',
     emailLabel: 'Email',
     directLabel: 'Or reach Ahmed directly',
     whatsappLabel: 'WhatsApp',
     phoneLabel: 'Phone',
     socialLabel: 'Follow Ahmed',
+    processTitle: 'How it works',
+    process: [
+      {
+        title: 'Share your brief',
+        body: 'Send the script, or a short description: what it’s for, roughly how long it runs, and where it will be heard.',
+      },
+      {
+        title: 'Specify the voice',
+        body: 'Say whether you need Modern Standard Arabic or Egyptian colloquial, and the tone and delivery you have in mind.',
+      },
+      {
+        title: 'Agree the details',
+        body: 'Ahmed gets back to you personally to discuss availability and the next steps.',
+      },
+    ],
+    whatsappCta: 'Message Ahmed on WhatsApp',
+    whatsappMessage:
+      'Hello Ahmed, I found you on aborastudio.com and would like to discuss an Arabic voice-over project.',
+    emailCta: 'Email Ahmed',
     form: {
       name: 'Name',
       email: 'Email',
@@ -136,11 +156,15 @@ export const en: Dictionary = {
       optional: '(optional)',
       projectType: 'Project type',
       projectTypeHint: 'For example: TV commercial, documentary, e-learning',
-      message: 'Message',
+      variety: 'Arabic needed',
+      varietyUnsure: 'Not sure yet',
+      varietyMsa: 'Modern Standard Arabic',
+      varietyEgyptian: 'Egyptian colloquial Arabic',
+      message: 'Your brief',
       submit: 'Send message',
       sending: 'Sending…',
-      success: 'Thank you, your message has been sent. We’ll be in touch soon.',
-      failure: 'Your message wasn’t sent. Please try again in a moment.',
+      success: 'Thank you, your message has been sent. Ahmed will reply to the email address you gave.',
+      failure: 'Your message wasn’t sent. Please try again in a moment, or reach Ahmed on WhatsApp or by email.',
       networkFailure: 'We couldn’t connect. Check your internet connection and try again.',
       notConfiguredTitle: 'The contact form isn’t connected yet',
       notConfiguredBody:
@@ -148,7 +172,7 @@ export const en: Dictionary = {
       notConfiguredFallback: 'Until then, please contact Ahmed by email or WhatsApp.',
       required: 'This field is required.',
       invalidEmail: 'Enter a valid email address, like name@example.com',
-      tooShort: 'Please tell us a little more about your project.',
+      tooShort: 'Please add a little more about your project.',
       errorSummary: 'Please correct the highlighted fields.',
       honeypot: 'Leave this field empty',
     },
@@ -156,6 +180,8 @@ export const en: Dictionary = {
 
   footer: {
     tagline: 'Every voice tells a story.',
+    pronunciation: 'Pronounced Ah-bor-ah',
+    brandLabel: 'What the name ABORA stands for',
     rights: 'All rights reserved.',
     backToTop: 'Back to top',
   },

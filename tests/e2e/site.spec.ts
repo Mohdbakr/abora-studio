@@ -159,6 +159,26 @@ test.describe('honest content states', () => {
     await expect(page.locator('#cf-email')).toHaveAttribute('dir', 'ltr');
   });
 
+  test('contact explains the process and offers a prefilled WhatsApp message in each language', async ({ page }) => {
+    for (const [path, words] of [
+      ['/en/', 'Arabic voice-over project'],
+      ['/ar/', 'مشروع تعليق صوتي'],
+    ] as const) {
+      await page.goto(path);
+      await expect(page.locator('#contact .process__step')).toHaveCount(3);
+      const wa = page.locator('#contact [data-whatsapp]');
+      await expect(wa).toBeVisible();
+      const href = (await wa.getAttribute('href')) ?? '';
+      expect(href.startsWith('https://wa.me/971551522026?text=')).toBe(true);
+      expect(decodeURIComponent(href.split('text=')[1] ?? '')).toContain(words);
+      // No validation text and no visible honeypot on first load.
+      await expect(page.locator('[data-summary]')).toBeHidden();
+      await expect(page.locator('[data-summary]')).toBeEmpty();
+      await expect(page.locator('#contact .field__error:visible')).toHaveCount(0);
+      await expect(page.locator('input[name="_gotcha"]')).not.toBeInViewport();
+    }
+  });
+
   test('contact form never reports success without a provider response', async ({ page }) => {
     await page.route('https://formspree.io/**', (route) => route.abort());
     await page.goto('/en/');
@@ -171,7 +191,7 @@ test.describe('honest content states', () => {
 
   test('verified services, achievements and direct contact details are shown', async ({ page }) => {
     await page.goto('/en/');
-    await expect(page.locator('#services h3')).toHaveCount(6);
+    await expect(page.locator('#services h3')).toHaveCount(4);
     await expect(page.locator('.achievement')).toHaveCount(6);
     const footer = page.locator('.site-footer');
     await expect(footer.locator('a[href="mailto:bakrora@gmail.com"]').first()).toBeVisible();

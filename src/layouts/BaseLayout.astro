@@ -61,7 +61,12 @@ const jsonLd = {
       ...(site.contact.phone ? { telephone: site.contact.phone } : {}),
       image: absoluteUrl(portraitJpg.src),
       url: `${site.url}/`,
-      brand: { '@type': 'Brand', name: site.brand, logo: absoluteUrl(logoJpg.src) },
+      brand: {
+        '@type': 'Brand',
+        name: site.brand,
+        alternateName: site.brandExpansion,
+        logo: absoluteUrl(logoJpg.src),
+      },
       ...(sameAs.length ? { sameAs } : {}),
     },
     {
