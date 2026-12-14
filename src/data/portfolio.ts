@@ -112,7 +112,7 @@ export const samples: readonly Sample[] = [
     // profile asset HEFUNDTI.mp3 (0:49). Featured first on Ahmed's own profile.
     id: 'documentary-stellar-death',
     status: 'published',
-    featured: 1,
+    featured: 2,
     category: 'documentary-promo',
     kind: { ar: 'تعليق صوتي وثائقي', en: 'Documentary voice-over' },
     title: { ar: 'الموت النجمي', en: 'The Death of a Star' },
@@ -197,12 +197,14 @@ export const samples: readonly Sample[] = [
     delivery: MSA,
   },
   {
-    // Supplied in the project thread on 2026-12-14 (84.9 s). Not one of the nine
-    // profile samples; generic title until Ahmed names it.
-    id: 'voice-sample-01',
+    // Supplied in the project thread on 2026-12-14 (84.9 s); title and category
+    // confirmed by Bakr the same day, with the request to feature it in the hero.
+    id: 'documentary-hyenas',
     status: 'published',
-    featured: 2,
-    title: { ar: 'نموذج من صوت أحمد', en: 'A sample of Ahmed’s voice' },
+    featured: 1,
+    category: 'documentary-promo',
+    kind: { ar: 'تعليق صوتي وثائقي', en: 'Documentary voice-over' },
+    title: { ar: 'الضباع', en: 'Hyenas' },
     language: 'ar',
   },
 ];

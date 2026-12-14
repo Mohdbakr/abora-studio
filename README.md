@@ -234,7 +234,6 @@ The bio, achievements (`src/data/achievements.ts`), services, sample titles, des
 
 All nine files were added on 2026-12-14 (already 128 kbps MP3, so they were copied without re-encoding, with metadata stripped).
 
-Still needed:
+A tenth recording, **Hyenas / الضباع** (documentary), was supplied separately and is the hero sample.
 
-- [ ] A title and category for `voice-sample-01` (the recording shared separately)
-- [ ] **Formspree endpoint** (`PUBLIC_FORM_ENDPOINT` or `site.contact.formEndpoint`). Until then, the form points visitors to email and WhatsApp.
+The contact form is connected to Formspree (`site.contact.formEndpoint`). In the Formspree dashboard, add `aborastudio.com` to the form's allowed domains.

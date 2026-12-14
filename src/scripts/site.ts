@@ -25,7 +25,10 @@ if (toggle && nav) {
   };
   toggle.addEventListener('click', () => setOpen(toggle.getAttribute('aria-expanded') !== 'true'));
   nav.addEventListener('click', (e) => {
-    if ((e.target as HTMLElement).closest('a')) setOpen(false);
+    const link = (e.target as HTMLElement).closest('a');
+    // Section links close the menu; the language link leaves the page anyway, and
+    // closing first would let the page scroll and change the remembered section.
+    if (link && !link.hasAttribute('data-lang-switch')) setOpen(false);
   });
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape' && toggle.getAttribute('aria-expanded') === 'true') {
@@ -54,32 +57,42 @@ const applyCurrent = () => {
   });
 };
 
-if ('IntersectionObserver' in window && sections.length) {
-  const visible = new Map<string, number>();
-  const io = new IntersectionObserver(
-    (entries) => {
-      entries.forEach((e) => visible.set((e.target as HTMLElement).dataset['section'] ?? '', e.intersectionRatio));
-      let best = current;
-      let bestRatio = 0;
-      visible.forEach((ratio, id) => {
-        if (ratio > bestRatio) {
-          best = id;
-          bestRatio = ratio;
-        }
-      });
-      if (bestRatio > 0 && best !== current) {
-        current = best;
-        applyCurrent();
-      }
-    },
-    { rootMargin: '-35% 0px -55% 0px', threshold: [0, 0.01, 0.25, 0.5, 1] },
-  );
-  sections.forEach((s) => io.observe(s));
-}
+// The current section is the last one whose top has passed 40% of the viewport;
+// at the very bottom of the page it is always the last section (Contact).
+const computeCurrent = () => {
+  // While the mobile menu is open the page behind it is frozen: keep the section
+  // the visitor was reading, so the language switch inside the menu returns them there.
+  if (!sections.length || document.querySelector('[data-nav].is-open')) return;
+  const line = window.innerHeight * 0.4;
+  const atBottom = window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 4;
+  let next = sections[0]?.dataset['section'] ?? 'top';
+  if (atBottom) next = sections[sections.length - 1]?.dataset['section'] ?? next;
+  else for (const s of sections) if (s.getBoundingClientRect().top <= line) next = s.dataset['section'] ?? next;
+  if (next !== current) {
+    current = next;
+    applyCurrent();
+  }
+};
+let ticking = false;
+window.addEventListener(
+  'scroll',
+  () => {
+    if (ticking) return;
+    ticking = true;
+    requestAnimationFrame(() => {
+      ticking = false;
+      computeCurrent();
+    });
+  },
+  { passive: true },
+);
+window.addEventListener('resize', computeCurrent, { passive: true });
+computeCurrent();
 applyCurrent();
 
 switchers.forEach((a) =>
   a.addEventListener('click', () => {
+    applyCurrent(); // make sure the link carries the section being read right now
     try {
       localStorage.setItem(LANG_STORAGE_KEY, a.dataset['langSwitch'] ?? '');
     } catch {

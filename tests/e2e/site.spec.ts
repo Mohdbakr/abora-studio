@@ -3,7 +3,8 @@ import { expect, test, type Page } from '@playwright/test';
 async function openMenuIfCollapsed(page: Page) {
   const toggle = page.locator('[data-menu-toggle]');
   if (await toggle.isVisible()) {
-    await toggle.click();
+    // No auto-scroll: the toggle is in the sticky header and always on screen.
+    await toggle.evaluate((b: HTMLButtonElement) => b.click());
     await expect(toggle).toHaveAttribute('aria-expanded', 'true');
   }
 }
@@ -58,10 +59,17 @@ test.describe('routing', () => {
 test.describe('language switching', () => {
   test('keeps the current section', async ({ page }) => {
     await page.goto('/ar/');
-    await page.locator('#contact').scrollIntoViewIfNeeded();
-    await page.waitForTimeout(400);
+    await page.waitForLoadState('networkidle');
+    await page.evaluate(async () => {
+      await document.fonts.ready;
+      document.getElementById('contact')?.scrollIntoView({ block: 'start', behavior: 'instant' });
+    });
+    // Wait until the page has registered the section the visitor is reading.
+    await expect(page.locator('header [data-lang-switch="en"]')).toHaveAttribute('href', /#contact$/);
     await openMenuIfCollapsed(page);
-    await page.locator('header [data-lang-switch="en"]').click();
+    // Activate the link the way a visitor does, without Playwright's automatic
+    // scroll-into-view (which would move the page before the click).
+    await page.locator('header [data-lang-switch="en"]').evaluate((a: HTMLAnchorElement) => a.click());
     await expect(page).toHaveURL(/\/en\/#contact$/);
     await expect(page.locator('html')).toHaveAttribute('dir', 'ltr');
   });
@@ -114,7 +122,7 @@ test.describe('honest content states', () => {
   test('hero sample plays the real recording, and the list copy takes over', async ({ page }) => {
     await page.goto('/ar/');
     const hero = page.locator('.hero [data-player]');
-    await expect(hero.locator('[data-duration]')).toHaveText('0:49');
+    await expect(hero.locator('[data-duration]')).toHaveText('1:24');
     await hero.locator('[data-toggle]').click();
     await expect(hero).toHaveAttribute('data-state', 'playing');
     const listed = page.locator('#listen [data-player]').first();
@@ -129,13 +137,24 @@ test.describe('honest content states', () => {
     expect(playing).toBe(false);
   });
 
-  test('unconfigured contact form says so and cannot submit', async ({ page }) => {
+  test('contact form is connected to the configured provider', async ({ page }) => {
     await page.goto('/en/');
-    await expect(page.locator('#form-not-configured')).toContainText('isn’t connected yet');
-    await expect(page.locator('[data-submit]')).toBeDisabled();
+    const form = page.locator('[data-contact-form]');
+    await expect(form).toHaveAttribute('action', /^https:\/\/formspree\.io\/f\//);
+    await expect(page.locator('#form-not-configured')).toHaveCount(0);
+    await expect(page.locator('[data-submit]')).toBeEnabled();
     await page.goto('/ar/');
-    await expect(page.locator('#form-not-configured')).toContainText('غير متصل');
     await expect(page.locator('#cf-email')).toHaveAttribute('dir', 'ltr');
+  });
+
+  test('contact form never reports success without a provider response', async ({ page }) => {
+    await page.route('https://formspree.io/**', (route) => route.abort());
+    await page.goto('/en/');
+    await page.fill('#cf-name', 'Test Producer');
+    await page.fill('#cf-email', 'producer@example.com');
+    await page.fill('#cf-message', 'We need a 30 second Arabic voice-over.');
+    await page.locator('[data-submit]').click();
+    await expect(page.locator('#contact [data-status]')).toHaveText(/couldn’t connect/);
   });
 
   test('verified services, achievements and direct contact details are shown', async ({ page }) => {
