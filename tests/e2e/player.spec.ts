@@ -73,8 +73,20 @@ test.describe('audio player (fixture page)', () => {
     await page.getByRole('button', { name: 'Radio work' }).click();
     await expect(page.locator(state('fixture-tone-b'))).toBeVisible();
     await expect(page.locator(state('fixture-tone-a'))).toBeHidden();
-    await page.getByRole('button', { name: 'All' }).click();
+    await page.getByRole('button', { name: 'All', exact: true }).click();
     await expect(page.locator(state('fixture-tone-a'))).toBeVisible();
+  });
+
+  test('type and Arabic-variety filters combine, and say so when nothing matches', async ({ page }) => {
+    await page.getByRole('button', { name: 'Egyptian colloquial Arabic' }).click();
+    await expect(page.locator(state('fixture-tone-b'))).toBeVisible();
+    await expect(page.locator(state('fixture-tone-a'))).toBeHidden();
+    await page.getByRole('button', { name: 'Narration & storytelling' }).click();
+    await expect(page.locator(state('fixture-tone-b'))).toBeHidden();
+    await expect(page.locator('[data-filter-empty]')).toContainText('No sample matches');
+    await page.getByRole('button', { name: 'All Arabic' }).click();
+    await expect(page.locator(state('fixture-tone-a'))).toBeVisible();
+    await expect(page.locator('[data-filter-empty]')).toBeEmpty();
   });
 
   test('Arabic player keeps media icons unmirrored and RTL timeline', async ({ page }) => {

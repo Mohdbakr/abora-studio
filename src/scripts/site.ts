@@ -113,22 +113,36 @@ if (!reduceMotion && 'IntersectionObserver' in window) {
   revealables.forEach((el) => el.classList.add('is-visible'));
 }
 
-/* ---------- Portfolio filters ---------- */
+/* ---------- Portfolio filters: type of work × variety of Arabic ---------- */
 const filters = document.querySelector<HTMLElement>('[data-filters]');
 if (filters) {
   filters.hidden = false;
-  const buttons = [...filters.querySelectorAll<HTMLButtonElement>('[data-filter]')];
   const tracks = [...document.querySelectorAll<HTMLElement>('.track[data-category]')];
-  buttons.forEach((b) =>
-    b.addEventListener('click', () => {
-      const value = b.dataset['filter'];
-      buttons.forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
-      tracks.forEach((t) => {
-        t.hidden = value !== 'all' && t.dataset['category'] !== value;
-        if (!t.hidden) t.classList.add('is-visible');
-      });
-    }),
-  );
+  const empty = filters.querySelector<HTMLElement>('[data-filter-empty]');
+  const chosen: Record<string, string> = { category: 'all', variety: 'all' };
+  const apply = () => {
+    let shown = 0;
+    tracks.forEach((t) => {
+      const match = Object.entries(chosen).every(([key, value]) => value === 'all' || t.dataset[key] === value);
+      t.hidden = !match;
+      if (match) {
+        shown++;
+        t.classList.add('is-visible');
+      }
+    });
+    if (empty) empty.textContent = shown > 0 ? '' : (empty.dataset['message'] ?? '');
+  };
+  filters.querySelectorAll<HTMLElement>('[data-filter-group]').forEach((group) => {
+    const key = group.dataset['filterGroup'] ?? '';
+    const buttons = [...group.querySelectorAll<HTMLButtonElement>('[data-filter]')];
+    buttons.forEach((b) =>
+      b.addEventListener('click', () => {
+        chosen[key] = b.dataset['filter'] ?? 'all';
+        buttons.forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+        apply();
+      }),
+    );
+  });
 }
 
 /* ---------- Audio + contact ---------- */

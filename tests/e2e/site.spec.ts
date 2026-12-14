@@ -123,6 +123,12 @@ test.describe('honest content states', () => {
     await expect(page.locator('#listen .track').first()).toBeVisible();
     await expect(page.locator('#listen audio:not([data-audio])')).toHaveCount(0);
     await expect(page.locator('#listen')).not.toContainText('Sample title');
+    // Authors of the text are shown as the source, never as a client.
+    await expect(page.locator('#listen')).not.toContainText('Client');
+    const novel = page.locator('#listen .track', { hasText: 'Dar Al-Fasiqeen' });
+    await expect(novel.locator('.track__facts')).toContainText('Text');
+    await expect(novel.locator('.track__facts')).toContainText('Mohamed Sadek');
+    await expect(novel.locator('.track__facts')).not.toContainText('Production');
   });
 
   test('hero sample plays the real recording, and the list copy takes over', async ({ page }) => {

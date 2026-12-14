@@ -62,6 +62,13 @@ export interface Dictionary {
     intro: string;
     allCategories: string;
     filterLabel: string;
+    varietyFilterLabel: string;
+    allVarieties: string;
+    noMatch: string;
+    styleLabel: string;
+    sourceLabel: string;
+    productionLabel: string;
+    typeLabel: string;
     emptyTitle: string;
     emptyBody: string;
     emptyCta: string;

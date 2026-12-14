@@ -30,11 +30,30 @@ export const categories: readonly Category[] = [
   { id: 'narration', label: { ar: 'السرد والحكايات', en: 'Narration & storytelling' } },
   { id: 'documentary-promo', label: { ar: 'التعليق الوثائقي والترويجي', en: 'Documentary & promo voice-over' } },
   { id: 'radio', label: { ar: 'العمل الإذاعي', en: 'Radio work' } },
-  { id: 'supplication', label: { ar: 'الدعاء', en: 'Supplication (du’a)' } },
+  { id: 'supplication', label: { ar: 'الدعاء', en: 'Islamic supplication (du’a)' } },
 ];
 
-const MSA: Localized = { ar: 'الفصحى', en: 'Modern Standard Arabic' };
-const EGY: Localized = { ar: 'العامية المصرية', en: 'Egyptian colloquial Arabic' };
+/** Variety of Arabic, only where stated on Ahmed's profile or confirmed by him. */
+export type VarietyId = 'msa' | 'egyptian';
+export const varieties: readonly { id: VarietyId; label: Localized }[] = [
+  { id: 'msa', label: { ar: 'الفصحى', en: 'Modern Standard Arabic' } },
+  { id: 'egyptian', label: { ar: 'العامية المصرية', en: 'Egyptian colloquial Arabic' } },
+];
+
+/**
+ * What kind of recording this is. Only set when the facts support it:
+ *   demo          a voice sample recorded to showcase Ahmed's voice
+ *   personal      an independent performance
+ *   commissioned  recorded for a client
+ *   published     broadcast or publicly published
+ */
+export type RecordingType = 'demo' | 'personal' | 'commissioned' | 'published';
+export const recordingTypeLabel: Record<RecordingType, Localized> = {
+  demo: { ar: 'نموذج صوتي', en: 'Voice demo' },
+  personal: { ar: 'أداء شخصي', en: 'Personal performance' },
+  commissioned: { ar: 'عمل بتكليف', en: 'Commissioned work' },
+  published: { ar: 'عمل منشور', en: 'Published work' },
+};
 
 export interface Sample {
   /** Stable slug; also the audio file base name in public/audio/. */
@@ -51,16 +70,22 @@ export interface Sample {
   description?: Localized;
   /** Language of the performance. Ahmed's verified performance language is Arabic. */
   language: 'ar';
-  /** Optional dialect / register, only as confirmed by Ahmed (e.g. Modern Standard Arabic). */
-  delivery?: Localized;
-  /** Client or project credit. Only with the client's approval. */
-  credit?: Localized;
+  /** Variety of Arabic, only as stated on Ahmed's profile or confirmed by him. */
+  variety?: VarietyId;
+  /** Voice style, only where Ahmed's own description states it. */
+  style?: Localized;
+  /** Text / source: the author, poem or script performed. Never a client. */
+  source?: Localized;
+  /** Client / production: the organisation the recording was made for or with. */
+  production?: Localized;
+  /** Kind of recording, only where verified (see RecordingType). */
+  recordingType?: RecordingType;
 }
 
 /**
  * Samples. A 'published' sample appears on the site as soon as its audio file
  * exists in the manifest (run `npm run audio`); until then it stays hidden.
- * Titles, descriptions and credits are verbatim from Ahmed's profile page.
+ * Titles, descriptions, sources and productions are from Ahmed's profile page.
  * The "profile asset" comment names the file on that page, to match downloads.
  */
 export const samples: readonly Sample[] = [
@@ -76,8 +101,9 @@ export const samples: readonly Sample[] = [
       en: 'Narration in Modern Standard Arabic, with a restrained tone that builds with the scene.',
     },
     language: 'ar',
-    delivery: MSA,
-    credit: { ar: 'النص: محمد صادق، بحسب التسجيل', en: 'Text: Mohamed Sadek, per the recording' },
+    variety: 'msa',
+    style: { ar: 'متحفّظ يتصاعد مع المشهد', en: 'Restrained, building with the scene' },
+    source: { ar: 'محمد صادق، بحسب التسجيل', en: 'Mohamed Sadek, as credited in the recording' },
   },
   {
     // profile asset 6A3FABHG.mp3 (0:51)
@@ -91,7 +117,8 @@ export const samples: readonly Sample[] = [
       en: 'An excerpt from the poem’s opening, delivered dramatically to bring out the rhythm of the verses.',
     },
     language: 'ar',
-    credit: { ar: 'الشعر: أحمد جنيدو', en: 'Poetry: Ahmed Juneidu' },
+    style: { ar: 'درامي', en: 'Dramatic' },
+    source: { ar: 'قصيدة للشاعر أحمد جنيدو', en: 'Poem by Ahmed Juneidu' },
   },
   {
     // profile asset 2BEFCMZR.mp3 (0:32)
@@ -105,8 +132,8 @@ export const samples: readonly Sample[] = [
       en: 'An Egyptian colloquial excerpt opening with the idea of talent and the mark it leaves.',
     },
     language: 'ar',
-    delivery: EGY,
-    credit: { ar: 'المشروع: مجموعة الصقر للإبداع', en: 'Project: Al-Sakr Creativity Group' },
+    variety: 'egyptian',
+    production: { ar: 'مجموعة الصقر للإبداع', en: 'Al-Sakr Creativity Group' },
   },
   {
     // profile asset HEFUNDTI.mp3 (0:49). Featured first on Ahmed's own profile.
@@ -121,7 +148,7 @@ export const samples: readonly Sample[] = [
       en: 'A Modern Standard Arabic documentary excerpt on the life cycle of stars: an ending, then a beginning.',
     },
     language: 'ar',
-    delivery: MSA,
+    variety: 'msa',
   },
   {
     // profile asset H6BYDWSH.mp3 (0:29)
@@ -135,8 +162,8 @@ export const samples: readonly Sample[] = [
       en: 'A complete Egyptian colloquial ad for the station’s return, with its original music.',
     },
     language: 'ar',
-    delivery: EGY,
-    credit: { ar: 'المشروع: راديو ميزة الصقر', en: 'Project: Meeza Al-Sakr Radio' },
+    variety: 'egyptian',
+    production: { ar: 'راديو ميزة الصقر', en: 'Meeza Al-Sakr Radio' },
   },
   {
     // profile asset QX7SEP4R.mp3 (0:27)
@@ -150,7 +177,7 @@ export const samples: readonly Sample[] = [
       en: 'The opening of the tale in Egyptian colloquial, over a gentle music bed.',
     },
     language: 'ar',
-    delivery: EGY,
+    variety: 'egyptian',
   },
   {
     // profile asset HQ5BW3XD.mp3 (1:54)
@@ -164,8 +191,8 @@ export const samples: readonly Sample[] = [
       en: 'The show’s intro and an excerpt from the episode “My son isn’t me… or a copy of me,” in Egyptian colloquial with gentle music.',
     },
     language: 'ar',
-    delivery: EGY,
-    credit: { ar: 'البرنامج: راديو الإذاعة', en: 'Program: Radio Al-Izaa’a' },
+    variety: 'egyptian',
+    production: { ar: 'راديو الإذاعة', en: 'Radio Al-Izaa’a' },
   },
   {
     // profile asset 6ETVELAN.mp3 (1:32)
@@ -179,22 +206,25 @@ export const samples: readonly Sample[] = [
       en: 'A full Modern Standard Arabic bulletin with no music: a greeting, four stories across politics, economy, culture and sports, and a sign-off in Ahmed’s name.',
     },
     language: 'ar',
-    delivery: MSA,
-    credit: { ar: 'الإذاعة: أون إير، بحسب التسجيل', en: 'Station: On Air, per the recording' },
+    variety: 'msa',
+    production: { ar: 'إذاعة أون إير، بحسب التسجيل', en: 'On Air station, as named in the recording' },
   },
   {
     // profile asset MZ5AAPWM.mp3 (1:40)
     id: 'dua-al-sahar',
     status: 'published',
     category: 'supplication',
-    kind: { ar: 'دعاء', en: 'Supplication' },
+    kind: { ar: 'دعاء', en: 'Islamic supplication (du’a)' },
     title: { ar: 'دعاء السَّحَر', en: 'Dua Al-Sahar' },
     description: {
       ar: 'دعاء كامل بالفصحى بأداء هادئ، من تسجيل منشور على صفحة زاد الصقر الإسلامية.',
       en: 'A complete supplication in Modern Standard Arabic, calmly delivered; from a recording published on the Zad Al-Sakr Islamic page.',
     },
     language: 'ar',
-    delivery: MSA,
+    variety: 'msa',
+    style: { ar: 'هادئ', en: 'Calm' },
+    // Published on the Zad Al-Sakr Islamic page, per Ahmed's profile.
+    recordingType: 'published',
   },
   {
     // Supplied in the project thread on 2026-12-14 (84.9 s); title and category
@@ -238,6 +268,12 @@ export function featuredSample(list: readonly Sample[] = samples): Sample | unde
   return publishedSamples(list)
     .filter((s) => s.featured)
     .sort((a, b) => (a.featured ?? 99) - (b.featured ?? 99))[0];
+}
+
+/** Arabic varieties that actually appear in playable work, in canonical order. */
+export function activeVarieties(list: readonly Sample[] = samples, assets: Record<string, AudioAsset> = audioManifest) {
+  const used = new Set(publishedSamples(list, assets).map((s) => s.variety).filter(Boolean));
+  return varieties.filter((v) => used.has(v.id));
 }
 
 /** Categories that actually contain playable work, in their canonical order. */

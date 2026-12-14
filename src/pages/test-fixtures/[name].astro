@@ -19,9 +19,9 @@ export function getStaticPaths() {
 const { locale } = Astro.props as { locale: 'ar' | 'en' };
 
 const fixtureSamples: Sample[] = [
-  { id: 'fixture-tone-a', status: 'published', category: 'narration', title: { ar: 'نغمة اختبار أ', en: 'Test tone A' }, language: 'ar' },
-  { id: 'fixture-tone-b', status: 'published', category: 'radio', title: { ar: 'نغمة اختبار ب', en: 'Test tone B' }, language: 'ar' },
-  { id: 'fixture-missing', status: 'published', category: 'narration', title: { ar: 'ملف مفقود', en: 'Missing file' }, language: 'ar' },
+  { id: 'fixture-tone-a', status: 'published', category: 'narration', title: { ar: 'نغمة اختبار أ', en: 'Test tone A' }, language: 'ar', variety: 'msa' },
+  { id: 'fixture-tone-b', status: 'published', category: 'radio', title: { ar: 'نغمة اختبار ب', en: 'Test tone B' }, language: 'ar', variety: 'egyptian' },
+  { id: 'fixture-missing', status: 'published', category: 'narration', title: { ar: 'ملف مفقود', en: 'Missing file' }, language: 'ar', variety: 'msa' },
   { id: 'fixture-hidden', status: 'placeholder', category: 'poetry', title: { ar: 'مسودة', en: 'Draft' }, language: 'ar' },
 ];
 // Peaks here are a synthetic test pattern for exercising the waveform renderer only.

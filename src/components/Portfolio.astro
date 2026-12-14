@@ -4,9 +4,12 @@ import type { Locale } from '../config/site';
 import { t } from '../i18n';
 import {
   activeCategories,
+  activeVarieties,
   audioFor,
   categories,
   publishedSamples,
+  recordingTypeLabel,
+  varieties,
   type AudioAsset,
   type Sample,
 } from '../data/portfolio';
@@ -24,6 +27,8 @@ const { locale, samples: override, assets } = Astro.props;
 const dict = t(locale);
 const list = publishedSamples(override, assets);
 const active = activeCategories(override, assets);
+const activeVar = activeVarieties(override, assets);
+const varietyLabel = (id: string | undefined) => varieties.find((v) => v.id === id)?.label[locale];
 const labelFor = (id: string | undefined) => !id ? null : categories.find((c) => c.id === id)?.label[locale] ?? id;
 const pad = (n: number) => (locale === 'ar' ? (n + 1).toLocaleString('ar-EG', { minimumIntegerDigits: 2 }) : String(n + 1).padStart(2, '0'));
 ---
@@ -41,16 +46,33 @@ const pad = (n: number) => (locale === 'ar' ? (n + 1).toLocaleString('ar-EG', { 
     {
       list.length > 0 ? (
         <>
-          {active.length > 1 && (
-            <div class="filters" role="group" aria-label={dict.listen.filterLabel} data-filters hidden>
-              <button type="button" class="filter" aria-pressed="true" data-filter="all">
-                {dict.listen.allCategories}
-              </button>
-              {active.map((c) => (
-                <button type="button" class="filter" aria-pressed="false" data-filter={c.id}>
-                  {c.label[locale]}
-                </button>
-              ))}
+          {(active.length > 1 || activeVar.length > 1) && (
+            <div class="filters" data-filters hidden>
+              {active.length > 1 && (
+                <div class="filters__group" role="group" aria-label={dict.listen.filterLabel} data-filter-group="category">
+                  <button type="button" class="filter" aria-pressed="true" data-filter="all">
+                    {dict.listen.allCategories}
+                  </button>
+                  {active.map((c) => (
+                    <button type="button" class="filter" aria-pressed="false" data-filter={c.id}>
+                      {c.label[locale]}
+                    </button>
+                  ))}
+                </div>
+              )}
+              {activeVar.length > 1 && (
+                <div class="filters__group filters__group--variety" role="group" aria-label={dict.listen.varietyFilterLabel} data-filter-group="variety">
+                  <button type="button" class="filter" aria-pressed="true" data-filter="all">
+                    {dict.listen.allVarieties}
+                  </button>
+                  {activeVar.map((v) => (
+                    <button type="button" class="filter" aria-pressed="false" data-filter={v.id}>
+                      {v.label[locale]}
+                    </button>
+                  ))}
+                </div>
+              )}
+              <p class="filters__none" role="status" data-filter-empty data-message={dict.listen.noMatch}></p>
             </div>
           )}
 
@@ -58,7 +80,7 @@ const pad = (n: number) => (locale === 'ar' ? (n + 1).toLocaleString('ar-EG', { 
             {list.map((sample, i) => {
               const audio = assets ? assets[sample.id] : audioFor(sample.id);
               return (
-                <li class="track" data-category={sample.category} data-reveal>
+                <li class="track" data-category={sample.category} data-variety={sample.variety} data-reveal>
                   <article aria-labelledby={`sample-${sample.id}-title`}>
                     <div class="track__info">
                       <span class="track__index" aria-hidden="true">
@@ -75,18 +97,30 @@ const pad = (n: number) => (locale === 'ar' ? (n + 1).toLocaleString('ar-EG', { 
                         <dl class="track__facts">
                           <div>
                             <dt>{dict.listen.languageLabel}</dt>
-                            <dd>{dict.listen.arabic}</dd>
+                            <dd>{sample.variety ? varietyLabel(sample.variety) : dict.listen.arabic}</dd>
                           </div>
-                          {sample.delivery && (
+                          {sample.style && (
                             <div>
-                              <dt class="sr-only">{locale === 'ar' ? 'أسلوب الأداء' : 'Delivery'}</dt>
-                              <dd>{sample.delivery[locale]}</dd>
+                              <dt>{dict.listen.styleLabel}</dt>
+                              <dd>{sample.style[locale]}</dd>
                             </div>
                           )}
-                          {sample.credit && (
+                          {sample.source && (
                             <div>
-                              <dt class="sr-only">{locale === 'ar' ? 'العميل أو المشروع' : 'Client or project'}</dt>
-                              <dd>{sample.credit[locale]}</dd>
+                              <dt>{dict.listen.sourceLabel}</dt>
+                              <dd>{sample.source[locale]}</dd>
+                            </div>
+                          )}
+                          {sample.production && (
+                            <div>
+                              <dt>{dict.listen.productionLabel}</dt>
+                              <dd>{sample.production[locale]}</dd>
+                            </div>
+                          )}
+                          {sample.recordingType && (
+                            <div>
+                              <dt>{dict.listen.typeLabel}</dt>
+                              <dd>{recordingTypeLabel[sample.recordingType][locale]}</dd>
                             </div>
                           )}
                         </dl>
@@ -143,14 +177,37 @@ const pad = (n: number) => (locale === 'ar' ? (n + 1).toLocaleString('ar-EG', { 
 
   /* ---- Filters ---- */
   .filters {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.6rem;
+    display: grid;
+    gap: 0.75rem;
     margin-block-end: var(--space-l);
   }
 
   :global(.js) .filters[hidden] {
+    display: grid;
+  }
+
+  .filters__group {
     display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+  }
+
+  .filters__group--variety .filter {
+    min-block-size: 2.5rem;
+    border-style: dashed;
+  }
+
+  .filters__group--variety .filter[aria-pressed='true'] {
+    border-style: solid;
+  }
+
+  .filters__none {
+    color: var(--ink-muted);
+    font-size: var(--step--1);
+  }
+
+  .filters__none:empty {
+    display: none;
   }
 
   .filter {
