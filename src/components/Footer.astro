@@ -1,11 +1,16 @@
 ---
+/**
+ * Footer, directly after the contact form: logo, name, contact details and
+ * social icons, centred like a voice studio's sign-off. Only existing content.
+ */
 import { Image } from 'astro:assets';
 import { ArrowUp } from '@lucide/astro';
 import type { Locale } from '../config/site';
 import { site } from '../config/site';
 import { t } from '../i18n';
 import LanguageSwitcher from './LanguageSwitcher.astro';
-import monogram from '../assets/images/abora-monogram.png';
+import SocialIcons from './SocialIcons.astro';
+import logo from '../assets/images/abora-logo.jpg';
 
 interface Props {
   locale: Locale;
@@ -13,39 +18,59 @@ interface Props {
 const { locale } = Astro.props;
 const dict = t(locale);
 const year = new Date().getFullYear();
+const phone = site.contact.phone;
+const logoAlt = locale === 'ar' ? 'شعار أحمد بكر للتعليق الصوتي' : 'Ahmed Bakr Voice Over logo';
 ---
 
 <footer class="site-footer">
   <div class="container site-footer__inner">
-    <div class="site-footer__brand">
-      <Image src={monogram} alt="" width={88} height={88} densities={[1, 2]} loading="lazy" class="site-footer__mark" />
-      <p class="site-footer__tagline">{dict.footer.tagline}</p>
-    </div>
+    <a class="site-footer__logo" href="#top" aria-label={dict.a11y.homeLink}>
+      <Image src={logo} alt={logoAlt} width={240} height={240} densities={[1, 2]} loading="lazy" />
+    </a>
 
-    <div class="site-footer__meta">
-      {
-        site.social.length > 0 && (
-          <ul class="site-footer__social" role="list">
-            {site.social.map((s) => (
-              <li>
-                <a href={s.url} rel="me noopener" target="_blank">
-                  {s.label}
-                </a>
-              </li>
-            ))}
-          </ul>
-        )
-      }
-      <LanguageSwitcher locale={locale} variant="footer" />
-      <a class="site-footer__top" href="#top">
-        <ArrowUp aria-hidden="true" />
-        {dict.footer.backToTop}
-      </a>
-    </div>
-
-    <p class="site-footer__legal">
-      © <bdi>{year}</bdi> <bdi class="latin" lang="en">ABORA Studio</bdi> · {dict.hero.name}. {dict.footer.rights}
+    <p class="site-footer__name">
+      {dict.hero.name} <span aria-hidden="true">·</span> <span class="site-footer__role">{dict.hero.role}</span>
     </p>
+
+    {
+      (site.contact.email || phone) && (
+        <ul class="site-footer__contacts" role="list">
+          {site.contact.email && (
+            <li>
+              <span class="site-footer__kind">{dict.contact.emailLabel}</span>
+              <a href={`mailto:${site.contact.email}`}>
+                <bdi dir="ltr">{site.contact.email}</bdi>
+              </a>
+            </li>
+          )}
+          {phone && (
+            <li>
+              <span class="site-footer__kind">
+                {dict.contact.whatsappLabel} / {dict.contact.phoneLabel}
+              </span>
+              <a href={`https://wa.me/${phone.replace(/\D/g, '')}`} target="_blank" rel="noopener">
+                <bdi dir="ltr">{site.contact.phoneDisplay}</bdi>
+              </a>
+            </li>
+          )}
+        </ul>
+      )
+    }
+
+    <SocialIcons locale={locale} variant="footer" />
+
+    <div class="site-footer__bottom">
+      <p class="site-footer__legal">
+        © <bdi>{year}</bdi> <bdi class="latin" lang="en">ABORA Studio</bdi> · {dict.footer.rights}
+      </p>
+      <div class="site-footer__tools">
+        <LanguageSwitcher locale={locale} variant="footer" />
+        <a class="site-footer__top" href="#top">
+          <ArrowUp aria-hidden="true" />
+          {dict.footer.backToTop}
+        </a>
+      </div>
+    </div>
   </div>
 </footer>
 
@@ -53,52 +78,96 @@ const year = new Date().getFullYear();
   .site-footer {
     padding-block: var(--space-xl) var(--space-l);
     border-block-start: 1px solid var(--line);
+    /* Pure black, the same as the logo's own background, so the logo sits seamlessly. */
+    background: #000;
+    text-align: center;
   }
 
   .site-footer__inner {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) auto;
-    gap: var(--space-l);
-    align-items: center;
-  }
-
-  .site-footer__brand {
-    display: flex;
-    align-items: center;
+    justify-items: center;
     gap: var(--space-m);
   }
 
-  .site-footer__brand :global(.site-footer__mark) {
-    inline-size: 4.5rem;
-    block-size: 4.5rem;
-    border-radius: 50%;
+  .site-footer__logo {
+    display: block;
+    inline-size: clamp(8.5rem, 6rem + 8vw, 11rem);
   }
 
-  .site-footer__tagline {
+  .site-footer__logo :global(img) {
+    inline-size: 100%;
+    block-size: auto;
+    aspect-ratio: 1;
+  }
+
+  .site-footer__name {
     font-family: var(--font-display);
     font-size: var(--step-2);
+    line-height: 1.3;
     color: var(--ink);
   }
 
-  :global([lang='en']) .site-footer__tagline {
-    font-style: italic;
+  .site-footer__role {
+    color: var(--gold);
   }
 
-  .site-footer__meta {
+  .site-footer__contacts {
     display: flex;
     flex-wrap: wrap;
-    align-items: center;
-    gap: var(--space-m);
-  }
-
-  .site-footer__social {
-    display: flex;
-    gap: var(--space-s);
+    justify-content: center;
+    gap: 0.25rem var(--space-l);
     padding: 0;
     list-style: none;
   }
 
-  .site-footer__social a,
+  .site-footer__contacts li {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+  }
+
+  .site-footer__kind {
+    color: var(--ink-muted);
+    font-size: var(--step--1);
+  }
+
+  .site-footer__contacts a {
+    display: inline-flex;
+    align-items: center;
+    min-block-size: 2.75rem;
+    color: var(--gold-bright);
+    font-family: var(--font-body-latin);
+    text-decoration: none;
+  }
+
+  .site-footer__contacts a:hover bdi {
+    text-decoration: underline;
+    text-underline-offset: 0.25em;
+  }
+
+  .site-footer__bottom {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-s) var(--space-m);
+    inline-size: 100%;
+    margin-block-start: var(--space-m);
+    padding-block-start: var(--space-m);
+    border-block-start: 1px solid var(--line);
+  }
+
+  .site-footer__legal {
+    color: var(--ink-muted);
+    font-size: var(--step--1);
+  }
+
+  .site-footer__tools {
+    display: flex;
+    align-items: center;
+    gap: var(--space-m);
+  }
+
   .site-footer__top {
     display: inline-flex;
     align-items: center;
@@ -109,7 +178,6 @@ const year = new Date().getFullYear();
     text-decoration: none;
   }
 
-  .site-footer__social a:hover,
   .site-footer__top:hover {
     color: var(--gold-bright);
   }
@@ -118,17 +186,15 @@ const year = new Date().getFullYear();
     inline-size: 1rem;
   }
 
-  .site-footer__legal {
-    grid-column: 1 / -1;
-    padding-block-start: var(--space-m);
-    border-block-start: 1px solid var(--line);
-    color: var(--ink-muted);
-    font-size: var(--step--1);
-  }
-
   @media (max-width: 44rem) {
-    .site-footer__inner {
-      grid-template-columns: minmax(0, 1fr);
+    .site-footer__contacts {
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .site-footer__bottom {
+      flex-direction: column-reverse;
+      justify-content: center;
     }
   }
 </style>

@@ -1,9 +1,11 @@
 ---
 import { Image } from 'astro:assets';
-import { Menu, X } from '@lucide/astro';
+import { Menu, X, Mail, Phone } from '@lucide/astro';
+import { site } from '../config/site';
 import type { Locale } from '../config/site';
 import { t } from '../i18n';
 import LanguageSwitcher from './LanguageSwitcher.astro';
+import SocialIcons from './SocialIcons.astro';
 import monogram from '../assets/images/abora-monogram.png';
 
 interface Props {
@@ -21,6 +23,30 @@ const links = [
 ];
 ---
 
+{/* Slim contact bar (wide screens): email and phone on one side, social icons on the other. */}
+<div class="topbar">
+    <div class="topbar__inner container">
+      <ul class="topbar__contacts" role="list">
+        {site.contact.email && (
+          <li>
+            <a href={`mailto:${site.contact.email}`}>
+              <Mail aria-hidden="true" />
+              <bdi dir="ltr">{site.contact.email}</bdi>
+            </a>
+          </li>
+        )}
+        {site.contact.phone && (
+          <li>
+            <a href={`https://wa.me/${site.contact.phone.replace(/\D/g, '')}`} target="_blank" rel="noopener">
+              <Phone aria-hidden="true" />
+              <bdi dir="ltr">{site.contact.phoneDisplay}</bdi>
+            </a>
+          </li>
+        )}
+      </ul>
+      <SocialIcons locale={locale} variant="header" />
+    </div>
+  </div>
 <header class="site-header" data-header>
   <div class="site-header__inner container">
     <a class="brand" href={`/${locale}/`} aria-label={dict.a11y.homeLink}>
@@ -64,6 +90,7 @@ const links = [
         }
       </ul>
       <div class="site-nav__actions">
+        <SocialIcons locale={locale} variant="header" class="nav-social" />
         <LanguageSwitcher locale={locale} />
         <a class="button button--primary nav-cta" href="#contact" data-nav-link="contact">{dict.nav.contact}</a>
       </div>
@@ -176,6 +203,56 @@ const links = [
     gap: var(--space-s);
   }
 
+  /* ---- Top contact bar (wide screens only) ---- */
+  .topbar {
+    border-block-end: 1px solid var(--line);
+    font-size: var(--step--1);
+  }
+
+  .topbar__inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-block-size: 2.75rem;
+  }
+
+  .topbar__contacts {
+    display: flex;
+    gap: var(--space-l);
+    padding: 0;
+    list-style: none;
+  }
+
+  .topbar__contacts a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-block-size: 2.75rem;
+    color: var(--ink-muted);
+    font-family: var(--font-body-latin);
+    text-decoration: none;
+  }
+
+  .topbar__contacts a:hover {
+    color: var(--gold-bright);
+  }
+
+  .topbar__contacts :global(svg) {
+    inline-size: 1rem;
+    block-size: 1rem;
+    color: var(--gold);
+  }
+
+  .topbar :global(.social a) {
+    inline-size: 2.5rem;
+    block-size: 2.5rem;
+  }
+
+  /* Desktop shows the icons in the top bar; the copy inside the nav is for the mobile menu. */
+  .site-nav__actions :global(.nav-social) {
+    display: none;
+  }
+
   .nav-cta {
     min-block-size: 2.75rem;
     padding-inline: 1.25rem;
@@ -278,7 +355,32 @@ const links = [
     }
 
     :global(.js) .site-nav__actions {
+      flex-wrap: wrap;
       justify-content: space-between;
+      row-gap: var(--space-l);
+    }
+
+    .topbar {
+      display: none;
+    }
+
+    /* In the mobile menu the icons sit on their own row at the bottom. */
+    .site-nav__actions :global(.nav-social) {
+      display: flex;
+      order: 3;
+      inline-size: 100%;
+      justify-content: center;
+      gap: 0.5rem;
+      margin: 0;
+      padding-block-start: var(--space-m);
+      border-block-start: 1px solid var(--line);
+    }
+
+    .site-nav__actions :global(.nav-social a) {
+      inline-size: 3rem;
+      block-size: 3rem;
+      border: 1px solid var(--line);
+      color: var(--ink);
     }
   }
 </style>

@@ -1,5 +1,5 @@
 ---
-import { Mail, Send, LoaderCircle, MessageCircle, Phone } from '@lucide/astro';
+import { Send, LoaderCircle } from '@lucide/astro';
 import type { Locale } from '../config/site';
 import { getFormEndpoint, site } from '../config/site';
 import { t } from '../i18n';
@@ -16,7 +16,6 @@ const f = dict.contact.form;
 const endpoint = endpointOverride !== undefined ? endpointOverride : getFormEndpoint();
 const email = site.contact.email;
 const phone = site.contact.phone;
-const whatsapp = phone ? `https://wa.me/${phone.replace(/\D/g, '')}` : null;
 const messages = {
   required: f.required,
   invalidEmail: f.invalidEmail,
@@ -35,52 +34,6 @@ const messages = {
       <p class="kicker" data-reveal>{dict.contact.kicker}</p>
       <h2 class="section-title" id="contact-title" data-reveal>{dict.contact.title}</h2>
       <p class="lede" data-reveal>{dict.contact.intro}</p>
-      {
-        (email || phone) && (
-          <div class="contact__direct" data-reveal>
-            <p class="contact__direct-label">{dict.contact.directLabel}</p>
-            <ul class="contact__list" role="list">
-              {email && (
-                <li>
-                  <span class="contact__kind">{dict.contact.emailLabel}</span>
-                  <a href={`mailto:${email}`}>
-                    <Mail aria-hidden="true" />
-                    <bdi dir="ltr">{email}</bdi>
-                  </a>
-                </li>
-              )}
-              {whatsapp && (
-                <li>
-                  <span class="contact__kind">{dict.contact.whatsappLabel}</span>
-                  <a href={whatsapp} rel="noopener" target="_blank">
-                    <MessageCircle aria-hidden="true" />
-                    <bdi dir="ltr">{site.contact.phoneDisplay}</bdi>
-                  </a>
-                </li>
-              )}
-              {phone && (
-                <li>
-                  <span class="contact__kind">{dict.contact.phoneLabel}</span>
-                  <a href={`tel:${phone}`}>
-                    <Phone aria-hidden="true" />
-                    <bdi dir="ltr">{site.contact.phoneDisplay}</bdi>
-                  </a>
-                </li>
-              )}
-            </ul>
-            {site.social.length > 0 && (
-              <p class="contact__social">
-                <span class="contact__kind">{dict.contact.socialLabel}</span>
-                {site.social.map((s) => (
-                  <a href={s.url} rel="me noopener" target="_blank" lang="en">
-                    {s.label}
-                  </a>
-                ))}
-              </p>
-            )}
-          </div>
-        )
-      }
     </div>
 
     <form
@@ -189,82 +142,6 @@ const messages = {
     grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
     gap: var(--space-xl);
     align-items: start;
-  }
-
-  .contact__direct {
-    margin-block-start: var(--space-l);
-    padding-block-start: var(--space-m);
-    border-block-start: 1px solid var(--line);
-  }
-
-  .contact__direct-label {
-    margin-block-end: var(--space-s);
-    color: var(--ink);
-    font-weight: 500;
-  }
-
-  .contact__list {
-    display: grid;
-    gap: 0.25rem;
-    padding: 0;
-    list-style: none;
-  }
-
-  .contact__list li {
-    display: grid;
-    grid-template-columns: 6.5rem minmax(0, 1fr);
-    align-items: center;
-    gap: var(--space-s);
-  }
-
-  .contact__kind {
-    color: var(--ink-muted);
-    font-size: var(--step--1);
-  }
-
-  .contact__list a {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.6rem;
-    min-block-size: 2.75rem;
-    color: var(--gold-bright);
-    font-family: var(--font-body-latin);
-    font-size: var(--step-0);
-    text-decoration: none;
-    justify-self: start;
-  }
-
-  .contact__list a:hover bdi {
-    text-decoration: underline;
-    text-underline-offset: 0.25em;
-  }
-
-  .contact__list :global(svg) {
-    inline-size: 1.1em;
-    block-size: 1.1em;
-    flex: none;
-  }
-
-  .contact__social {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 0.25rem 1.25rem;
-    margin-block-start: var(--space-s);
-  }
-
-  .contact__social a {
-    display: inline-flex;
-    align-items: center;
-    min-block-size: 2.75rem;
-    color: var(--ink);
-    font-family: var(--font-body-latin);
-    font-size: var(--step--1);
-    text-underline-offset: 0.3em;
-  }
-
-  .contact__social a:hover {
-    color: var(--gold-bright);
   }
 
   /* ---- Form ---- */

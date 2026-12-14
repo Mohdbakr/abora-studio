@@ -1,0 +1,118 @@
+---
+/**
+ * Icon-only row of contact and social links (email, WhatsApp, Instagram,
+ * Facebook, TikTok), in the style of a studio site header/footer.
+ * Brand marks come from Simple Icons (CC0). Every link has an accessible name.
+ */
+import { siFacebook, siInstagram, siTiktok, siWhatsapp } from 'simple-icons';
+import { Mail } from '@lucide/astro';
+import type { Locale } from '../config/site';
+import { site } from '../config/site';
+import { t } from '../i18n';
+
+interface Props {
+  locale: Locale;
+  /** header: compact, muted; footer: larger, centred. */
+  variant?: 'header' | 'footer';
+  class?: string;
+}
+const { locale, variant = 'header', class: className = '' } = Astro.props;
+const dict = t(locale);
+const brand = { instagram: siInstagram, facebook: siFacebook, tiktok: siTiktok } as const;
+const phone = site.contact.phone;
+const items = [
+  ...(site.contact.email
+    ? [{ key: 'email', label: `${dict.contact.emailLabel}: ${site.contact.email}`, href: `mailto:${site.contact.email}`, path: null, external: false }]
+    : []),
+  ...(phone
+    ? [{ key: 'whatsapp', label: `${dict.contact.whatsappLabel}: ${site.contact.phoneDisplay}`, href: `https://wa.me/${phone.replace(/\D/g, '')}`, path: siWhatsapp.path, external: true }]
+    : []),
+  ...site.social.map((s) => ({ key: s.id, label: s.label, href: s.url, path: brand[s.id].path, external: true })),
+];
+---
+
+<ul class:list={['social', `social--${variant}`, className]} role="list">
+  {
+    items.map((item) => (
+      <li>
+        <a
+          href={item.href}
+          aria-label={item.label}
+          title={item.label}
+          {...(item.external ? { target: '_blank', rel: 'me noopener' } : {})}
+          data-social={item.key}
+        >
+          {item.path ? (
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              <path d={item.path} />
+            </svg>
+          ) : (
+            <Mail aria-hidden="true" />
+          )}
+        </a>
+      </li>
+    ))
+  }
+</ul>
+
+<style>
+  .social {
+    display: flex;
+    align-items: center;
+    gap: 0.15rem;
+    padding: 0;
+    margin: 0;
+    list-style: none;
+  }
+
+  .social a {
+    display: grid;
+    place-items: center;
+    inline-size: 2.75rem;
+    block-size: 2.75rem;
+    border-radius: 50%;
+    color: var(--ink-muted);
+    transition:
+      color 200ms var(--ease-out),
+      background-color 200ms var(--ease-out);
+  }
+
+  .social a:hover {
+    color: var(--gold-bright);
+  }
+
+  .social svg {
+    inline-size: 1.15rem;
+    block-size: 1.15rem;
+    fill: currentColor;
+  }
+
+  /* Lucide's mail icon is a stroke icon. */
+  .social :global(svg.lucide) {
+    fill: none;
+    inline-size: 1.3rem;
+    block-size: 1.3rem;
+  }
+
+  .social--footer {
+    justify-content: center;
+    gap: 0.5rem;
+  }
+
+  .social--footer a {
+    inline-size: 3rem;
+    block-size: 3rem;
+    border: 1px solid var(--line);
+    color: var(--ink);
+  }
+
+  .social--footer a:hover {
+    border-color: var(--gold);
+    background: rgb(214 170 76 / 0.08);
+  }
+
+  .social--footer svg {
+    inline-size: 1.25rem;
+    block-size: 1.25rem;
+  }
+</style>

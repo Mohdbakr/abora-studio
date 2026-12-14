@@ -46,10 +46,10 @@ export const site = {
    * Empty = no social links rendered and none in structured data.
    */
   social: [
-    { label: 'Instagram', url: 'https://www.instagram.com/bakrora/' },
-    { label: 'Facebook', url: 'https://www.facebook.com/bakrora' },
-    { label: 'TikTok', url: 'https://www.tiktok.com/@bakroraalex' },
-  ] as ReadonlyArray<{ label: string; url: string }>,
+    { id: 'instagram', label: 'Instagram', url: 'https://www.instagram.com/bakrora/' },
+    { id: 'facebook', label: 'Facebook', url: 'https://www.facebook.com/bakrora' },
+    { id: 'tiktok', label: 'TikTok', url: 'https://www.tiktok.com/@bakroraalex' },
+  ] as ReadonlyArray<{ id: 'instagram' | 'facebook' | 'tiktok'; label: string; url: string }>,
 } as const;
 
 export type Locale = (typeof site.locales)[number];

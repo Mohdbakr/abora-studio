@@ -161,7 +161,25 @@ test.describe('honest content states', () => {
     await page.goto('/en/');
     await expect(page.locator('#services h3')).toHaveCount(6);
     await expect(page.locator('.achievement')).toHaveCount(6);
-    await expect(page.locator('#contact a[href="mailto:bakrora@gmail.com"]')).toBeVisible();
-    await expect(page.locator('#contact a[href="https://wa.me/971551522026"]')).toBeVisible();
+    const footer = page.locator('.site-footer');
+    await expect(footer.locator('a[href="mailto:bakrora@gmail.com"]').first()).toBeVisible();
+    await expect(footer.locator('a[href="https://wa.me/971551522026"]').first()).toBeVisible();
+    for (const name of ['Instagram', 'Facebook', 'TikTok']) {
+      await expect(footer.getByRole('link', { name, exact: true })).toHaveAttribute('target', '_blank');
+    }
+  });
+});
+
+test.describe('social icons', () => {
+  test('desktop shows the contact bar; mobile shows icons in the menu', async ({ page, isMobile }) => {
+    await page.goto('/en/');
+    if (isMobile) {
+      await expect(page.locator('.topbar')).toBeHidden();
+      await page.locator('[data-menu-toggle]').click();
+      await expect(page.locator('#site-nav').getByRole('link', { name: 'Instagram', exact: true })).toBeVisible();
+    } else {
+      await expect(page.locator('.topbar').getByRole('link', { name: 'Instagram', exact: true })).toBeVisible();
+      await expect(page.locator('#site-nav .nav-social')).toBeHidden();
+    }
   });
 });
