@@ -6,6 +6,7 @@ import type { Locale } from '../config/site';
 import { t } from '../i18n';
 import LanguageSwitcher from './LanguageSwitcher.astro';
 import SocialIcons from './SocialIcons.astro';
+import ThemeSwitcher from './ThemeSwitcher.astro';
 import monogram from '../assets/images/abora-monogram.png';
 
 interface Props {
@@ -91,6 +92,7 @@ const links = [
       </ul>
       <div class="site-nav__actions">
         <SocialIcons locale={locale} variant="header" class="nav-social" />
+        <ThemeSwitcher locale={locale} />
         <LanguageSwitcher locale={locale} />
         <a class="button button--primary nav-cta" href="#contact" data-nav-link="contact">{dict.nav.contact}</a>
       </div>
@@ -111,7 +113,7 @@ const links = [
 
   .site-header.is-scrolled,
   .site-header:has(.menu-toggle[aria-expanded='true']) {
-    background: rgb(7 6 5 / 0.88);
+    background: var(--header-bg);
     backdrop-filter: blur(12px);
     border-block-end-color: var(--line);
   }

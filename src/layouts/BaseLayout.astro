@@ -90,8 +90,9 @@ const jsonLd = {
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{pageTitle}</title>
     <meta name="description" content={pageDescription} />
-    <meta name="theme-color" content="#070605" />
-    <meta name="color-scheme" content="dark" />
+    <meta name="theme-color" content="#070605" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#faf6ee" media="(prefers-color-scheme: light)" />
+    <meta name="color-scheme" content="dark light" />
     {!index && <meta name="robots" content="noindex, follow" />}
 
     {index && <link rel="canonical" href={canonical} />}
@@ -132,6 +133,11 @@ const jsonLd = {
     <!-- Marks JS as available (enables progressive enhancements). -->
     <script is:inline>
       document.documentElement.classList.add('js');
+      // Apply a stored theme choice before first paint (no flash of the wrong theme).
+      try {
+        var theme = localStorage.getItem('abora-theme');
+        if (theme === 'light' || theme === 'dark') document.documentElement.dataset.theme = theme;
+      } catch (e) {}
     </script>
   </head>
   <body>

@@ -178,6 +178,13 @@ export const en: Dictionary = {
     },
   },
 
+  theme: {
+    label: 'Theme',
+    system: 'Match my device',
+    light: 'Light',
+    dark: 'Dark',
+  },
+
   footer: {
     tagline: 'Every voice tells a story.',
     brandLabel: 'What the name ABORA stands for',

@@ -10,6 +10,7 @@ import { site } from '../config/site';
 import { t } from '../i18n';
 import LanguageSwitcher from './LanguageSwitcher.astro';
 import SocialIcons from './SocialIcons.astro';
+import ThemeSwitcher from './ThemeSwitcher.astro';
 import logo from '../assets/images/abora-logo.jpg';
 
 interface Props {
@@ -35,7 +36,7 @@ const expansion = [
 const arabicGloss = 'أحمد بكر · تسجيلات أصيلة وفنون';
 ---
 
-<footer class="site-footer">
+<footer class="site-footer theme-dark">
   <div class="container site-footer__inner">
     <a class="site-footer__logo" href="#top" aria-label={dict.a11y.homeLink}>
       <Image src={logo} alt={logoAlt} width={240} height={240} densities={[1, 2]} loading="lazy" />
@@ -92,6 +93,7 @@ const arabicGloss = 'أحمد بكر · تسجيلات أصيلة وفنون';
         © <bdi>{year}</bdi> <bdi class="latin" lang="en">ABORA Studio</bdi> · {dict.footer.rights}
       </p>
       <div class="site-footer__tools">
+        <ThemeSwitcher locale={locale} />
         <LanguageSwitcher locale={locale} variant="footer" />
         <a class="site-footer__top" href="#top">
           <ArrowUp aria-hidden="true" />
@@ -108,6 +110,7 @@ const arabicGloss = 'أحمد بكر · تسجيلات أصيلة وفنون';
     border-block-start: 1px solid var(--line);
     /* Pure black, the same as the logo's own background, so the logo sits seamlessly. */
     background: #000;
+    color: var(--ink);
     text-align: center;
   }
 

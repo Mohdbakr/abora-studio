@@ -1,0 +1,77 @@
+---
+/**
+ * Theme choice: match the device (default), light or dark.
+ * Without JavaScript the site simply follows the device setting and this
+ * control stays hidden. The choice is stored in localStorage ('abora-theme')
+ * and applied before first paint by the inline script in BaseLayout.
+ */
+import { Monitor, Sun, Moon } from '@lucide/astro';
+import type { Locale } from '../config/site';
+import { t } from '../i18n';
+
+interface Props {
+  locale: Locale;
+  class?: string;
+}
+const { locale, class: className = '' } = Astro.props;
+const dict = t(locale).theme;
+const options = [
+  { value: 'system', label: dict.system, Icon: Monitor },
+  { value: 'light', label: dict.light, Icon: Sun },
+  { value: 'dark', label: dict.dark, Icon: Moon },
+] as const;
+---
+
+<div class:list={['theme-switch', className]} role="group" aria-label={dict.label} data-theme-switch hidden>
+  {
+    options.map(({ value, label, Icon }) => (
+      <button type="button" class="theme-switch__opt" aria-pressed={value === 'system' ? 'true' : 'false'} data-theme-value={value} title={label}>
+        <Icon aria-hidden="true" />
+        <span class="sr-only">{label}</span>
+      </button>
+    ))
+  }
+</div>
+
+<style>
+  .theme-switch {
+    display: inline-flex;
+    gap: 0.15rem;
+    padding: 0.2rem;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+  }
+
+  .theme-switch[hidden] {
+    display: none;
+  }
+
+  .theme-switch__opt {
+    display: grid;
+    place-items: center;
+    inline-size: 2.3rem;
+    block-size: 2.3rem;
+    border: 0;
+    border-radius: 50%;
+    background: transparent;
+    color: var(--ink-muted);
+    cursor: pointer;
+    transition:
+      color 200ms var(--ease-out),
+      background-color 200ms var(--ease-out);
+  }
+
+  .theme-switch__opt:hover {
+    color: var(--gold-bright);
+  }
+
+  .theme-switch__opt[aria-pressed='true'] {
+    background: var(--gold);
+    color: var(--night);
+  }
+
+  .theme-switch__opt :global(svg) {
+    inline-size: 1.05rem;
+    block-size: 1.05rem;
+  }
+</style>

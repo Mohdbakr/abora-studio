@@ -145,6 +145,35 @@ if (filters) {
   });
 }
 
+/* ---------- Theme: device (default), light or dark ---------- */
+const THEME_KEY = 'abora-theme';
+const themeSwitches = [...document.querySelectorAll<HTMLElement>('[data-theme-switch]')];
+const currentTheme = () => document.documentElement.dataset['theme'] ?? 'system';
+const syncThemeButtons = () => {
+  const value = currentTheme();
+  themeSwitches.forEach((g) =>
+    g.querySelectorAll<HTMLButtonElement>('[data-theme-value]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset['themeValue'] === value))),
+  );
+};
+themeSwitches.forEach((g) => {
+  g.hidden = false;
+  g.addEventListener('click', (e) => {
+    const button = (e.target as HTMLElement).closest<HTMLButtonElement>('[data-theme-value]');
+    if (!button) return;
+    const value = button.dataset['themeValue'] ?? 'system';
+    if (value === 'system') delete document.documentElement.dataset['theme'];
+    else document.documentElement.dataset['theme'] = value;
+    try {
+      if (value === 'system') localStorage.removeItem(THEME_KEY);
+      else localStorage.setItem(THEME_KEY, value);
+    } catch {
+      /* storage unavailable: the choice still applies to this page */
+    }
+    syncThemeButtons();
+  });
+});
+syncThemeButtons();
+
 /* ---------- Audio + contact ---------- */
 initAudioPlayers();
 document.querySelectorAll<HTMLFormElement>('[data-contact-form]').forEach(initContactForm);

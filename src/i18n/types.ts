@@ -149,6 +149,13 @@ export interface Dictionary {
     };
   };
 
+  theme: {
+    label: string;
+    system: string;
+    light: string;
+    dark: string;
+  };
+
   footer: {
     tagline: string;
     /** Screen-reader label for the signature that spells out the name. */

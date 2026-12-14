@@ -215,3 +215,29 @@ test.describe('social icons', () => {
     }
   });
 });
+
+test.describe('theme', () => {
+  test('follows the device by default, and a chosen theme sticks across pages and languages', async ({ page, isMobile }) => {
+    await page.emulateMedia({ colorScheme: 'light' });
+    await page.goto('/en/');
+    const bg = () => page.evaluate(() => getComputedStyle(document.body).backgroundColor);
+    expect(await bg()).toBe('rgb(250, 246, 238)');
+    // Footer stays dark (its black matches the logo) in any theme.
+    expect(await page.locator('.site-footer').evaluate((el) => getComputedStyle(el).backgroundColor)).toBe('rgb(0, 0, 0)');
+
+    const footerSwitch = page.locator('.site-footer [data-theme-switch]');
+    await footerSwitch.scrollIntoViewIfNeeded();
+    await footerSwitch.getByRole('button', { name: 'Dark' }).click();
+    await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
+    expect(await bg()).toBe('rgb(7, 6, 5)');
+    await expect(footerSwitch.getByRole('button', { name: 'Dark' })).toHaveAttribute('aria-pressed', 'true');
+
+    await page.goto('/ar/');
+    await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
+    if (!isMobile) await expect(page.locator('.site-header [data-theme-switch]')).toBeVisible();
+
+    await page.locator('.site-footer [data-theme-switch]').getByRole('button', { name: 'حسب جهازي' }).click();
+    await expect(page.locator('html')).not.toHaveAttribute('data-theme', /.+/);
+    expect(await bg()).toBe('rgb(250, 246, 238)');
+  });
+});

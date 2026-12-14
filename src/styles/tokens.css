@@ -6,27 +6,8 @@
  * muted on night 8.0:1 · night on paper 16.4:1 · bronze on paper 5.6:1.
  */
 :root {
-  /* Colour */
-  --night: #070605;
-  --night-2: #0f0d0a;
-  --night-3: #17140f;
-  --line: rgb(214 170 76 / 0.22);
-  --line-strong: rgb(214 170 76 / 0.45);
-
-  --gold: #d6aa4c;
-  --gold-bright: #f0d27f;
-  --gold-deep: #a97c2a;
-  --gold-gradient: linear-gradient(100deg, #a97c2a 0%, #e5c26a 42%, #f6dc93 55%, #c4973c 100%);
-
-  --ink: #f3ebda;
-  --ink-muted: #bfb39c;
-  --paper: #efe7d6;
-  --paper-ink: #17120a;
-  --paper-muted: #5a4d38;
-  --bronze: #7d5a17;
-
-  --danger: #ff9b85;
-  --success: #b9d98c;
+  /* Colour: see the theme blocks below. */
+  --ivory: #efe7d6; /* the portrait's backdrop, the same in every theme */
 
   /* Type */
   --font-display-latin: 'Cormorant Garamond', 'Noto Naskh Arabic', Georgia, serif;
@@ -74,4 +55,137 @@
   --leading-body: 1.65;
   --leading-display: 1.06;
   --tracking-caps: 0.22em;
+}
+
+/*
+ * Themes. Default (no choice stored, or "system") follows the visitor's OS;
+ * data-theme="dark" / "light" on <html> forces one. `.theme-dark` keeps a
+ * region dark in any theme (the footer, whose black matches the logo).
+ * Contrast in light: ink on night 16.8:1 · muted 7.9:1 · gold (bronze) 6.2:1.
+ */
+:root,
+.theme-dark {
+  --night: #070605;
+  --night-2: #0f0d0a;
+  --night-3: #17140f;
+  --line: rgb(214 170 76 / 0.22);
+  --line-strong: rgb(214 170 76 / 0.45);
+  --gold: #d6aa4c;
+  --gold-bright: #f0d27f;
+  --gold-deep: #a97c2a;
+  --gold-gradient: linear-gradient(100deg, #a97c2a 0%, #e5c26a 42%, #f6dc93 55%, #c4973c 100%);
+  --ink: #f3ebda;
+  --ink-muted: #bfb39c;
+  --paper: #efe7d6;
+  --paper-ink: #17120a;
+  --paper-muted: #5a4d38;
+  --bronze: #7d5a17;
+  --danger: #ff9b85;
+  --success: #b9d98c;
+  --header-bg: rgb(7 6 5 / 0.88);
+  --wave-base: rgb(191 179 156 / 0.45);
+  color-scheme: dark;
+}
+
+:root[data-theme='light'] {
+  --night: #faf6ee;
+  --night-2: #f3ecdf;
+  --night-3: #ebe2d1;
+  --line: rgb(125 90 23 / 0.22);
+  --line-strong: rgb(125 90 23 / 0.45);
+  --gold: #7d5a17;
+  --gold-bright: #5e420d;
+  --gold-deep: #6a4b12;
+  --gold-gradient: linear-gradient(100deg, #6a4b12 0%, #8f6a1f 42%, #a37a2a 55%, #74531a 100%);
+  --ink: #1a140b;
+  --ink-muted: #5a4d38;
+  /* The one contrasting section (Worldwide) turns dark in the light theme. */
+  --paper: #0f0d0a;
+  --paper-ink: #f3ebda;
+  --paper-muted: #bfb39c;
+  --bronze: #d6aa4c;
+  --danger: #a8251b;
+  --success: #3d6512;
+  --header-bg: rgb(250 246 238 / 0.9);
+  --wave-base: rgb(90 77 56 / 0.4);
+  color-scheme: light;
+}
+
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme='dark']) {
+  --night: #faf6ee;
+  --night-2: #f3ecdf;
+  --night-3: #ebe2d1;
+  --line: rgb(125 90 23 / 0.22);
+  --line-strong: rgb(125 90 23 / 0.45);
+  --gold: #7d5a17;
+  --gold-bright: #5e420d;
+  --gold-deep: #6a4b12;
+  --gold-gradient: linear-gradient(100deg, #6a4b12 0%, #8f6a1f 42%, #a37a2a 55%, #74531a 100%);
+  --ink: #1a140b;
+  --ink-muted: #5a4d38;
+  /* The one contrasting section (Worldwide) turns dark in the light theme. */
+  --paper: #0f0d0a;
+  --paper-ink: #f3ebda;
+  --paper-muted: #bfb39c;
+  --bronze: #d6aa4c;
+  --danger: #a8251b;
+  --success: #3d6512;
+  --header-bg: rgb(250 246 238 / 0.9);
+  --wave-base: rgb(90 77 56 / 0.4);
+  color-scheme: light;
+  }
+}
+
+/* Re-assert dark inside .theme-dark regions even when the page is light. */
+.theme-dark {
+  color: var(--ink);
+}
+
+:root[data-theme='light'] .theme-dark,
+.theme-dark {
+  --night: #070605;
+  --night-2: #0f0d0a;
+  --night-3: #17140f;
+  --line: rgb(214 170 76 / 0.22);
+  --line-strong: rgb(214 170 76 / 0.45);
+  --gold: #d6aa4c;
+  --gold-bright: #f0d27f;
+  --gold-deep: #a97c2a;
+  --gold-gradient: linear-gradient(100deg, #a97c2a 0%, #e5c26a 42%, #f6dc93 55%, #c4973c 100%);
+  --ink: #f3ebda;
+  --ink-muted: #bfb39c;
+  --paper: #efe7d6;
+  --paper-ink: #17120a;
+  --paper-muted: #5a4d38;
+  --bronze: #7d5a17;
+  --danger: #ff9b85;
+  --success: #b9d98c;
+  --header-bg: rgb(7 6 5 / 0.88);
+  --wave-base: rgb(191 179 156 / 0.45);
+  color-scheme: dark;
+}
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme='dark']) .theme-dark {
+  --night: #070605;
+  --night-2: #0f0d0a;
+  --night-3: #17140f;
+  --line: rgb(214 170 76 / 0.22);
+  --line-strong: rgb(214 170 76 / 0.45);
+  --gold: #d6aa4c;
+  --gold-bright: #f0d27f;
+  --gold-deep: #a97c2a;
+  --gold-gradient: linear-gradient(100deg, #a97c2a 0%, #e5c26a 42%, #f6dc93 55%, #c4973c 100%);
+  --ink: #f3ebda;
+  --ink-muted: #bfb39c;
+  --paper: #efe7d6;
+  --paper-ink: #17120a;
+  --paper-muted: #5a4d38;
+  --bronze: #7d5a17;
+  --danger: #ff9b85;
+  --success: #b9d98c;
+  --header-bg: rgb(7 6 5 / 0.88);
+  --wave-base: rgb(191 179 156 / 0.45);
+  color-scheme: dark;
+  }
 }

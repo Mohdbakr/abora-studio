@@ -177,6 +177,13 @@ export const ar: Dictionary = {
     },
   },
 
+  theme: {
+    label: 'المظهر',
+    system: 'حسب جهازي',
+    light: 'فاتح',
+    dark: 'داكن',
+  },
+
   footer: {
     tagline: 'كلّ صوتٍ يحكي حكاية.',
     brandLabel: 'معنى اسم ABORA',
