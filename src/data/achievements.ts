@@ -61,8 +61,8 @@ export const awards: readonly Award[] = [
       },
     },
     note: {
-      ar: 'صدرت الشهادة باسمه الرسمي Ahmed Saleh، و«أحمد بكر» هو اسمه الفني.',
-      en: 'The certificate carries his legal name, Ahmed Saleh. Ahmed Bakr is his professional name.',
+      ar: 'Saleh هو اسم عائلة أحمد الرسمي.',
+      en: 'Saleh is Ahmed’s legal surname.',
     },
   },
   {
