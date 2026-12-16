@@ -24,8 +24,8 @@ const phone = site.contact.phone;
 const logoAlt = locale === 'ar' ? 'شعار أحمد بكر للتعليق الصوتي' : 'Ahmed Bakr Voice Over logo';
 /**
  * The ABORA signature: Ahmed Bakr Original Recording & Arts, with the five
- * letters of the name picked out. Arabic adds a natural gloss rather than a
- * word-for-word translation.
+ * letters of the name picked out (shown in English on both pages; Bakr asked
+ * to drop the Arabic gloss, 2026-12-16).
  */
 const expansion = [
   ['A', 'hmed'],
@@ -34,16 +34,13 @@ const expansion = [
   ['R', 'ecording &'],
   ['A', 'rts'],
 ] as const;
-const arabicGloss = 'أحمد بكر · تسجيلات أصيلة وفنون';
 // Studio microphone with a gold sound wave (supplied by Bakr, 2026-12-14): decorative backdrop.
 const micWide = await getImage({ src: micPhoto, width: 1536, format: 'webp', quality: 72 });
-// Prototype switch for comparing footer layouts (a centred, b side panel, c mirrored band).
-const layout = (import.meta.env.FOOTER_LAYOUT ?? process.env.FOOTER_LAYOUT ?? 'a') as 'a' | 'b' | 'c';
 const micNarrow = await getImage({ src: micPhoto, width: 900, format: 'webp', quality: 70 });
 ---
 
 <footer
-  class:list={['site-footer', 'theme-dark', `site-footer--${layout}`]}
+  class="site-footer theme-dark"
   style={`--mic-wide:url('${micWide.src}');--mic-narrow:url('${micNarrow.src}')`}
 >
   <div class="container site-footer__inner">
@@ -69,7 +66,6 @@ const micNarrow = await getImage({ src: micPhoto, width: 900, format: 'webp', qu
             </>
           ))}
         </p>
-        {locale === 'ar' && <p class="signature__gloss">{arabicGloss}</p>}
       </div>
 
       {
@@ -128,7 +124,7 @@ const micNarrow = await getImage({ src: micPhoto, width: 900, format: 'webp', qu
     overflow: hidden;
   }
 
-  /* The microphone photo sits on its own layer so it can be mirrored for Arabic (layout c). */
+  /* The microphone photo sits on its own layer so it can be mirrored for Arabic. */
   .site-footer::before {
     content: '';
     position: absolute;
@@ -213,11 +209,6 @@ const micNarrow = await getImage({ src: micPhoto, width: 900, format: 'webp', qu
   .signature__expansion b {
     color: var(--gold-bright);
     font-weight: 600;
-  }
-
-  .signature__gloss {
-    color: var(--ink-muted);
-    font-size: var(--step-0);
   }
 
   .site-footer__contacts {
@@ -309,22 +300,20 @@ const micNarrow = await getImage({ src: micPhoto, width: 900, format: 'webp', qu
     gap: var(--space-s);
   }
 
-  /* ================= Desktop layouts ================= */
+  /* ================= Desktop: horizontal band =================
+     Logo at the outer edge (right in English, left in Arabic) with the brand
+     beside it. The photo is mirrored in Arabic so the microphone always sits
+     on the side opposite the logo. */
   @media (min-width: 56rem) {
-    /* b: one centred panel pushed to the side away from the microphone. */
-    .site-footer--b .site-footer__main {
-      inline-size: min(100%, 40rem);
-      margin-inline-start: auto;
+    .site-footer {
+      --mic-pos: 0% 45%;
     }
-    :global([dir='rtl']) .site-footer--b .site-footer__main {
-      margin-inline-start: 0;
-      margin-inline-end: auto;
-    }
-    .site-footer--b { --mic-pos: 0% 45%; }
 
-    /* c: horizontal band, logo at the outer edge, text beside it. Arabic mirrors
-       the photo so the microphone is always on the opposite side of the logo. */
-    .site-footer--c .site-footer__main {
+    :global([dir='rtl']) .site-footer::before {
+      transform: scaleX(-1);
+    }
+
+    .site-footer__main {
       grid-template-columns: 1fr auto auto;
       grid-template-areas:
         '. brand id'
@@ -335,13 +324,51 @@ const micNarrow = await getImage({ src: micPhoto, width: 900, format: 'webp', qu
       row-gap: var(--space-m);
       align-items: center;
     }
-    .site-footer--c .ft-id { grid-area: id; }
-    .site-footer--c .ft-brand { grid-area: brand; justify-items: end; align-self: end; }
-    .site-footer--c .ft-contacts { grid-area: contacts; align-self: start; justify-content: flex-end; }
-    .site-footer--c .site-footer__contacts li { justify-items: end; }
-    .site-footer--c .site-footer__logo { inline-size: clamp(13rem, 9rem + 10vw, 17rem); }
-    .site-footer--c { --mic-pos: 0% 45%; }
-    :global([dir='rtl']) .site-footer--c::before { transform: scaleX(-1); }
+
+    .ft-id {
+      grid-area: id;
+    }
+
+    .site-footer__logo {
+      inline-size: clamp(15rem, 10rem + 12vw, 20rem);
+    }
+
+    /* The expansion spans exactly the width of the ABORA word: the grid column
+       is sized by ABORA alone, and the expansion is justified across it. */
+    .ft-brand {
+      grid-area: brand;
+      align-self: end;
+      display: inline-grid;
+      justify-items: stretch;
+      text-align: center;
+    }
+
+    .signature__word {
+      display: block;
+      font-size: clamp(4rem, 2rem + 4.6vw, 6.6rem);
+      letter-spacing: 0.24em;
+      margin-inline-end: -0.24em;
+    }
+
+    .signature__expansion {
+      inline-size: 0;
+      min-inline-size: 100%;
+      white-space: nowrap;
+      text-align: justify;
+      text-align-last: justify;
+      font-size: clamp(1.12rem, 0.56rem + 1.28vw, 1.84rem);
+      letter-spacing: 0;
+    }
+
+    .ft-contacts {
+      grid-area: contacts;
+      align-self: start;
+      justify-content: flex-end;
+    }
+
+    .site-footer__contacts li {
+      justify-items: end;
+    }
   }
 
   @media (max-width: 55.99rem) {
@@ -369,7 +396,6 @@ const micNarrow = await getImage({ src: micPhoto, width: 900, format: 'webp', qu
       justify-self: center !important;
     }
 
-    .site-footer__social-wrap { order: -1; }
     .site-footer__bottom :global(.site-footer__social) { order: -2; }
     .site-footer__tools { order: -1; flex-wrap: wrap; justify-content: center; }
   }
