@@ -24,8 +24,8 @@ const phone = site.contact.phone;
 const logoAlt = locale === 'ar' ? 'شعار أحمد بكر للتعليق الصوتي' : 'Ahmed Bakr Voice Over logo';
 /**
  * The ABORA signature: Ahmed Bakr Original Recording & Arts, with the five
- * letters of the name picked out. Arabic adds a natural gloss rather than a
- * word-for-word translation.
+ * letters of the name picked out (shown in English on both pages; Bakr asked
+ * to drop the Arabic gloss, 2026-12-16).
  */
 const expansion = [
   ['A', 'hmed'],
@@ -34,75 +34,79 @@ const expansion = [
   ['R', 'ecording &'],
   ['A', 'rts'],
 ] as const;
-const arabicGloss = 'أحمد بكر · تسجيلات أصيلة وفنون';
 // Studio microphone with a gold sound wave (supplied by Bakr, 2026-12-14): decorative backdrop.
 const micWide = await getImage({ src: micPhoto, width: 1536, format: 'webp', quality: 72 });
 const micNarrow = await getImage({ src: micPhoto, width: 900, format: 'webp', quality: 70 });
 ---
 
-<footer class="site-footer theme-dark" style={`--mic-wide:url('${micWide.src}');--mic-narrow:url('${micNarrow.src}')`}>
+<footer
+  class="site-footer theme-dark"
+  style={`--mic-wide:url('${micWide.src}');--mic-narrow:url('${micNarrow.src}')`}
+>
   <div class="container site-footer__inner">
-    <a class="site-footer__logo" href="#top" aria-label={dict.a11y.homeLink}>
-      <Image src={logo} alt={logoAlt} width={240} height={240} densities={[1, 2]} loading="lazy" />
-    </a>
+    <div class="site-footer__main">
+      <div class="ft-id">
+        <a class="site-footer__logo" href="#top" aria-label={dict.a11y.homeLink}>
+          <Image src={logo} alt={logoAlt} width={320} height={320} densities={[1, 2]} loading="lazy" />
+        </a>
+        <p class="site-footer__name">
+          {dict.hero.name} <span aria-hidden="true">·</span> <span class="site-footer__role">{dict.hero.role}</span>
+        </p>
+      </div>
 
-    <p class="site-footer__name">
-      {dict.hero.name} <span aria-hidden="true">·</span> <span class="site-footer__role">{dict.hero.role}</span>
-    </p>
+      <div class="signature ft-brand" role="group" aria-label={dict.footer.brandLabel}>
+        <p class="signature__mark">
+          <bdi class="signature__word" lang="en">ABORA</bdi>
+        </p>
+        <p class="signature__expansion" lang="en" dir="ltr">
+          {expansion.map(([initial, rest], i) => (
+            <>
+              {i > 0 && ' '}
+              <span class="signature__word-part"><b>{initial}</b>{rest}</span>
+            </>
+          ))}
+        </p>
+      </div>
 
-    <div class="signature" role="group" aria-label={dict.footer.brandLabel}>
-      <p class="signature__mark">
-        <bdi class="signature__word" lang="en">ABORA</bdi>
-      </p>
-      <p class="signature__expansion" lang="en" dir="ltr">
-        {expansion.map(([initial, rest], i) => (
-          <>
-            {i > 0 && ' '}
-            <span class="signature__word-part"><b>{initial}</b>{rest}</span>
-          </>
-        ))}
-      </p>
-      {locale === 'ar' && <p class="signature__gloss">{arabicGloss}</p>}
+      {
+        (site.contact.email || phone) && (
+          <ul class="site-footer__contacts ft-contacts" role="list">
+            {site.contact.email && (
+              <li>
+                <span class="site-footer__kind">{dict.contact.emailLabel}</span>
+                <a href={`mailto:${site.contact.email}`}>
+                  <bdi dir="ltr">{site.contact.email}</bdi>
+                </a>
+              </li>
+            )}
+            {phone && (
+              <li>
+                <span class="site-footer__kind">{dict.contact.whatsappLabel}</span>
+                <a href={`https://wa.me/${phone.replace(/\D/g, '')}`} target="_blank" rel="noopener">
+                  <bdi dir="ltr">{site.contact.phoneDisplay}</bdi>
+                </a>
+              </li>
+            )}
+          </ul>
+        )
+      }
     </div>
 
-    {
-      (site.contact.email || phone) && (
-        <ul class="site-footer__contacts" role="list">
-          {site.contact.email && (
-            <li>
-              <span class="site-footer__kind">{dict.contact.emailLabel}</span>
-              <a href={`mailto:${site.contact.email}`}>
-                <bdi dir="ltr">{site.contact.email}</bdi>
-              </a>
-            </li>
-          )}
-          {phone && (
-            <li>
-              <span class="site-footer__kind">
-                {dict.contact.whatsappLabel} / {dict.contact.phoneLabel}
-              </span>
-              <a href={`https://wa.me/${phone.replace(/\D/g, '')}`} target="_blank" rel="noopener">
-                <bdi dir="ltr">{site.contact.phoneDisplay}</bdi>
-              </a>
-            </li>
-          )}
-        </ul>
-      )
-    }
-
-    <SocialIcons locale={locale} variant="footer" />
+    <div class="site-footer__toprow">
+      <a class="site-footer__top" href="#top">
+        <ArrowUp aria-hidden="true" />
+        {dict.footer.backToTop}
+      </a>
+    </div>
 
     <div class="site-footer__bottom">
       <p class="site-footer__legal">
         © <bdi>{year}</bdi> <bdi class="latin" lang="en">ABORA Studio</bdi> · {dict.footer.rights}
       </p>
+      <SocialIcons locale={locale} variant="footer" class="site-footer__social" />
       <div class="site-footer__tools">
         <ThemeSwitcher locale={locale} />
         <LanguageSwitcher locale={locale} variant="footer" />
-        <a class="site-footer__top" href="#top">
-          <ArrowUp aria-hidden="true" />
-          {dict.footer.backToTop}
-        </a>
       </div>
     </div>
   </div>
@@ -110,89 +114,95 @@ const micNarrow = await getImage({ src: micPhoto, width: 900, format: 'webp', qu
 
 <style>
   .site-footer {
+    --mic-pos: 18% 45%;
     padding-block: var(--space-xl) var(--space-l);
     border-block-start: 1px solid var(--line);
-    /* Pure black at the top, where the logo sits, then the studio microphone and
-       its gold sound wave appear, dimmed so every line of text stays readable. */
-    background:
-      linear-gradient(to bottom, #000 0%, rgb(0 0 0 / 0.9) 22%, rgb(0 0 0 / 0.62) 55%, rgb(0 0 0 / 0.8) 100%),
-      var(--mic-wide) 50% 45% / cover no-repeat,
-      #000;
+    position: relative;
+    isolation: isolate;
+    background: #000;
     color: var(--ink);
-    text-align: center;
+    overflow: hidden;
   }
 
-  @media (max-width: 44rem) {
-    .site-footer {
-      background:
-        linear-gradient(to bottom, #000 0%, rgb(0 0 0 / 0.88) 25%, rgb(0 0 0 / 0.6) 60%, rgb(0 0 0 / 0.85) 100%),
-        var(--mic-narrow) 22% 50% / cover no-repeat,
-        #000;
-    }
+  /* The microphone photo sits on its own layer so it can be mirrored for Arabic. */
+  .site-footer::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background:
+      linear-gradient(to bottom, #000 0%, rgb(0 0 0 / 0.55) 20%, rgb(0 0 0 / 0.45) 60%, rgb(0 0 0 / 0.85) 100%),
+      var(--mic-wide) var(--mic-pos) / cover no-repeat;
   }
 
   .site-footer__inner {
     display: grid;
-    justify-items: center;
     gap: var(--space-m);
+  }
+
+  .site-footer__main {
+    display: grid;
+    gap: var(--space-m);
+    justify-items: center;
+    text-align: center;
+  }
+
+  .ft-id {
+    display: grid;
+    justify-items: center;
+    gap: 0.25rem;
   }
 
   .site-footer__logo {
     display: block;
-    inline-size: clamp(8.5rem, 6rem + 8vw, 11rem);
+    inline-size: clamp(11rem, 8rem + 9vw, 15rem);
   }
 
   .site-footer__logo :global(img) {
     inline-size: 100%;
     block-size: auto;
     aspect-ratio: 1;
-    /* The logo's black ground melts into the backdrop; only the gold shows. */
     mix-blend-mode: lighten;
     -webkit-mask-image: radial-gradient(closest-side, #000 88%, transparent 100%);
     mask-image: radial-gradient(closest-side, #000 88%, transparent 100%);
   }
 
+  /* Smaller now: sits just under the logo. */
   .site-footer__name {
     font-family: var(--font-display);
-    font-size: var(--step-2);
-    line-height: 1.3;
-    color: var(--ink);
+    font-size: var(--step-0);
+    line-height: 1.4;
+    color: var(--ink-muted);
   }
 
   .site-footer__role {
     color: var(--gold);
   }
 
-  /* ---- ABORA signature: quiet, typographic, below the name ---- */
+  /* ---- ABORA brand: now the large element ---- */
   .signature {
     display: grid;
+    gap: 0.4rem;
     justify-items: center;
-    gap: 0.35rem;
-    margin-block-start: calc(var(--space-s) * -0.5);
-  }
-
-  .signature__mark {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: baseline;
-    justify-content: center;
-    gap: 0.75rem;
   }
 
   .signature__word {
-    color: var(--gold);
-    font-family: var(--font-body-latin);
-    font-size: var(--step--1);
+    background: var(--gold-gradient);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    font-family: var(--font-display-latin);
+    font-size: var(--step-4);
     font-weight: 600;
-    letter-spacing: 0.42em;
-    /* Letter-spacing adds trailing space after the last letter; balance it. */
-    margin-inline-end: -0.42em;
+    line-height: 1;
+    letter-spacing: 0.22em;
+    margin-inline-end: -0.22em;
   }
 
   .signature__expansion {
-    color: var(--ink-muted);
+    color: var(--ink);
     font-family: var(--font-display-latin);
-    font-size: var(--step-1);
+    font-size: var(--step-2);
     letter-spacing: 0.03em;
   }
 
@@ -201,29 +211,26 @@ const micNarrow = await getImage({ src: micPhoto, width: 900, format: 'webp', qu
     font-weight: 600;
   }
 
-  .signature__gloss {
-    color: var(--ink-muted);
-    font-size: var(--step--1);
-  }
-
   .site-footer__contacts {
     display: flex;
     flex-wrap: wrap;
     justify-content: center;
-    gap: 0.25rem var(--space-l);
+    gap: 0.5rem var(--space-xl);
     padding: 0;
     list-style: none;
   }
 
   .site-footer__contacts li {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.6rem;
+    display: grid;
+    justify-items: center;
+    gap: 0.1rem;
   }
 
   .site-footer__kind {
     color: var(--ink-muted);
     font-size: var(--step--1);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
   }
 
   .site-footer__contacts a {
@@ -232,6 +239,7 @@ const micNarrow = await getImage({ src: micPhoto, width: 900, format: 'webp', qu
     min-block-size: 2.75rem;
     color: var(--gold-bright);
     font-family: var(--font-body-latin);
+    font-size: var(--step-1);
     text-decoration: none;
   }
 
@@ -240,27 +248,11 @@ const micNarrow = await getImage({ src: micPhoto, width: 900, format: 'webp', qu
     text-underline-offset: 0.25em;
   }
 
-  .site-footer__bottom {
+  /* ---- Back to top: above the divider, at the end side ---- */
+  .site-footer__toprow {
     display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: var(--space-s) var(--space-m);
-    inline-size: 100%;
-    margin-block-start: var(--space-m);
-    padding-block-start: var(--space-m);
-    border-block-start: 1px solid var(--line);
-  }
-
-  .site-footer__legal {
-    color: var(--ink-muted);
-    font-size: var(--step--1);
-  }
-
-  .site-footer__tools {
-    display: flex;
-    align-items: center;
-    gap: var(--space-m);
+    justify-content: flex-end;
+    margin-block-start: var(--space-s);
   }
 
   .site-footer__top {
@@ -281,15 +273,130 @@ const micNarrow = await getImage({ src: micPhoto, width: 900, format: 'webp', qu
     inline-size: 1rem;
   }
 
-  @media (max-width: 44rem) {
-    .site-footer__contacts {
-      flex-direction: column;
+  /* ---- Below the divider: rights · social · switchers, one row ---- */
+  .site-footer__bottom {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    gap: var(--space-s) var(--space-m);
+    padding-block-start: var(--space-m);
+    border-block-start: 1px solid var(--line);
+  }
+
+  .site-footer__legal {
+    justify-self: start;
+    color: var(--ink-muted);
+    font-size: var(--step--1);
+  }
+
+  .site-footer__bottom :global(.site-footer__social) {
+    justify-self: center;
+  }
+
+  .site-footer__tools {
+    justify-self: end;
+    display: flex;
+    align-items: center;
+    gap: var(--space-s);
+  }
+
+  /* ================= Desktop: horizontal band =================
+     Logo at the outer edge (right in English, left in Arabic) with the brand
+     beside it. The photo is mirrored in Arabic so the microphone always sits
+     on the side opposite the logo. */
+  @media (min-width: 56rem) {
+    .site-footer {
+      --mic-pos: 0% 45%;
+    }
+
+    :global([dir='rtl']) .site-footer::before {
+      transform: scaleX(-1);
+    }
+
+    .site-footer__main {
+      grid-template-columns: 1fr auto auto;
+      grid-template-areas:
+        '. brand id'
+        '. contacts id';
+      justify-items: end;
+      text-align: end;
+      column-gap: var(--space-l);
+      row-gap: var(--space-m);
       align-items: center;
     }
 
-    .site-footer__bottom {
-      flex-direction: column-reverse;
+    .ft-id {
+      grid-area: id;
+    }
+
+    .site-footer__logo {
+      inline-size: clamp(15rem, 10rem + 12vw, 20rem);
+    }
+
+    /* The expansion spans exactly the width of the ABORA word: the grid column
+       is sized by ABORA alone, and the expansion is justified across it. */
+    .ft-brand {
+      grid-area: brand;
+      align-self: end;
+      display: inline-grid;
+      justify-items: stretch;
+      text-align: center;
+    }
+
+    .signature__word {
+      display: block;
+      font-size: clamp(4rem, 2rem + 4.6vw, 6.6rem);
+      letter-spacing: 0.24em;
+      margin-inline-end: -0.24em;
+    }
+
+    .signature__expansion {
+      inline-size: 0;
+      min-inline-size: 100%;
+      white-space: nowrap;
+      text-align: justify;
+      text-align-last: justify;
+      font-size: clamp(1.12rem, 0.56rem + 1.28vw, 1.84rem);
+      letter-spacing: 0;
+    }
+
+    .ft-contacts {
+      grid-area: contacts;
+      align-self: start;
+      justify-content: flex-end;
+    }
+
+    .site-footer__contacts li {
+      justify-items: end;
+    }
+  }
+
+  @media (max-width: 55.99rem) {
+    .site-footer::before {
+      background:
+        linear-gradient(to bottom, #000 0%, rgb(0 0 0 / 0.7) 25%, rgb(0 0 0 / 0.55) 60%, rgb(0 0 0 / 0.9) 100%),
+        var(--mic-narrow) 22% 50% / cover no-repeat;
+    }
+
+    .site-footer__toprow {
       justify-content: center;
     }
+
+    .signature__expansion {
+      font-size: var(--step-1);
+    }
+
+    .site-footer__bottom {
+      grid-template-columns: 1fr;
+      justify-items: center;
+      text-align: center;
+    }
+
+    .site-footer__bottom > * {
+      justify-self: center !important;
+    }
+
+    .site-footer__bottom :global(.site-footer__social) { order: -2; }
+    .site-footer__tools { order: -1; flex-wrap: wrap; justify-content: center; }
   }
 </style>
