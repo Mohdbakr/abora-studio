@@ -9,6 +9,7 @@ import bestPresenterPhoto from '../assets/images/evidence/best-presenter-2025.jp
 import goldenVoiceCertificate from '../assets/images/evidence/golden-voice-certificate-2026.jpg';
 import sawtWatnakCertificate from '../assets/images/evidence/sawt-watnak-certificate.jpg';
 import alSakrMembershipCard from '../assets/images/evidence/al-sakr-membership.jpg';
+import onAirBestCoachCertificate from '../assets/images/evidence/on-air-best-coach-certificate.jpg';
 
 /** A supporting photo (certificate, trophy, card), shown as a thumbnail that opens larger. */
 export interface EvidencePhoto {
@@ -99,6 +100,14 @@ export const credentials: readonly Credential[] = [
     text: {
       ar: 'دبلومة TOT (إعداد المدرّبين) من مؤسسة راديو الإذاعة للتدريب',
       en: 'TOT (Training of Trainers) diploma, Radio Al-Izaa’a training institute',
+    },
+    // Added at Bakr's request (2026-12-16). Caption states only what the certificate prints.
+    photo: {
+      src: onAirBestCoachCertificate,
+      alt: {
+        ar: 'شهادة تكريم من أكاديمية أون إير للفنون والتدريب لأحمد بكر بالمركز الرابع في مسابقة الكوتش الأفضل، من ١ ديسمبر ٢٠٢٥ إلى ١٥ يناير ٢٠٢٦',
+        en: 'On Air Academy for Arts & Training certificate honouring Ahmed Bakr for fourth place in the Best Coach competition, 1 December 2025 to 15 January 2026',
+      },
     },
   },
   {

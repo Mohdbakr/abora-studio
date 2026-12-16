@@ -259,7 +259,7 @@ test.describe('award and membership photos', () => {
   test('open in a lightbox and close with Escape, returning focus', async ({ page }) => {
     await page.goto('/en/');
     const thumbs = page.locator('#about [data-lightbox]');
-    await expect(thumbs).toHaveCount(4);
+    await expect(thumbs).toHaveCount(5);
     const first = thumbs.first();
     await first.scrollIntoViewIfNeeded();
     await first.click();
