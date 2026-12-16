@@ -79,6 +79,8 @@ export interface Dictionary {
     sourceLabel: string;
     productionLabel: string;
     typeLabel: string;
+    yearLabel: string;
+    useLabel: string;
     emptyTitle: string;
     emptyBody: string;
     emptyCta: string;

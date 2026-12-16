@@ -49,13 +49,15 @@ export const varieties: readonly { id: VarietyId; label: Localized }[] = [
  *   personal      an independent performance
  *   commissioned  recorded for a client
  *   published     broadcast or publicly published
+ *   competition   recorded as an entry in a voice or presenting competition
  */
-export type RecordingType = 'demo' | 'personal' | 'commissioned' | 'published';
+export type RecordingType = 'demo' | 'personal' | 'commissioned' | 'published' | 'competition';
 export const recordingTypeLabel: Record<RecordingType, Localized> = {
   demo: { ar: 'نموذج صوتي', en: 'Voice demo' },
   personal: { ar: 'أداء شخصي', en: 'Personal performance' },
   commissioned: { ar: 'عمل بتكليف', en: 'Commissioned work' },
   published: { ar: 'عمل منشور', en: 'Published work' },
+  competition: { ar: 'مشاركة في مسابقة', en: 'Competition entry' },
 };
 
 export interface Sample {
@@ -83,13 +85,21 @@ export interface Sample {
   production?: Localized;
   /** Kind of recording, only where verified (see RecordingType). */
   recordingType?: RecordingType;
+  /** Year recorded, as confirmed by Ahmed. */
+  year?: number;
+  /** The kind of production this performance suits (not where this recording was used). */
+  use?: Localized;
 }
 
 /**
  * Samples. A 'published' sample appears on the site as soon as its audio file
  * exists in the manifest (run `npm run audio`); until then it stays hidden.
- * Titles, descriptions, sources and productions are from Ahmed's profile page.
- * The "profile asset" comment names the file on that page, to match downloads.
+ * Titles, descriptions, sources and productions are from Ahmed's profile page,
+ * reviewed and completed by Ahmed in his reply to the portfolio review form
+ * (email of 2026-12-15, copy in project files portfolio-forms/ahmed-reply/).
+ * Where his text source and client were the same organisation, only the
+ * production line is shown. The "profile asset" comment names the file on
+ * his profile page, to match downloads.
  */
 export const samples: readonly Sample[] = [
   {
@@ -106,7 +116,10 @@ export const samples: readonly Sample[] = [
     language: 'ar',
     variety: 'msa',
     style: { ar: 'متحفّظ يتصاعد مع المشهد', en: 'Restrained, building with the scene' },
-    source: { ar: 'محمد صادق، بحسب التسجيل', en: 'Mohamed Sadek, as credited in the recording' },
+    source: { ar: 'محمد صادق', en: 'Mohamed Sadek' },
+    production: { ar: 'منصة جولدن فويس', en: 'Golden Voice platform' },
+    year: 2026,
+    use: { ar: 'الكتب الصوتية والسرد الروائي', en: 'Audiobooks and novel narration' },
   },
   {
     // profile asset 6A3FABHG.mp3 (0:51)
@@ -120,8 +133,12 @@ export const samples: readonly Sample[] = [
       en: 'An excerpt from the poem’s opening, delivered dramatically to bring out the rhythm of the verses.',
     },
     language: 'ar',
+    variety: 'msa',
     style: { ar: 'درامي', en: 'Dramatic' },
     source: { ar: 'قصيدة للشاعر أحمد جنيدو', en: 'Poem by Ahmed Juneidu' },
+    production: { ar: 'لصالح الشاعر نفسه', en: 'For the poet himself' },
+    year: 2026,
+    use: { ar: 'الأمسيات والتسجيلات الشعرية', en: 'Poetry evenings and recordings' },
   },
   {
     // profile asset 2BEFCMZR.mp3 (0:32)
@@ -136,7 +153,12 @@ export const samples: readonly Sample[] = [
     },
     language: 'ar',
     variety: 'egyptian',
+    style: { ar: 'إلقاء ترويجي بنبرة مذيع', en: 'Promotional read in a broadcaster’s tone' },
     production: { ar: 'مجموعة الصقر للإبداع', en: 'Al-Sakr Creativity Group' },
+    // The original promo was published; this is an excerpt from it.
+    recordingType: 'published',
+    year: 2026,
+    use: { ar: 'الفيديوهات الترويجية والتعريفية', en: 'Promotional and explainer videos' },
   },
   {
     // profile asset HEFUNDTI.mp3 (0:49). Featured first on Ahmed's own profile.
@@ -152,6 +174,12 @@ export const samples: readonly Sample[] = [
     },
     language: 'ar',
     variety: 'msa',
+    style: { ar: 'وثائقي', en: 'Documentary' },
+    source: { ar: 'محمد صادق', en: 'Mohamed Sadek' },
+    production: { ar: 'مسابقة اللون الوثائقي، جولدن فويس', en: 'Golden Voice documentary competition' },
+    recordingType: 'competition',
+    // Year left out: the form says "2060", which needs Ahmed's correction.
+    use: { ar: 'الأفلام والمقاطع الوثائقية', en: 'Documentary films and clips' },
   },
   {
     // profile asset H6BYDWSH.mp3 (0:29)
@@ -166,7 +194,12 @@ export const samples: readonly Sample[] = [
     },
     language: 'ar',
     variety: 'egyptian',
+    style: { ar: 'أداء إعلاني حيوي', en: 'Lively ad read' },
     production: { ar: 'راديو ميزة الصقر', en: 'Meeza Al-Sakr Radio' },
+    // Published by the station's page.
+    recordingType: 'published',
+    year: 2026,
+    use: { ar: 'الإعلانات والفواصل الإذاعية', en: 'Radio ads and spots' },
   },
   {
     // profile asset QX7SEP4R.mp3 (0:27)
@@ -181,6 +214,11 @@ export const samples: readonly Sample[] = [
     },
     language: 'ar',
     variety: 'egyptian',
+    style: { ar: 'حكائي', en: 'Storytelling' },
+    production: { ar: 'مسابقة أفضل مذيع، راديو الإذاعة', en: 'Best Presenter competition, Radio Al-Izaa’a' },
+    recordingType: 'competition',
+    year: 2025,
+    use: { ar: 'حكايات الأطفال الصوتية', en: 'Children’s audio stories' },
   },
   {
     // profile asset HQ5BW3XD.mp3 (1:54)
@@ -195,7 +233,10 @@ export const samples: readonly Sample[] = [
     },
     language: 'ar',
     variety: 'egyptian',
+    source: { ar: 'من تأليف أحمد بكر', en: 'Written by Ahmed Bakr' },
     production: { ar: 'راديو الإذاعة', en: 'Radio Al-Izaa’a' },
+    year: 2025,
+    use: { ar: 'البرامج الإذاعية والبرامج الصوتية', en: 'Radio shows and podcasts' },
   },
   {
     // profile asset 6ETVELAN.mp3 (1:32)
@@ -210,7 +251,12 @@ export const samples: readonly Sample[] = [
     },
     language: 'ar',
     variety: 'msa',
-    production: { ar: 'إذاعة أون إير، بحسب التسجيل', en: 'On Air station, as named in the recording' },
+    style: { ar: 'إلقاء إخباري بنبرة مذيع', en: 'News read in a broadcaster’s tone' },
+    // "On Air" in the recording is Radio Al-Izaa'a, per Ahmed.
+    production: { ar: 'مسابقة أفضل مذيع، راديو الإذاعة', en: 'Best Presenter competition, Radio Al-Izaa’a' },
+    recordingType: 'competition',
+    year: 2025,
+    use: { ar: 'نشرات الأخبار والمواجيز الإذاعية', en: 'News bulletins and radio briefs' },
   },
   {
     // profile asset MZ5AAPWM.mp3 (1:40)
@@ -228,6 +274,9 @@ export const samples: readonly Sample[] = [
     style: { ar: 'هادئ', en: 'Calm' },
     // Published on the Zad Al-Sakr Islamic page, per Ahmed's profile.
     recordingType: 'published',
+    production: { ar: 'زاد الصقر الإسلامية', en: 'Zad Al-Sakr Islamic' },
+    year: 2026,
+    use: { ar: 'المحتوى الديني والتعبّدي', en: 'Religious and devotional content' },
   },
   {
     // Supplied in the project thread on 2026-12-14 (84.9 s); title and category
@@ -238,7 +287,18 @@ export const samples: readonly Sample[] = [
     category: 'documentary',
     kind: { ar: 'تعليق صوتي وثائقي', en: 'Documentary voice-over' },
     title: { ar: 'الضباع', en: 'Hyenas' },
+    description: {
+      ar: 'تعليق وثائقي بالفصحى عن الضباع.',
+      en: 'Modern Standard Arabic documentary narration about hyenas.',
+    },
     language: 'ar',
+    variety: 'msa',
+    style: { ar: 'وثائقي', en: 'Documentary' },
+    source: { ar: 'محمد صادق', en: 'Mohamed Sadek' },
+    production: { ar: 'مسابقة اللون الوثائقي، جولدن فويس', en: 'Golden Voice documentary competition' },
+    recordingType: 'competition',
+    year: 2026,
+    use: { ar: 'الأفلام الوثائقية عن الحياة البرية', en: 'Wildlife documentaries' },
   },
 ];
 

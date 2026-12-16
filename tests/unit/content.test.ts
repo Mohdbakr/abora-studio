@@ -42,6 +42,10 @@ describe('portfolio content model', () => {
     if (publishedSamples().some((s) => s.featured)) expect(featuredSample()).toBeDefined();
   });
 
+  it('recording years are plausible (never in the future)', () => {
+    for (const s of samples) if (s.year) expect(s.year).toBeGreaterThanOrEqual(2000), expect(s.year).toBeLessThanOrEqual(new Date().getFullYear());
+  });
+
   it('every sample is performed in Arabic', () => {
     for (const s of samples) expect(s.language).toBe('ar');
   });
