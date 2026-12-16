@@ -76,8 +76,8 @@ const logoAlt =
                           ),
                       )}
                     </dl>
-                    {a.note && <p class="achievement__note">{a.note[locale]}</p>}
                     {a.photo && <EvidenceThumb locale={locale} photo={a.photo} variant="wide" />}
+                    {a.note && <p class="achievement__note">{a.note[locale]}</p>}
                     {a.evidence && (
                       <a class="achievement__evidence" href={a.evidence} target="_blank" rel="noopener">
                         {locale === 'ar' ? 'الإعلان الرسمي' : 'Official announcement'}
@@ -256,10 +256,20 @@ const logoAlt =
     font-size: var(--step--1);
   }
 
+  /* A small footnote under the photo it explains. */
   .achievement__note {
+    margin-block-start: 0.4rem;
     color: var(--ink-muted);
-    font-size: var(--step--1);
-    font-style: italic;
+    font-size: 0.72rem;
+    line-height: 1.4;
+  }
+
+  /* Side by side, the footnote hangs into the card's bottom padding so this
+     card's photo still lines up with its neighbours'. */
+  @media (min-width: 40rem) {
+    .achievement--award .achievement__note {
+      margin-block: 0 calc(-1 * (1.4em + 0.35rem));
+    }
   }
 
   .achievement__evidence {
@@ -324,8 +334,7 @@ const logoAlt =
     margin-block-start: auto;
   }
 
-  .achievement--award:has(:global(.evidence)) .achievement__facts,
-  .achievement--award:has(:global(.evidence)) .achievement__note {
+  .achievement--award:has(:global(.evidence)) .achievement__facts {
     margin-block-end: 0.75rem;
   }
 

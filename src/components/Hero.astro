@@ -342,21 +342,6 @@ const chapters = showreelChapters();
     pointer-events: none;
   }
 
-  /* Offset hairline echoing the arch. */
-  .hero__portrait::before {
-    content: '';
-    position: absolute;
-    z-index: 0;
-    inset: 1.25rem -1.25rem -1.25rem 1.25rem;
-    border: 1px solid var(--line-strong);
-    border-radius: 999px 999px 1.5rem 1.5rem;
-    pointer-events: none;
-  }
-
-  :global([dir='rtl']) .hero__portrait::before {
-    inset: 1.25rem 1.25rem -1.25rem -1.25rem;
-  }
-
   @media (hover: hover) and (prefers-reduced-motion: no-preference) {
     .hero__portrait:hover .hero__frame {
       transform: translateY(-4px);
@@ -469,11 +454,6 @@ const chapters = showreelChapters();
     .hero__frame :global(picture),
     .hero__frame :global(img) {
       border-radius: calc(1.5rem - 2px);
-    }
-
-    /* On phones the frame spans the width; no offset outline beside it. */
-    .hero__portrait::before {
-      display: none;
     }
 
 
