@@ -178,7 +178,8 @@ export const samples: readonly Sample[] = [
     source: { ar: 'محمد صادق', en: 'Mohamed Sadek' },
     production: { ar: 'مسابقة اللون الوثائقي، جولدن فويس', en: 'Golden Voice documentary competition' },
     recordingType: 'competition',
-    // Year left out: the form says "2060", which needs Ahmed's correction.
+    // Ahmed's form said "2060"; Bakr confirmed 2026 on 2026-12-16.
+    year: 2026,
     use: { ar: 'الأفلام والمقاطع الوثائقية', en: 'Documentary films and clips' },
   },
   {
