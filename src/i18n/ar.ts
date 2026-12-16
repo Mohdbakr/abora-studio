@@ -83,6 +83,8 @@ export const ar: Dictionary = {
     sourceLabel: 'النص',
     productionLabel: 'الإنتاج',
     typeLabel: 'التسجيل',
+    yearLabel: 'السنة',
+    useLabel: 'يناسب',
     emptyTitle: 'النماذج الصوتية في الطريق',
     emptyBody:
       'نجهّز الآن مختارات من أعمال أحمد لتستمع إليها هنا قريبًا. وحتى ذلك الحين، تواصل معنا لتطلب نموذجًا يناسب مشروعك.',

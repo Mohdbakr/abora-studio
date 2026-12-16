@@ -119,6 +119,18 @@ const labelFor = (id: string | undefined) => !id ? null : categories.find((c) =>
                               <dd>{recordingTypeLabel[sample.recordingType][locale]}</dd>
                             </div>
                           )}
+                          {sample.year && (
+                            <div>
+                              <dt>{dict.listen.yearLabel}</dt>
+                              <dd>{sample.year}</dd>
+                            </div>
+                          )}
+                          {sample.use && (
+                            <div>
+                              <dt>{dict.listen.useLabel}</dt>
+                              <dd>{sample.use[locale]}</dd>
+                            </div>
+                          )}
                         </dl>
                       </div>
                     </div>

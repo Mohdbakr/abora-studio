@@ -83,6 +83,8 @@ export const en: Dictionary = {
     sourceLabel: 'Text',
     productionLabel: 'Production',
     typeLabel: 'Recording',
+    yearLabel: 'Year',
+    useLabel: 'Suits',
     emptyTitle: 'Samples are on their way',
     emptyBody:
       'A selection of Ahmed’s Arabic work will be available to listen to here soon. In the meantime, get in touch to request a sample for your project.',

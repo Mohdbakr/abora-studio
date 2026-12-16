@@ -128,7 +128,8 @@ test.describe('honest content states', () => {
     const novel = page.locator('#listen .track', { hasText: 'Dar Al-Fasiqeen' });
     await expect(novel.locator('.track__facts')).toContainText('Text');
     await expect(novel.locator('.track__facts')).toContainText('Mohamed Sadek');
-    await expect(novel.locator('.track__facts')).not.toContainText('Production');
+    // Ahmed confirmed the production separately (Golden Voice), so the author stays in Text.
+    await expect(novel.locator('.track__facts')).toContainText('ProductionGolden Voice platform');
   });
 
   test('hero showreel plays the real reel, and the list copy takes over', async ({ page }) => {
