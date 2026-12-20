@@ -39,7 +39,7 @@ export const site = {
      * null = the form shows an explicit "not connected yet" state and cannot submit.
      * Can also be supplied at build time with the PUBLIC_FORM_ENDPOINT env variable.
      */
-    formEndpoint: 'https://formspree.io/f/mrpkqybn' as string | null,
+    formEndpoint: 'https://formspree.io/f/mbgyzrlv' as string | null,
   },
 
   /**
